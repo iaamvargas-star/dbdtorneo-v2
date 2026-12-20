@@ -11,111 +11,101 @@ const supabase =
       })
     : null;
 
-function jsonResponse(status, body) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-    },
-  });
-}
-
-function getClientIp(request) {
-  const headers = request.headers;
+function getClientIp(req) {
   const candidates = [
-    headers.get("x-nf-client-connection-ip"),
-    headers.get("cf-connecting-ip"),
-    headers.get("x-real-ip"),
-    headers.get("x-forwarded-for"),
+    req.headers["x-vercel-forwarded-for"],
+    req.headers["x-forwarded-for"],
+    req.headers["x-real-ip"],
   ];
-
   for (const raw of candidates) {
     if (!raw) continue;
-    const ip = raw.split(",")[0].trim();
+    const ip = String(raw).split(",")[0].trim();
     if (ip) return ip;
   }
   return null;
 }
 
-export default async (request) => {
-  if (request.method !== "POST") {
-    return jsonResponse(405, { error: "Método no permitido." });
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Método no permitido." });
   }
 
   if (!supabase) {
-    return jsonResponse(500, {
-      error: "Faltan variables de entorno de Supabase en Netlify.",
+    return res.status(500).json({
+      error: "Faltan variables de entorno de Supabase en Vercel.",
     });
   }
 
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return jsonResponse(400, { error: "JSON inválido." });
-  }
+  const { discord, dbdId, plataforma, pais, rol } = req.body || {};
+  const cleanDiscord = String(discord || "").trim();
+  const cleanDbdId = String(dbdId || "").trim();
+  const cleanPlat = String(plataforma || "").trim();
+  const cleanPais = String(pais || "").trim();
+  const cleanRol = String(rol || "").trim();
 
-  const role = String(payload?.role || "").trim();
-  const discord = String(payload?.discord || "").trim();
-  const dbd_id = String(payload?.dbd_id || "").trim();
-  const region = String(payload?.region || "").trim();
-  const hours = String(payload?.hours || "").trim();
-  const notes = String(payload?.notes || "").trim();
-
-  if (!role || !discord || !dbd_id) {
-    return jsonResponse(400, {
-      error: "Completa rol, Discord y ID de Dead by Daylight.",
+  if (!cleanDiscord || !cleanDbdId || !cleanPlat || !cleanRol) {
+    return res.status(400).json({
+      error: "Completa todos los campos obligatorios.",
     });
   }
 
-  const ip = getClientIp(request);
+  const ip = getClientIp(req);
 
   if (ip) {
-    const { data: existingIp, error: ipCheckError } = await supabase
+    const { data: existingIp, error: ipErr } = await supabase
       .from("tournament_players")
-      .select("id")
+      .select("uid")
       .eq("ip", ip)
       .limit(1);
 
-    if (ipCheckError) {
-      return jsonResponse(500, { error: "Error verificando registro previo." });
+    if (ipErr) {
+      return res.status(500).json({ error: "Error verificando IP." });
     }
-
     if (existingIp && existingIp.length > 0) {
-      return jsonResponse(409, {
+      return res.status(409).json({
         error: "Ya existe una inscripción registrada desde esta conexión.",
       });
     }
   }
 
+  const uid = `p_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+  const emptyMatch = {
+    map: "Sin confirmar",
+    confirmedMap: false,
+    killer: "Sin confirmar",
+    count: 0,
+    rawScore: 0,
+    roundedScore: 0,
+  };
+
   const row = {
-    role,
-    discord,
-    dbd_id,
-    region: region || null,
-    hours: hours || null,
-    notes: notes || null,
+    uid,
+    discord: cleanDiscord,
+    dbd_id: cleanDbdId,
+    plataforma: cleanPlat,
+    pais: cleanPais,
+    rol: cleanRol,
+    match1: emptyMatch,
+    match2: emptyMatch,
     ip,
   };
 
   const { data, error } = await supabase
     .from("tournament_players")
     .insert(row)
-    .select("id, role, discord, dbd_id")
+    .select("uid,discord,dbd_id,plataforma,pais,rol,match1,match2")
     .single();
 
   if (error) {
     if (error.code === "23505") {
-      return jsonResponse(409, {
-        error: "Ese Discord, ID o conexión ya está inscrito.",
+      return res.status(409).json({
+        error: "Ese Discord, ID de DBD o IP ya está inscrito.",
       });
     }
-    return jsonResponse(500, {
+    return res.status(500).json({
       error: "No se pudo guardar la inscripción.",
-      details: error.message,
     });
   }
 
-  return jsonResponse(200, { ok: true, player: data });
-};
+  return res.status(200).json({ ok: true, player: data });
+}
