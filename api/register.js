@@ -1,12 +1,17 @@
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+const rawUrl = (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, "");
+const SUPABASE_KEY = (
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SECRET_KEY ||
+  ""
+).trim();
+
+const validUrl = rawUrl.startsWith("https://") ? rawUrl : "";
 
 const supabase =
-  SUPABASE_URL && SUPABASE_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_KEY, {
+  validUrl && SUPABASE_KEY
+    ? createClient(validUrl, SUPABASE_KEY, {
         auth: { persistSession: false },
       })
     : null;
@@ -32,7 +37,7 @@ export default async function handler(req, res) {
 
   if (!supabase) {
     return res.status(500).json({
-      error: "Faltan variables de entorno de Supabase en Vercel.",
+      error: "Faltan variables de entorno de Supabase en Vercel o SUPABASE_URL es inválida.",
     });
   }
 
