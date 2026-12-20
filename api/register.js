@@ -59,7 +59,9 @@ export default async function handler(req, res) {
       .limit(1);
 
     if (ipErr) {
-      return res.status(500).json({ error: "Error verificando IP." });
+      return res.status(500).json({
+        error: "Error verificando IP: " + ipErr.message,
+      });
     }
     if (existingIp && existingIp.length > 0) {
       return res.status(409).json({
@@ -103,7 +105,7 @@ export default async function handler(req, res) {
       });
     }
     return res.status(500).json({
-      error: "No se pudo guardar la inscripción.",
+      error: "No se pudo guardar la inscripción: " + error.message,
     });
   }
 
