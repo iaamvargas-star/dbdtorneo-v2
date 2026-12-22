@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -449,6 +449,7 @@
     .rule-content li { font-family: var(--body); font-size: 14px; line-height: 1.58; color: var(--muted); padding-left: 16px; position: relative; }
     .rule-content li::before { content: "•"; position: absolute; left: 0; color: var(--xmas-green-bright); font-weight: 700; }
     .rule-content strong { color: var(--snow-white); font-weight: 700; }
+    .rule-content p { font-family: var(--body); font-size: 14px; line-height: 1.58; color: var(--muted); margin-top: 6px; }
 
     .ver-mapas-wrap { margin-top: 32px; display: flex; justify-content: flex-start; }
     .btn-ver-mapas {
@@ -1147,9 +1148,24 @@
             <img src="assets/torneo.png" alt="Premio y clasificación" class="rule-img" />
             <div class="rule-content">
               <ul>
-                <li><strong>Premio (3 packs de 1080 células áuricas, 3 ganadores):</strong> Se define el resultado de los ganadores por tabla de puntuación final: (Survivors: Se suman escapes y puntuación final de partida) (Killers: Se suman eliminaciones y puntuación final de partida)</li>
-                <li><strong>Clasificación:</strong> El torneo esta organizado por 2 partidas y una tabla de puntos separada, los killers tienen su propia tabla y los survivors tienen su propia tabla.</li>
+                <li><strong>Premios:</strong> 3 packs de 1080 células áuricas, distribuidos de la siguiente manera:
+                  <ul>
+                    <li>Survivors: primer puesto.</li>
+                    <li>Survivors: segundo puesto.</li>
+                    <li>Killers: primer puesto.</li>
+                  </ul>
+                </li>
               </ul>
+              <p>Los resultados determinarán las posiciones finales del torneo.</p>
+              <ul style="margin-top: 10px;">
+                <li><strong>Clasificación:</strong> El torneo se desarrollará mediante 2 partidas por equipo.
+                  <ul>
+                    <li>Killers: obtendrán puntos por cada eliminación y por su puntuación final.</li>
+                    <li>Survivors: obtendrán puntos por cada escape individual y por su puntuación final.</li>
+                  </ul>
+                </li>
+              </ul>
+              <p>Los resultados determinarán las posiciones finales del torneo.</p>
             </div>
           </article>
 
@@ -1717,14 +1733,14 @@
     ];
 
     const KILLERS_CATALOG = [
-      "Sin confirmar", "The Trapper", "The Wraith", "The Hillbilly", "The Nurse", "The Shape",
-      "The Hag", "The Doctor", "The Huntress", "The Cannibal", "The Nightmare", "The Pig",
-      "The Clown", "The Spirit", "The Legion", "The Plague", "The Ghost Face", "The Demogorgon",
-      "The Oni", "The Deathslinger", "The Executioner", "The Blight", "The Twins", "The Trickster",
-      "The Nemesis", "The Cenobite", "The Artist", "The Onryō", "The Dredge", "The Mastermind",
-      "The Knight", "The Skull Merchant", "The Singularity", "The Xenomorph", "The Good Guy",
-      "The Unknown", "The Lich", "The Dark Lord", "The Houndmaster", "The Ghoul",
-      "The Animatronic", "The Krasue", "The First", "Art the Clown"
+      "Sin confirmar", "El Trampero", "El Espectro", "El Pueblerino", "La Enfermera", "La Forma",
+      "La Bruja", "El Doctor", "La Cazadora", "El Caníbal", "La Pesadilla", "La Cerda",
+      "El Payaso", "El Espíritu", "La Legión", "La Plaga", "Ghost Face", "El Demogorgon",
+      "El Oni", "El Arponero de la Muerte", "El Juicio", "El Deterioro", "Los Mellizos", "El Embaucador",
+      "Némesis", "El Cenobita", "La Artista", "La Onryō", "La Draga", "La Mente Maestra",
+      "El Caballero", "La Comerciante de Calaveras", "La Singularidad", "El Xenomorfo", "El Chico Bueno",
+      "Lo Desconocido", "El Liche", "El Señor Oscuro", "La Señora de los Sabuesos", "El Ghoul",
+      "El Animatrónico", "La Krasue", "El Primero", "El Aterrador"
     ];
 
     function crearPartidaVacia() {
