@@ -4,6 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Niebla de Año Nuevo // Torneo DBD</title>
+
+  <!-- Discord / Open Graph Embed -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DBD Latino // Niebla de Año Nuevo" />
+  <meta property="og:title" content="TORNEO DEAD BY DAYLIGHT — NIEBLA DE AÑO NUEVO" />
+  <meta property="og:description" content="4 Killers vs 4 Equipos • 3 x 1,080 Células Áuricas • Reglas, mapas y registro en vivo." />
+  <meta property="og:url" content="https://entityx.vercel.app/" />
+  <meta property="og:image" content="https://entityx.vercel.app/assets/embed-web.jpg?v=1" />
+
+  <!-- Color de la barra lateral del embed -->
+  <meta name="theme-color" content="#22a05a" />
+
+  <!-- Tarjeta grande -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TORNEO DEAD BY DAYLIGHT — NIEBLA DE AÑO NUEVO" />
+  <meta name="twitter:description" content="4 Killers vs 4 Equipos • 3 x 1,080 Células Áuricas." />
+  <meta name="twitter:image" content="https://entityx.vercel.app/assets/embed-web.jpg?v=1" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet" />
@@ -2032,9 +2050,6 @@
       btn.addEventListener("click", () => setTrainerTab(btn.getAttribute("data-tab")));
     });
 
-    /* ==========================================================
-       SUPABASESYNC: AUTH, ESTADO, JUGADORES, DESCALIFICADOS
-       ========================================================== */
     async function loadStaffProfile(userId) {
       const { data, error } = await sb
         .from("staff_users")
@@ -2182,9 +2197,6 @@
         .subscribe();
     }
 
-    /* ==========================================================
-       EQUIPOS
-       ========================================================== */
     function pruneTeamsAgainstRegistros() {
       const validUids = new Set(registros.map(r => r.uid));
       teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(uid => validUids.has(uid));
@@ -2595,9 +2607,6 @@
       actualizarSesionUI();
     });
 
-    /* ==========================================================
-       PUNTUACIÓN, TABLAS Y UI
-       ========================================================== */
     function getMapObj(partida) {
       if (!partida || !partida.confirmedMap || !partida.map || partida.map === UNCONFIRMED_MAP.name) return UNCONFIRMED_MAP;
       return MAPS_CATALOG.find(m => m.name === partida.map) || UNCONFIRMED_MAP;
