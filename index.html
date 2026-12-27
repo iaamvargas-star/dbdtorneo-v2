@@ -25,7 +25,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -45,6 +44,81 @@
       --line-strong: transparent;
       --display: 'Creepster', cursive;
       --body: 'Roboto', sans-serif;
+    }
+
+    /* MODO ROJO PARA TORNEO EN VIVO (CON EXCEPCIONES) */
+    body.live-red-mode {
+      --bg: #110507;
+      --surface: #1d090d;
+      --surface-2: #2b0d14;
+      --snow-white: #fff5f6;
+      --xmas-green: #dc2626;
+      --xmas-green-bright: #ff4d6d;
+      --xmas-gold: #fb7185;
+      --xmas-gold-bright: #fda4af;
+      --xmas-red-glow: #ef4444;
+      --muted: #e5b8c0;
+      background-image:
+        linear-gradient(to right, rgba(255, 77, 109, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 77, 109, 0.03) 1px, transparent 1px),
+        radial-gradient(ellipse 70% 45% at 80% 14%, rgba(220, 38, 38, 0.26), transparent 65%),
+        radial-gradient(ellipse 60% 42% at 18% 76%, rgba(244, 63, 94, 0.16), transparent 65%);
+    }
+
+    body.live-red-mode .prize-block {
+      background: linear-gradient(90deg, rgba(220,38,38,0.22), rgba(244,63,94,0.12), rgba(220,38,38,0.22));
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+    }
+    body.live-red-mode .mini-badge,
+    body.live-red-mode .btn-burger,
+    body.live-red-mode .drawer-admin-box,
+    body.live-red-mode .schedule-banner,
+    body.live-red-mode .board-closed-box,
+    body.live-red-mode .phase-team-card,
+    body.live-red-mode .btn-back-top {
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.34);
+    }
+    body.live-red-mode .admin-topbar {
+      background: linear-gradient(180deg, rgba(96, 16, 28, 0.92), rgba(42, 8, 15, 0.96));
+    }
+    body.live-red-mode .admin-panel-card {
+      background: linear-gradient(180deg, rgba(110, 18, 32, 0.56) 0%, rgba(24, 7, 12, 0.97) 100%);
+    }
+    body.live-red-mode .trainer-nav-btn::before {
+      background: linear-gradient(90deg, #991b1b, #dc2626);
+    }
+    body.live-red-mode .btn-primary,
+    body.live-red-mode .btn-ver-mapas,
+    body.live-red-mode .drawer-admin-btn {
+      background: #dc2626;
+    }
+    body.live-red-mode .btn-primary:hover:not(:disabled),
+    body.live-red-mode .btn-ver-mapas:hover,
+    body.live-red-mode .drawer-admin-btn:hover {
+      background: #b91c1c;
+    }
+    body.live-red-mode .gold-glow-wrap {
+      animation-name: liveRedGlowLoop;
+    }
+    @keyframes liveRedGlowLoop {
+      0%, 100% {
+        filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.5)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.28));
+      }
+      50% {
+        filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.72)) drop-shadow(0 0 28px rgba(220, 38, 38, 0.42));
+      }
+    }
+
+    /* Excepciones explícitas en modo rojo */
+    body.live-red-mode .stream-card-link,
+    body.live-red-mode .stream-card-link:hover {
+      background: linear-gradient(135deg, #7c3aed, #9146ff);
+      color: #f5f3ff;
+      box-shadow: 0 0 18px rgba(145, 70, 255, 0.5);
+    }
+    body.live-red-mode .role-badge-exempt {
+      background: rgba(14, 23, 19, 0.92);
+      color: #f4f9f6;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -233,7 +307,8 @@
     .board-box::after,
     .team-card::after,
     .match-detail-card::after,
-    .admin-panel-card::after {
+    .admin-panel-card::after,
+    .phase-team-card::after {
       content: "";
       position: absolute;
       left: 0;
@@ -252,7 +327,8 @@
     .board-box > *,
     .team-card > *,
     .match-detail-card > *,
-    .admin-panel-card > * {
+    .admin-panel-card > *,
+    .phase-team-card > * {
       position: relative;
       z-index: 1;
     }
@@ -278,6 +354,9 @@
       border-bottom: none;
       background: rgba(8, 13, 11, 0.94);
       backdrop-filter: blur(10px);
+    }
+    body.live-red-mode header {
+      background: rgba(17, 5, 7, 0.94);
     }
     .nav-inner {
       max-width: 1440px; margin: 0 auto; padding: 0 24px; height: 60px;
@@ -343,58 +422,105 @@
 
     /* HERO */
     .hero {
-      position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 84px 24px 124px;
-      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 44px; align-items: end; border-bottom: none;
+      position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 44px 24px 36px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
     }
-    .top-badges { margin-bottom: 18px; }
+    .top-badges { margin-bottom: 4px; }
     .mini-badge {
-      display: inline-flex; align-items: center; gap: 9px; font-family: var(--body); font-size: 12px;
-      font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px;
-      border: none; border-radius: 999px; background: var(--surface); color: var(--snow-white);
+      display: inline-flex; align-items: center; gap: 8px; font-family: var(--body); font-size: 12px;
+      font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px;
+      border: none; border-radius: 999px; background: var(--surface); color: var(--xmas-gold-bright);
+      box-shadow: 0 0 14px rgba(242, 201, 76, 0.25);
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--xmas-green-bright); box-shadow: 0 0 8px var(--xmas-green-bright); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--xmas-green-bright); box-shadow: 0 0 8px var(--xmas-green-bright); }
     .dot.sub { background: var(--xmas-gold); box-shadow: 0 0 8px var(--xmas-gold); }
-    .dot.closed { background: var(--xmas-red-glow); box-shadow: 0 0 8px var(--xmas-red-glow); }
+    .dot.live { background: var(--xmas-red-glow); box-shadow: 0 0 10px var(--xmas-red-glow); }
 
     h1 {
-      font-family: var(--display); font-size: clamp(56px, 8.2vw, 108px); font-weight: 400;
-      line-height: 0.92; letter-spacing: 0.03em; text-transform: uppercase; color: var(--snow-white);
-      text-shadow: 0 2px 0 rgba(34, 160, 90, 0.65), 0 0 24px rgba(242, 201, 76, 0.18);
+      font-family: var(--display); font-size: clamp(34px, 4.6vw, 56px); font-weight: 400;
+      line-height: 0.98; letter-spacing: 0.03em; text-transform: uppercase; color: var(--snow-white);
+      text-shadow: 0 2px 0 rgba(34, 160, 90, 0.65), 0 0 18px rgba(242, 201, 76, 0.16);
     }
-    .subtitle { font-family: var(--body); font-size: clamp(16px, 2.2vw, 22px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--xmas-gold); margin-top: 16px; }
+    body.live-red-mode h1 {
+      text-shadow: 0 2px 0 rgba(185, 28, 28, 0.78), 0 0 20px rgba(239, 68, 68, 0.35);
+    }
+    .subtitle {
+      font-family: var(--body); font-size: clamp(12px, 1.4vw, 15px); font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--xmas-gold); margin-top: 6px;
+    }
 
-    .hero-side { display: flex; flex-direction: column; gap: 18px; }
     .prize-block {
-      border-left: none; border-radius: 14px;
-      padding: 12px 18px; background: linear-gradient(90deg, rgba(34,160,90,0.16), rgba(242,201,76,0.06), transparent);
-      box-shadow: -4px 0 18px rgba(242, 201, 76, 0.35);
+      border-radius: 14px;
+      padding: 8px 16px; background: linear-gradient(90deg, rgba(34,160,90,0.16), rgba(242,201,76,0.08), rgba(34,160,90,0.16));
+      box-shadow: 0 0 16px rgba(242, 201, 76, 0.24);
+      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .prize-label { font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; display: block; margin-bottom: 4px; }
-    .prize-row { display: flex; align-items: center; gap: 12px; }
-    .aurica-icon { width: 38px; height: 38px; object-fit: contain; }
-    .prize-text { font-family: var(--display); font-size: 30px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--xmas-gold); }
+    .prize-label { font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+    .prize-row { display: flex; align-items: center; gap: 8px; }
+    .aurica-icon { width: 26px; height: 26px; object-fit: contain; }
+    .prize-text { font-family: var(--display); font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--xmas-gold); }
 
-    .counters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .counter-card { background: var(--surface); border: none; padding: 16px; position: relative; overflow: visible; }
-    .counter-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 12px; }
-    .counter-role { font-family: var(--body); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--snow-white); }
-    .status-group { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-    .counter-status {
-      font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; padding: 3px 8px;
-      border-radius: 999px; background: rgba(34, 160, 90, 0.2); color: var(--xmas-green-bright); border: none;
+    .stream-card-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 6px 14px; border-radius: 11px; text-decoration: none;
+      font-family: var(--body); font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #f5f3ff;
+      background: linear-gradient(135deg, #7c3aed, #9146ff);
+      box-shadow: 0 0 16px rgba(145, 70, 255, 0.42);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
-    .counter-status.full { background: rgba(225, 29, 72, 0.2); color: #fda4af; border: none; }
-    .sub-wrap { display: none; align-items: center; gap: 4px; position: relative; }
-    .sub-wrap.show { display: inline-flex; }
-    .sub-badge { font-family: var(--body); font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 8px; background: var(--surface-2); color: var(--snow-white); border: none; }
-    .sub-badge.full { background: var(--xmas-red-glow); color: #fff; border: none; }
-    .help-btn {
-      width: 20px; height: 20px; border-radius: 50%; border: none;
-      background: var(--surface-2); color: var(--xmas-gold-bright); font-family: var(--body); font-size: 11px; font-weight: 700;
-      cursor: pointer; display: inline-grid; place-items: center;
-      box-shadow: 0 0 10px rgba(242, 201, 76, 0.35);
+    .stream-card-link.hidden { display: none; }
+    .stream-card-link img { width: 16px; height: 16px; object-fit: contain; display: block; flex-shrink: 0; }
+    .stream-card-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 0 22px rgba(145, 70, 255, 0.65);
     }
-    .help-btn.hidden { display: none; }
+
+    /* SECCIONES FASE 1 / FASE 2 */
+    .phase-section {
+      position: relative; z-index: 3; max-width: 1360px; margin: 0 auto; padding: 48px 24px;
+    }
+    .phase-section.hidden { display: none; }
+    .phase-header {
+      text-align: center; margin-bottom: 28px;
+    }
+    .phase-title {
+      font-family: var(--display); font-size: clamp(44px, 6vw, 72px); font-weight: 400;
+      letter-spacing: 0.05em; text-transform: uppercase; color: var(--snow-white);
+      text-shadow: 0 2px 0 rgba(34, 160, 90, 0.6), 0 0 22px rgba(242, 201, 76, 0.22);
+    }
+    body.live-red-mode .phase-title,
+    body.live-red-mode .rules-title,
+    body.live-red-mode .loading-title {
+      text-shadow: 0 2px 0 rgba(185, 28, 28, 0.72), 0 0 22px rgba(239, 68, 68, 0.32);
+    }
+    .phase-teams-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+    }
+    .phase-team-card {
+      position: relative; background: var(--surface); border-radius: 18px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 0 18px rgba(242, 201, 76, 0.16);
+    }
+    .phase-team-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid rgba(244,249,246,0.08);
+    }
+    .phase-team-name {
+      font-family: var(--display); font-size: 28px; color: var(--xmas-gold); letter-spacing: 0.04em;
+    }
+    .phase-slot {
+      background: var(--bg); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .phase-slot.killer-slot { box-shadow: inset 3px 0 0 var(--xmas-red-glow); }
+    .phase-slot.survivor-slot { box-shadow: inset 3px 0 0 var(--xmas-green-bright); }
+    .phase-slot-role { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .phase-slot-role.killer { color: #fda4af; }
+    .phase-slot-role.survivor { color: var(--xmas-green-bright); }
+    .phase-slot-player { font-size: 14px; font-weight: 700; color: var(--snow-white); }
+    .phase-slot-sub { font-size: 11px; color: var(--muted); }
 
     .floating-help-popover {
       display: none; position: fixed; width: 280px; max-width: calc(100vw - 24px);
@@ -402,22 +528,20 @@
       color: var(--snow-white); font-family: var(--body); font-size: 12.5px; line-height: 1.5;
       padding: 12px 14px; z-index: 2147483647; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.92), 0 0 16px rgba(242, 201, 76, 0.25);
     }
+    body.live-red-mode .floating-help-popover { background: #2b0d14; }
     .floating-help-popover.visible { display: block; }
-
-    .counter-body { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .counter-body strong { font-family: var(--display); font-size: 38px; letter-spacing: 0.03em; line-height: 1; color: var(--snow-white); }
-    .role-icon { width: 36px; height: 36px; object-fit: contain; }
-    .bar { width: 100%; height: 4px; border-radius: 999px; background: rgba(244,249,246,0.14); overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--xmas-green-bright), var(--xmas-gold)); transition: width 0.3s ease; }
-
-    .cta-row { display: flex; gap: 10px; align-items: stretch; }
+    .help-btn {
+      width: 20px; height: 20px; border-radius: 50%; border: none;
+      background: var(--surface-2); color: var(--xmas-gold-bright); font-family: var(--body); font-size: 11px; font-weight: 700;
+      cursor: pointer; display: inline-grid; place-items: center;
+      box-shadow: 0 0 10px rgba(242, 201, 76, 0.35);
+    }
     .btn-primary {
       width: 100%; font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
       text-transform: uppercase; padding: 14px 20px; background: var(--xmas-green); color: var(--snow-white);
       border: none; border-radius: 14px; cursor: pointer;
     }
     .btn-primary:hover:not(:disabled) { background: #1b8249; }
-    .btn-primary:disabled { background: #1d2622; color: #7a8d83; cursor: not-allowed; }
     .btn-secondary {
       font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; padding: 14px 18px; background: var(--surface); color: var(--snow-white);
@@ -427,7 +551,7 @@
 
     /* SECCIONES */
     .section-shell {
-      position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 128px 24px;
+      position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 100px 24px;
       border-bottom: none;
     }
     .section-shell.wide-roster { max-width: 1480px; }
@@ -460,7 +584,7 @@
 
     /* CARRUSEL DE MAPAS */
     .maps-section {
-      position: relative; z-index: 3; padding: 128px 0; border-bottom: none;
+      position: relative; z-index: 3; padding: 100px 0; border-bottom: none;
       overflow: hidden;
     }
     .maps-header-inner { max-width: 1240px; margin: 0 auto 32px; padding: 0 24px; }
@@ -475,21 +599,11 @@
     .map-sub-bottom { font-family: var(--body); font-size: 11px; color: var(--xmas-gold); text-transform: uppercase; white-space: nowrap; }
 
     .maps-risa-wrap {
-      margin-top: 18px;
-      padding: 0 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      margin-top: 18px; padding: 0 24px; display: flex; justify-content: center; align-items: center;
       -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
     }
-    .maps-risa-img {
-      width: min(300px, 58vw);
-      height: auto;
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
-    }
+    .maps-risa-img { width: min(300px, 58vw); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85)); }
 
     /* PARTICIPANTES Y CLASIFICACIÓN */
     .total-counter-pill {
@@ -518,35 +632,19 @@
     .board-closed-img-wrap { display: flex; justify-content: center; align-items: center; width: 100%; }
     .board-closed-img { width: 100%; max-width: 440px; height: auto; display: block; object-fit: contain; }
 
-    /* REJILLA DE PARTICIPANTES CON GHOST Y STEVE A LA PAR */
     .participants-grid {
-      display: grid;
-      grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr) 148px;
-      gap: 18px;
-      align-items: center;
+      display: grid; grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr) 148px;
+      gap: 18px; align-items: center;
     }
-    .roster-col-art {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
+    .roster-col-art { display: flex; align-items: center; justify-content: center; height: 100%; }
     .roster-side-art {
-      width: 100%;
-      max-width: 148px;
-      height: auto;
-      display: block;
-      object-fit: contain;
+      width: 100%; max-width: 148px; height: auto; display: block; object-fit: contain;
       -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
     }
     .participants-subs-row {
-      grid-column: 2 / 4;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 4px;
+      grid-column: 2 / 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 4px;
     }
 
     .leaderboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
@@ -556,7 +654,6 @@
       width: 100%; height: 100%; background: var(--surface); border: none;
       padding: 20px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2;
     }
-    .roster-box.xmas-gold-card, .board-box.xmas-gold-card { border: none; }
     .roster-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: none; }
     .roster-title-group { display: flex; align-items: center; gap: 10px; }
     .roster-icon { width: 30px; height: 30px; object-fit: contain; }
@@ -649,12 +746,6 @@
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
     }
     .modal h2 { font-family: var(--display); font-size: 36px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 12px; color: var(--xmas-gold); }
-    .notice-modal { text-align: center; max-width: 430px; }
-    .notice-title { font-family: var(--display); font-size: 34px; letter-spacing: 0.08em; color: var(--xmas-gold); margin-bottom: 10px; }
-    .notice-sub { font-family: var(--body); font-size: 14px; line-height: 1.55; color: var(--muted); margin-bottom: 10px; }
-    .notice-small { font-family: var(--body); font-size: 12px; color: var(--xmas-green-bright); margin-bottom: 14px; }
-    .notice-check-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
-
     .field-group { margin-bottom: 14px; }
     .field-label { display: block; font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
     input[type="text"], input[type="password"], input[type="number"], input[type="search"], select {
@@ -662,27 +753,18 @@
       color: var(--snow-white); font-family: var(--body); font-size: 13px; outline: none;
     }
     input:focus, select:focus { box-shadow: 0 0 12px rgba(242, 201, 76, 0.35); }
-
     .date-row-3 { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
     .time-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-
     .confirm-row { display: inline-flex; align-items: center; gap: 8px; margin-top: 7px; cursor: pointer; user-select: none; }
     .confirm-row input[type="checkbox"] { appearance: none; width: 16px; height: 16px; border: none; border-radius: 4px; background: var(--bg); position: relative; cursor: pointer; }
     .confirm-row input[type="checkbox"]:checked { background: var(--xmas-green); }
     .confirm-row input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
     .confirm-text { font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--snow-white); }
-
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
     .modal-actions button { flex: 1; }
 
     /* VISTA COMPLETA PANEL ADMIN */
-    .admin-view {
-      display: none;
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      padding: 28px 24px 96px;
-    }
+    .admin-view { display: none; position: relative; z-index: 10; min-height: 100vh; padding: 28px 24px 96px; }
     .admin-view.active { display: block; }
     body.in-admin .tournament-stage > header,
     body.in-admin .tournament-stage > main,
@@ -692,47 +774,25 @@
       display: none !important;
     }
 
-    .admin-shell {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
+    .admin-shell { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
     .admin-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 22px;
-      border-radius: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 22px; border-radius: 18px;
       background: linear-gradient(180deg, rgba(16, 56, 36, 0.92), rgba(9, 31, 20, 0.96));
-      border: none;
     }
     .admin-brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .admin-brand { font-family: var(--display); font-size: 42px; color: var(--xmas-gold); letter-spacing: 0.05em; line-height: 1; }
 
-    .admin-tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px;
-      border-radius: 16px;
-      background: var(--surface);
-      border: none;
-    }
+    .admin-tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface); }
     .trainer-nav-btn {
-      position: relative; overflow: hidden;
-      padding: 11px 16px; border-radius: 10px; border: none;
+      position: relative; overflow: hidden; padding: 11px 16px; border-radius: 10px; border: none;
       background: rgba(0, 0, 0, 0.28); color: var(--snow-white);
       font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
     }
     .trainer-nav-btn::before {
       content: ""; position: absolute; inset: 0; width: 0%;
       background: linear-gradient(90deg, #1b8249, #22a05a);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 0;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0;
     }
     .trainer-nav-btn.active { box-shadow: 0 0 12px rgba(242, 201, 76, 0.35); }
     .trainer-nav-btn.active::before { width: 100%; }
@@ -740,16 +800,10 @@
     .trainer-nav-btn.hidden { display: none; }
 
     .admin-panel-card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(16, 56, 36, 0.52) 0%, rgba(9, 23, 18, 0.96) 100%);
-      border: none;
-      border-radius: 20px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      position: relative; background: linear-gradient(180deg, rgba(16, 56, 36, 0.52) 0%, rgba(9, 23, 18, 0.96) 100%);
+      border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 18px;
     }
-    .trainer-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: none; }
+    .trainer-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
     .trainer-header h2 { margin: 0; color: var(--xmas-gold); font-family: var(--display); font-size: 38px; text-transform: uppercase; }
     .trainer-tab { display: none; }
     .trainer-tab.active { display: flex; flex-direction: column; gap: 16px; }
@@ -758,11 +812,43 @@
     .trainer-filters-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .trainer-player-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,0.28); border: none;
+      padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,0.28);
     }
     .trainer-player-meta { min-width: 0; }
     .trainer-player-name { font-size: 14px; font-weight: 700; color: var(--snow-white); }
     .trainer-player-sub { font-size: 12px; color: var(--muted); }
+
+    /* RULETA DE MAPAS EN PANEL ADMIN */
+    .roulette-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      padding: 18px; border-radius: 16px; background: rgba(0, 0, 0, 0.32);
+    }
+    .roulette-stage {
+      position: relative; width: min(360px, 84vw); aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .roulette-pointer {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      z-index: 3; width: 0; height: 0;
+      border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-top: 26px solid var(--xmas-gold-bright);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+    }
+    #rouletteCanvas {
+      width: 100%; height: 100%; border-radius: 50%; display: block;
+      box-shadow: 0 0 26px rgba(242, 201, 76, 0.28);
+    }
+    .roulette-result-box {
+      width: 100%; max-width: 440px; border-radius: 14px; background: var(--bg);
+      padding: 12px; display: flex; align-items: center; gap: 12px;
+    }
+    .roulette-result-thumb {
+      width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
+      background: #060708; flex-shrink: 0;
+    }
+    .roulette-result-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .roulette-result-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .roulette-result-name { font-family: var(--display); font-size: 28px; color: var(--xmas-gold); letter-spacing: 0.03em; }
 
     /* EQUIPOS EN PANEL ADMIN */
     .teams-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
@@ -771,15 +857,14 @@
     .teams-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .teams-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .team-card {
-      position: relative;
-      background: rgba(0, 0, 0, 0.32); border: none;
-      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      position: relative; background: rgba(0, 0, 0, 0.32); border-radius: 14px; padding: 16px;
+      display: flex; flex-direction: column; gap: 10px;
     }
-    .team-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: none; padding-bottom: 8px; }
+    .team-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
     .team-card-title { font-family: var(--display); font-size: 26px; color: var(--xmas-gold); letter-spacing: 0.04em; }
     .team-slot-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 11px; border-radius: 10px; background: rgba(14, 23, 19, 0.92); border: none;
+      padding: 9px 11px; border-radius: 10px; background: rgba(14, 23, 19, 0.92);
     }
     .team-slot-info { min-width: 0; }
     .team-slot-role { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--xmas-green-bright); }
@@ -821,52 +906,33 @@
     .auth-error { font-size: 12px; color: #fda4af; margin-top: 8px; min-height: 18px; }
     .session-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
-      background: rgba(0,0,0,0.3); border: none; font-size: 12px; font-weight: 700; color: var(--xmas-gold-bright); width: fit-content;
+      background: rgba(0,0,0,0.3); font-size: 12px; font-weight: 700; color: var(--xmas-gold-bright); width: fit-content;
       box-shadow: 0 0 12px rgba(242, 201, 76, 0.25);
     }
 
-    .match-detail-card { position: relative; border: none; border-radius: 14px; background: var(--bg); padding: 12px; margin-bottom: 12px; }
+    .match-detail-card { position: relative; border-radius: 14px; background: var(--bg); padding: 12px; margin-bottom: 12px; }
     .match-detail-heading { font-family: var(--body); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: var(--xmas-gold); text-transform: uppercase; margin-bottom: 8px; }
-    .detail-map-box { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; border: none; margin-bottom: 8px; }
+    .detail-map-box { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; margin-bottom: 8px; }
     .detail-map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .detail-map-title { font-family: var(--display); font-size: 26px; text-transform: uppercase; margin-bottom: 6px; color: var(--snow-white); }
     .detail-rows { display: flex; flex-direction: column; gap: 5px; font-family: var(--body); font-size: 13px; color: var(--muted); }
     .detail-row-item { display: flex; justify-content: space-between; gap: 8px; }
     .detail-row-item strong { color: var(--snow-white); text-align: right; }
-    .total-grand-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: none; background: var(--bg); font-family: var(--body); font-size: 13px; font-weight: 700; }
+    .total-grand-box { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-family: var(--body); font-size: 13px; font-weight: 700; }
     .total-grand-box strong { color: var(--xmas-gold); font-size: 20px; }
-    .pts-preview-box { font-family: var(--body); font-size: 12px; line-height: 1.6; padding: 12px; border-radius: 12px; border: none; background: var(--bg); margin-bottom: 12px; }
+    .pts-preview-box { font-family: var(--body); font-size: 12px; line-height: 1.6; padding: 12px; border-radius: 12px; background: var(--bg); margin-bottom: 12px; }
     .pts-preview-box strong { color: var(--xmas-green-bright); }
 
     /* VISTA SEPARADA "???" */
     .mystery-view {
-      display: none;
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      padding: 40px 24px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 24px;
+      display: none; position: relative; z-index: 10; min-height: 100vh; padding: 40px 24px;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px;
     }
     .mystery-view.active { display: flex; }
-    .mystery-view-img {
-      width: min(460px, 88vw);
-      height: auto;
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85));
-    }
+    .mystery-view-img { width: min(460px, 88vw); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85)); }
     .mystery-view-text {
-      font-family: var(--display);
-      font-size: clamp(28px, 4.6vw, 48px);
-      letter-spacing: 0.04em;
-      line-height: 1.15;
-      color: var(--xmas-gold);
-      max-width: 780px;
-      text-transform: uppercase;
+      font-family: var(--display); font-size: clamp(28px, 4.6vw, 48px); letter-spacing: 0.04em; line-height: 1.15;
+      color: var(--xmas-gold); max-width: 780px; text-transform: uppercase;
       text-shadow: 0 2px 0 rgba(34, 160, 90, 0.5), 0 0 22px rgba(242, 201, 76, 0.22);
     }
     body.in-mystery .tournament-stage > header,
@@ -878,19 +944,15 @@
     }
 
     @media (max-width: 1120px) {
-      .participants-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .participants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .roster-col-art { display: none; }
       .participants-subs-row { grid-column: 1 / -1; }
     }
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; padding-top: 52px; }
-      .participants-grid, .participants-subs-row, .leaderboard-grid, .teams-grid { grid-template-columns: 1fr; }
+      .phase-teams-grid, .participants-grid, .participants-subs-row, .leaderboard-grid, .teams-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .rules-grid { grid-template-columns: 1fr; }
-      .counters { grid-template-columns: 1fr; }
       .roster-list { grid-template-columns: 1fr; }
       .panel-grid, .trainer-filters, .trainer-filters-row { grid-template-columns: 1fr; }
       .admin-inline-row { flex-direction: column; }
@@ -916,10 +978,12 @@
       <span class="drawer-heading">MENÚ</span>
       <button type="button" class="drawer-close" id="btnCloseDrawer">CERRAR</button>
     </div>
+    <a href="#fase-1" class="drawer-link"><span>FASE 1</span><img src="assets/skull.png" alt="" /></a>
+    <a href="#fase-2" class="drawer-link"><span>FASE 2</span><img src="assets/skull.png" alt="" /></a>
+    <a href="#clasificacion" class="drawer-link"><span>TABLA</span><img src="assets/skull.png" alt="" /></a>
     <a href="#reglas" class="drawer-link"><span>REGLAS</span><img src="assets/skull.png" alt="" /></a>
     <a href="#mapas-rotacion" class="drawer-link"><span>MAPAS</span><img src="assets/skull.png" alt="" /></a>
     <a href="#participantes" class="drawer-link"><span>LISTA</span><img src="assets/skull.png" alt="" /></a>
-    <a href="#clasificacion" class="drawer-link"><span>TABLA</span><img src="assets/skull.png" alt="" /></a>
     <a href="#mystery-zone" class="drawer-link mystery-link" id="drawerMysteryLink"><span>???</span><img src="assets/skull.png" alt="" /></a>
 
     <div class="drawer-art-wrap">
@@ -954,75 +1018,134 @@
       </div>
     </header>
 
+    <!-- HERO -->
     <main class="hero" id="inicio">
+      <div class="top-badges">
+        <span class="mini-badge" id="topStatusBadge">
+          <span class="dot sub" id="topStatusDot"></span>
+          <span id="topStatusText">1 DÍA PARA EL TORNEO</span>
+        </span>
+      </div>
       <div>
-        <div class="top-badges">
-          <span class="mini-badge" id="topStatusBadge">
-            <span class="dot" id="topStatusDot"></span>
-            <span id="topStatusText">INSCRIPCIONES ABIERTAS</span>
-          </span>
-        </div>
         <h1>TORNEO DEAD BY DAYLIGHT</h1>
         <div class="subtitle">NIEBLA DE AÑO NUEVO</div>
       </div>
-
-      <div class="hero-side">
-        <div class="prize-block">
-          <span class="prize-label">BOLSA DE PREMIO</span>
-          <div class="prize-row">
-            <img src="assets/aurica.png" alt="Célula Áurica" class="aurica-icon" />
-            <span class="prize-text">CÉLULAS ÁURICAS</span>
-          </div>
-        </div>
-
-        <div class="counters">
-          <div class="counter-card cut-round-sm">
-            <div class="counter-head">
-              <span class="counter-role">KILLERS</span>
-              <div class="status-group">
-                <span class="counter-status" id="killerStatus">DISPONIBLE</span>
-                <span class="sub-wrap" id="killerSubWrap">
-                  <span class="sub-badge" id="killerSubBadge">SUPLENTE</span>
-                  <button type="button" class="help-btn" id="killerHelpBtn" data-help="Los cupos de killer se llenaron, puedes aplicar para suplente en caso de que un killer no se presente al torneo" aria-label="Información suplente Killer">?</button>
-                </span>
-              </div>
-            </div>
-            <div class="counter-body">
-              <strong id="killerCount">0 / 4</strong>
-              <img src="assets/killer.png" alt="Killers" class="role-icon" />
-            </div>
-            <div class="bar"><div class="bar-fill" id="killerBar" style="width: 0%;"></div></div>
-          </div>
-
-          <div class="counter-card cut-round-sm">
-            <div class="counter-head">
-              <span class="counter-role">SURVIVORS</span>
-              <div class="status-group">
-                <span class="counter-status" id="survivorStatus">DISPONIBLE</span>
-                <span class="sub-wrap" id="survivorSubWrap">
-                  <span class="sub-badge" id="survivorSubBadge">SUPLENTE</span>
-                  <button type="button" class="help-btn" id="survivorHelpBtn" data-help="Los cupos de survivor se llenaron, puedes aplicar para suplente en caso de que un survivor no se presente al torneo" aria-label="Información suplente Survivor">?</button>
-                </span>
-              </div>
-            </div>
-            <div class="counter-body">
-              <strong id="survivorCount">0 / 16</strong>
-              <img src="assets/survi.png" alt="Survivors" class="role-icon" />
-            </div>
-            <div class="bar"><div class="bar-fill" id="survivorBar" style="width: 0%;"></div></div>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <span class="gold-glow-wrap inline-wrap">
-            <button class="btn-primary" id="btnHeroReg">INSCRIBIRME AHORA</button>
-          </span>
-          <button class="btn-secondary" onclick="document.getElementById('reglas').scrollIntoView({behavior:'smooth'})">
-            REGLAS
-          </button>
+      <div class="prize-block">
+        <span class="prize-label">BOLSA DE PREMIO</span>
+        <div class="prize-row">
+          <img src="assets/aurica.png" alt="Célula Áurica" class="aurica-icon" />
+          <span class="prize-text">3 × 1,080 CÉLULAS ÁURICAS</span>
         </div>
       </div>
+      <a
+        href="https://www.twitch.tv/dbdlatamtorneox"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="stream-card-link"
+        id="streamCardLink"
+      >
+        <img src="assets/stream.png" alt="" aria-hidden="true" />
+        <span>VER STREAM DEL TORNEO</span>
+        <img src="assets/stream.png" alt="" aria-hidden="true" />
+      </a>
     </main>
+
+    <!-- FASE 1: 4 EQUIPOS + KILLER -->
+    <section id="fase-1" class="phase-section">
+      <div class="phase-header">
+        <h2 class="phase-title">FASE 1</h2>
+      </div>
+      <div class="phase-teams-grid" id="publicPhase1Grid"></div>
+    </section>
+
+    <!-- FASE 2: 4 EQUIPOS + KILLER -->
+    <section id="fase-2" class="phase-section">
+      <div class="phase-header">
+        <h2 class="phase-title">FASE 2</h2>
+      </div>
+      <div class="phase-teams-grid" id="publicPhase2Grid"></div>
+    </section>
+
+    <!-- CLASIFICACIÓN (SUBIDA ARRIBA PARA ACCESO RÁPIDO) -->
+    <section id="clasificacion" class="section-shell" style="border-bottom:none;">
+      <div class="section-head">
+        <div>
+          <div class="rules-kicker">PUNTUACIÓN EN VIVO</div>
+          <h2 class="rules-title">TABLA DE CLASIFICACIÓN</h2>
+        </div>
+      </div>
+
+      <div class="schedule-banner" id="scheduleBanner">
+        <div>
+          <div class="schedule-banner-label">HORARIO OFICIAL</div>
+          <div class="schedule-banner-value" id="scheduleBannerValue">Fecha y hora de torneo por definir</div>
+        </div>
+      </div>
+
+      <div class="board-closed-box" id="boardClosedBox">
+        <div class="board-closed-title">TABLA DE CLASIFICACIÓN CERRADA</div>
+        <p class="board-closed-text">El administrador Dwight ha cerrado temporalmente la visualización de la tabla de clasificación.</p>
+        <div class="board-closed-img-wrap">
+          <img src="assets/run-dwight.png" alt="Dwight corriendo" class="board-closed-img" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <div class="leaderboard-grid" id="leaderboardGrid">
+        <div class="gold-glow-wrap">
+          <article class="board-box cut-round xmas-gold-card">
+            <div class="roster-head">
+              <div class="roster-title-group"><img src="assets/killer.png" alt="Clasificación Killers" class="roster-icon" /><h3 class="roster-title">RANKING KILLERS</h3></div>
+            </div>
+            <div class="board-subformula">3PTS por cada ELIMINACION + PUNTUACION FINAL POR PARTIDA</div>
+            <div class="board-table-wrap">
+              <table class="board-table">
+                <thead>
+                  <tr>
+                    <th class="center">#</th>
+                    <th>Jugador</th>
+                    <th class="num">Elims</th>
+                    <th class="num">Pts Partidas</th>
+                    <th class="num">Total</th>
+                    <th class="center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="killerBoardBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+
+        <div class="gold-glow-wrap">
+          <article class="board-box cut-round xmas-gold-card">
+            <div class="roster-head">
+              <div class="roster-title-group"><img src="assets/survi.png" alt="Clasificación Survivors" class="roster-icon" /><h3 class="roster-title">RANKING SURVIVORS</h3></div>
+            </div>
+            <div class="board-subformula">5PTS por ESCAPE + PUNTUACION FINAL POR PARTIDA</div>
+            <div class="board-table-wrap">
+              <table class="board-table">
+                <thead>
+                  <tr>
+                    <th class="center">#</th>
+                    <th>Jugador</th>
+                    <th class="num">Escapes</th>
+                    <th class="num">Pts Partidas</th>
+                    <th class="num">Total</th>
+                    <th class="center">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="survivorBoardBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="disqualified-trigger-wrap" id="disqualifiedTriggerWrap">
+        <button type="button" class="btn-disqualified-open" id="btnOpenDisqualified">
+          DESCALIFICADOS (<span id="disqualifiedBtnCount">0</span>)
+        </button>
+      </div>
+    </section>
 
     <!-- REGLAS -->
     <section id="reglas" class="section-shell">
@@ -1288,87 +1411,6 @@
       </div>
     </section>
 
-    <!-- CLASIFICACIÓN -->
-    <section id="clasificacion" class="section-shell" style="border-bottom:none;">
-      <div class="section-head">
-        <div>
-          <div class="rules-kicker">PUNTUACIÓN EN VIVO</div>
-          <h2 class="rules-title">TABLA DE CLASIFICACIÓN</h2>
-        </div>
-      </div>
-
-      <div class="schedule-banner" id="scheduleBanner">
-        <div>
-          <div class="schedule-banner-label">HORARIO OFICIAL</div>
-          <div class="schedule-banner-value" id="scheduleBannerValue">Fecha y hora de torneo por definir</div>
-        </div>
-      </div>
-
-      <div class="board-closed-box" id="boardClosedBox">
-        <div class="board-closed-title">TABLA DE CLASIFICACIÓN CERRADA</div>
-        <p class="board-closed-text">El administrador Dwight ha cerrado temporalmente la visualización de la tabla de clasificación.</p>
-        <div class="board-closed-img-wrap">
-          <img src="assets/run-dwight.png" alt="Dwight corriendo" class="board-closed-img" loading="lazy" decoding="async" />
-        </div>
-      </div>
-
-      <div class="leaderboard-grid" id="leaderboardGrid">
-        <div class="gold-glow-wrap">
-          <article class="board-box cut-round xmas-gold-card">
-            <div class="roster-head">
-              <div class="roster-title-group"><img src="assets/killer.png" alt="Clasificación Killers" class="roster-icon" /><h3 class="roster-title">RANKING KILLERS</h3></div>
-            </div>
-            <div class="board-subformula">3PTS por cada ELIMINACION + PUNTUACION FINAL POR PARTIDA</div>
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <th class="center">#</th>
-                    <th>Jugador</th>
-                    <th class="num">Elims</th>
-                    <th class="num">Pts Partidas</th>
-                    <th class="num">Total</th>
-                    <th class="center">Acción</th>
-                  </tr>
-                </thead>
-                <tbody id="killerBoardBody"></tbody>
-              </table>
-            </div>
-          </article>
-        </div>
-
-        <div class="gold-glow-wrap">
-          <article class="board-box cut-round xmas-gold-card">
-            <div class="roster-head">
-              <div class="roster-title-group"><img src="assets/survi.png" alt="Clasificación Survivors" class="roster-icon" /><h3 class="roster-title">RANKING SURVIVORS</h3></div>
-            </div>
-            <div class="board-subformula">5PTS por ESCAPE + PUNTUACION FINAL POR PARTIDA</div>
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr>
-                    <th class="center">#</th>
-                    <th>Jugador</th>
-                    <th class="num">Escapes</th>
-                    <th class="num">Pts Partidas</th>
-                    <th class="num">Total</th>
-                    <th class="center">Acción</th>
-                  </tr>
-                </thead>
-                <tbody id="survivorBoardBody"></tbody>
-              </table>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="disqualified-trigger-wrap" id="disqualifiedTriggerWrap">
-        <button type="button" class="btn-disqualified-open" id="btnOpenDisqualified">
-          DESCALIFICADOS (<span id="disqualifiedBtnCount">0</span>)
-        </button>
-      </div>
-    </section>
-
     <!-- VISTA COMPLETA PANEL ADMIN -->
     <div class="admin-view" id="adminView">
       <div class="admin-shell">
@@ -1388,7 +1430,8 @@
           <button type="button" class="trainer-nav-btn" id="navTabTesteos" data-tab="tab-testeos"><span>Testeos</span></button>
           <button type="button" class="trainer-nav-btn" data-tab="tab-jugadores"><span>Jugadores</span></button>
           <button type="button" class="trainer-nav-btn" data-tab="tab-equipos"><span>Equipos</span></button>
-          <button type="button" class="trainer-nav-btn" data-tab="tab-estado"><span>Estado de tabla</span></button>
+          <button type="button" class="trainer-nav-btn" data-tab="tab-ruleta"><span>Ruleta</span></button>
+          <button type="button" class="trainer-nav-btn" data-tab="tab-estado"><span>Estado</span></button>
         </nav>
 
         <div class="admin-panel-card">
@@ -1441,25 +1484,57 @@
           <div class="trainer-tab" id="tab-equipos">
             <div class="teams-toolbar">
               <div class="teams-round-switch">
-                <button type="button" class="btn-admin gold" id="btnRound1">Partida 1</button>
-                <button type="button" class="btn-admin" id="btnRound2">Partida 2 (Reestablece)</button>
+                <button type="button" class="btn-admin gold" id="btnRound1">FASE 1 (Equipos)</button>
+                <button type="button" class="btn-admin" id="btnRound2">FASE 2 (Equipos)</button>
               </div>
               <div class="teams-actions">
-                <button type="button" class="btn-admin" id="btnShuffleTeams">Barajar aleatoriamente</button>
+                <button type="button" class="btn-admin gold" id="btnClearPhaseTeams">Vaciar fase desde cero</button>
                 <button type="button" class="btn-admin danger" id="btnResetPlayedM2">Limpiar jugados M2</button>
               </div>
             </div>
             <div class="teams-note" id="teamsStatusNote">
-              Partida 1: 4 equipos sin repetir jugadores. Al pasar a Partida 2 se restablece la rotación.
+              Armado manual desde cero (NA con NA / SA con SA). Todo lo que guardes aquí se refleja en FASE 1 y FASE 2 de la página principal.
             </div>
             <div class="teams-grid" id="teamsGrid"></div>
           </div>
 
+          <div class="trainer-tab" id="tab-ruleta">
+            <div class="roulette-wrap">
+              <div class="roulette-stage">
+                <div class="roulette-pointer"></div>
+                <canvas id="rouletteCanvas" width="360" height="360"></canvas>
+              </div>
+              <button type="button" class="btn-primary" id="btnSpinRoulette" style="max-width:320px;">GIRAR RULETA</button>
+              <div class="roulette-result-box">
+                <div class="roulette-result-thumb">
+                  <img id="rouletteResultImg" src="assets/Guarderia-Badham-I.jpg" alt="Mapa seleccionado" />
+                </div>
+                <div>
+                  <div class="roulette-result-label">MAPA ELEGIDO</div>
+                  <div class="roulette-result-name" id="rouletteResultName">Guardería Badham I</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="trainer-tab" id="tab-estado">
+            <div class="field-group" style="margin-bottom:4px;">
+              <label class="field-label" for="heroBadgeSelect">Tarjeta superior del torneo (encima del título)</label>
+              <select id="heroBadgeSelect">
+                <option value="1 DÍA PARA EL TORNEO">1 DÍA PARA EL TORNEO</option>
+                <option value="TORNEO HOY">TORNEO HOY</option>
+                <option value="TORNEO EN VIVO">TORNEO EN VIVO</option>
+              </select>
+            </div>
+
             <div class="panel-grid">
+              <button type="button" class="btn-admin" id="btnTogglePhase1">Fase 1: Visible</button>
+              <button type="button" class="btn-admin" id="btnTogglePhase2">Fase 2: Visible</button>
+              <button type="button" class="btn-admin" id="btnToggleStreamCard">Stream: Visible</button>
               <button type="button" class="btn-admin gold" id="btnToggleBoard">Cerrar tabla de clasificación</button>
               <button type="button" class="btn-admin" id="btnToggleSchedule">Mostrar recuadro fecha/hora</button>
             </div>
+
             <div class="field-group" style="margin-bottom:4px;">
               <label class="field-label">Fecha definida (Día / Mes / Año)</label>
               <div class="date-row-3">
@@ -1496,91 +1571,6 @@
     </div>
   </div>
 
-  <!-- MODALES -->
-  <div class="modal-bg" id="noticeModal">
-    <div class="modal notice-modal">
-      <div class="notice-title">IMPORTANTE</div>
-      <p class="notice-sub">Solo tienes un intento de inscripción. Revisa bien tus datos; si te equivocas, avisa al staff antes de que empiece el torneo. Una vez iniciado, no hay cambios.</p>
-      <p class="notice-small">Tu espacio de inscripción se guarda en tiempo real</p>
-      <div class="notice-check-wrap">
-        <label class="confirm-row" for="acceptCondition">
-          <input type="checkbox" id="acceptCondition" />
-          <span class="confirm-text">Acepto esta condición</span>
-        </label>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btnCloseNotice">CANCELAR</button>
-        <button type="button" class="btn-primary" id="btnContinueNotice" disabled>CONTINUAR</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="regModal">
-    <div class="modal">
-      <h2>INSCRIPCIÓN AL TORNEO</h2>
-      <form id="regForm">
-        <div class="field-group">
-          <label class="field-label" for="discord">Usuario de Discord</label>
-          <input id="discord" type="text" placeholder="ej. tu_usuario" required />
-          <label class="confirm-row" for="confirmDiscord"><input type="checkbox" id="confirmDiscord" required /><span class="confirm-text">CONFIRMO</span></label>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="dbdId">ID / Nombre exacto en DBD</label>
-          <input id="dbdId" type="text" placeholder="ej. Jugador#1234" required />
-          <label class="confirm-row" for="confirmDbdId"><input type="checkbox" id="confirmDbdId" required /><span class="confirm-text">CONFIRMO</span></label>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="plataforma">Plataforma</label>
-          <select id="plataforma" required>
-            <option value="" disabled selected>Selecciona</option>
-            <option value="PC">PC</option>
-            <option value="PlayStation">PlayStation</option>
-            <option value="Xbox">Xbox</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="pais">País</label>
-          <select id="pais" required>
-            <option value="" disabled selected>Selecciona tu país</option>
-            <option value="México">México</option>
-            <option value="Perú">Perú</option>
-            <option value="Estados Unidos">Estados Unidos</option>
-            <option value="Argentina">Argentina</option>
-            <option value="Colombia">Colombia</option>
-            <option value="Bolivia">Bolivia</option>
-            <option value="Chile">Chile</option>
-            <option value="Venezuela">Venezuela</option>
-            <option value="Ecuador">Ecuador</option>
-            <option value="Costa Rica">Costa Rica</option>
-            <option value="Puerto Rico">Puerto Rico</option>
-            <option value="Guatemala">Guatemala</option>
-            <option value="Republica Dominicana">Republica Dominicana</option>
-            <option value="Uruguay">Uruguay</option>
-            <option value="Cuba">Cuba</option>
-            <option value="Honduras">Honduras</option>
-            <option value="Paraguay">Paraguay</option>
-            <option value="Panama">Panama</option>
-            <option value="Nicaragua">Nicaragua</option>
-            <option value="Brasil">Brasil</option>
-          </select>
-          <label class="confirm-row" for="confirmPais"><input type="checkbox" id="confirmPais" required /><span class="confirm-text">CONFIRMO</span></label>
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="rol">Rol</label>
-          <select id="rol" required>
-            <option value="" disabled selected>Selecciona</option>
-            <option value="Killer" id="optKiller">KILLER</option>
-            <option value="Survivor" id="optSurvivor">SURVIVOR</option>
-          </select>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" id="btnCloseModal">CANCELAR</button>
-          <button type="submit" class="btn-primary">ENVIAR</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- LOGIN STAFF / ADMIN (SUPABASE AUTH) -->
   <div class="modal-bg" id="authModal">
     <div class="modal">
@@ -1608,20 +1598,22 @@
     </div>
   </div>
 
-  <!-- MODAL BUSCADOR DE SUPLENTE -->
+  <!-- MODAL SELECTOR MANUAL DE JUGADOR PARA EQUIPO -->
   <div class="modal-bg" id="subPickerModal">
     <div class="modal" style="max-width:620px;">
-      <h2>BUSCAR SUPLENTE</h2>
-      <div class="panel-stats" id="subPickerTargetLabel">Seleccionar suplente para equipo</div>
+      <h2>ASIGNAR AL EQUIPO</h2>
+      <div class="panel-stats" id="subPickerTargetLabel">Seleccionar jugador para equipo</div>
       <div class="trainer-filters" style="margin-bottom:8px;">
         <input id="subFilterName" type="search" placeholder="Buscar por nombre o ID DBD..." />
-        <input id="subFilterCountry" type="text" placeholder="Filtrar por país..." />
+        <input id="subFilterCountry" type="text" placeholder="Filtrar por país / región (NA/SA)..." />
       </div>
       <div class="trainer-filters-row" style="margin-bottom:12px;">
         <select id="subFilterRole">
-          <option value="ALL">Todos los bandos suplentes</option>
-          <option value="Suplente Killer">Suplente Killer</option>
-          <option value="Suplente Survivor">Suplente Survivor</option>
+          <option value="ALL">Todos los inscritos</option>
+          <option value="Killer">Killers</option>
+          <option value="Survivor">Survivors</option>
+          <option value="Suplente Killer">Suplentes Killer</option>
+          <option value="Suplente Survivor">Suplentes Survivor</option>
         </select>
         <select id="subFilterPlatform">
           <option value="ALL">Todas las plataformas</option>
@@ -1743,8 +1735,18 @@
       "El Animatrónico", "La Krasue", "El Primero", "El Aterrador"
     ];
 
+    const HERO_BADGE_OPTIONS = [
+      "1 DÍA PARA EL TORNEO",
+      "TORNEO HOY",
+      "TORNEO EN VIVO"
+    ];
+
     function crearPartidaVacia() {
       return { map: UNCONFIRMED_MAP.name, confirmedMap: false, killer: "Sin confirmar", count: 0, rawScore: 0, roundedScore: 0 };
+    }
+
+    function crearEquiposVacios() {
+      return [0, 1, 2, 3].map(i => ({ team: i + 1, killerUid: null, survivorUids: [null, null, null, null] }));
     }
 
     function normalizarRegistro(r) {
@@ -1771,10 +1773,22 @@
 
     function normalizarTeams(raw) {
       const base = raw && typeof raw === "object" ? raw : {};
+      const normRound = (arr) => {
+        const list = Array.isArray(arr) ? arr : [];
+        return [0, 1, 2, 3].map(i => {
+          const item = list[i] || {};
+          const surs = Array.isArray(item.survivorUids) ? item.survivorUids : [];
+          return {
+            team: i + 1,
+            killerUid: item.killerUid || null,
+            survivorUids: [surs[0] || null, surs[1] || null, surs[2] || null, surs[3] || null]
+          };
+        });
+      };
       return {
         activeRound: base.activeRound === 2 ? 2 : 1,
-        round1: Array.isArray(base.round1) ? base.round1 : [],
-        round2: Array.isArray(base.round2) ? base.round2 : [],
+        round1: normRound(base.round1),
+        round2: normRound(base.round2),
         playedMatch2Ids: Array.isArray(base.playedMatch2Ids) ? base.playedMatch2Ids : []
       };
     }
@@ -1799,12 +1813,18 @@
     let registros = [];
     let descalificados = [];
     let configTorneo = {
-      boardClosed: false, showScheduleBox: false, defined: false, day: "", month: "", year: "", hour: "", minute: "", period: "PM"
+      boardClosed: false,
+      showScheduleBox: false,
+      showPhase1: true,
+      showPhase2: true,
+      showStreamCard: true,
+      heroBadge: "1 DÍA PARA EL TORNEO",
+      defined: false, day: "", month: "", year: "", hour: "", minute: "", period: "PM"
     };
     let teamsState = {
       activeRound: 1,
-      round1: [],
-      round2: [],
+      round1: crearEquiposVacios(),
+      round2: crearEquiposVacios(),
       playedMatch2Ids: []
     };
     let activeSession = null;
@@ -1838,8 +1858,21 @@
     const teamsStatusNote = document.getElementById("teamsStatusNote");
     const btnRound1 = document.getElementById("btnRound1");
     const btnRound2 = document.getElementById("btnRound2");
-    const btnShuffleTeams = document.getElementById("btnShuffleTeams");
+    const btnClearPhaseTeams = document.getElementById("btnClearPhaseTeams");
     const btnResetPlayedM2 = document.getElementById("btnResetPlayedM2");
+    const rouletteCanvas = document.getElementById("rouletteCanvas");
+    const btnSpinRoulette = document.getElementById("btnSpinRoulette");
+    const rouletteResultImg = document.getElementById("rouletteResultImg");
+    const rouletteResultName = document.getElementById("rouletteResultName");
+    const phase1Section = document.getElementById("fase-1");
+    const phase2Section = document.getElementById("fase-2");
+    const publicPhase1Grid = document.getElementById("publicPhase1Grid");
+    const publicPhase2Grid = document.getElementById("publicPhase2Grid");
+    const streamCardLink = document.getElementById("streamCardLink");
+    const heroBadgeSelect = document.getElementById("heroBadgeSelect");
+    const btnTogglePhase1 = document.getElementById("btnTogglePhase1");
+    const btnTogglePhase2 = document.getElementById("btnTogglePhase2");
+    const btnToggleStreamCard = document.getElementById("btnToggleStreamCard");
     const subPickerModal = document.getElementById("subPickerModal");
     const subPickerTargetLabel = document.getElementById("subPickerTargetLabel");
     const subFilterName = document.getElementById("subFilterName");
@@ -1854,27 +1887,8 @@
     const disqualifiedTriggerWrap = document.getElementById("disqualifiedTriggerWrap");
     const btnBackTop = document.getElementById("btnBackTop");
 
-    const killerCountEl = document.getElementById("killerCount");
-    const survivorCountEl = document.getElementById("survivorCount");
-    const killerBar = document.getElementById("killerBar");
-    const survivorBar = document.getElementById("survivorBar");
-    const killerStatus = document.getElementById("killerStatus");
-    const survivorStatus = document.getElementById("survivorStatus");
-    const killerSubWrap = document.getElementById("killerSubWrap");
-    const survivorSubWrap = document.getElementById("survivorSubWrap");
-    const killerSubBadge = document.getElementById("killerSubBadge");
-    const survivorSubBadge = document.getElementById("survivorSubBadge");
-    const killerHelpBtn = document.getElementById("killerHelpBtn");
-    const survivorHelpBtn = document.getElementById("survivorHelpBtn");
-    const optKiller = document.getElementById("optKiller");
-    const optSurvivor = document.getElementById("optSurvivor");
     const topStatusText = document.getElementById("topStatusText");
     const topStatusDot = document.getElementById("topStatusDot");
-    const btnHeroReg = document.getElementById("btnHeroReg");
-    const noticeModal = document.getElementById("noticeModal");
-    const acceptCondition = document.getElementById("acceptCondition");
-    const btnContinueNotice = document.getElementById("btnContinueNotice");
-    const regModal = document.getElementById("regModal");
     const totalInscritosPill = document.getElementById("totalInscritosPill");
     const rosterKillerBadge = document.getElementById("rosterKillerBadge");
     const rosterSurvivorBadge = document.getElementById("rosterSurvivorBadge");
@@ -2045,6 +2059,100 @@
     killer1Select.innerHTML = killerOptionsHtml;
     killer2Select.innerHTML = killerOptionsHtml;
 
+    /* RULETA DE MAPAS */
+    let rouletteAngle = 0;
+    let isSpinningRoulette = false;
+    const rouletteColors = ["#14532d", "#7f1d1d", "#1e3a5f", "#4c1d95", "#78350f", "#134e4a", "#831843", "#365314"];
+
+    function drawRoulette(angle = rouletteAngle) {
+      if (!rouletteCanvas) return;
+      const ctx = rouletteCanvas.getContext("2d");
+      const size = rouletteCanvas.width;
+      const r = size / 2;
+      const count = MAPS_CATALOG.length;
+      const slice = (Math.PI * 2) / count;
+
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.translate(r, r);
+      ctx.rotate(angle);
+
+      for (let i = 0; i < count; i++) {
+        const start = i * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r - 6, start, end);
+        ctx.closePath();
+        ctx.fillStyle = rouletteColors[i % rouletteColors.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(242, 201, 76, 0.45)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#f4f9f6";
+        ctx.font = "700 12px Roboto, sans-serif";
+        ctx.fillText(MAPS_CATALOG[i].name, r - 18, 4);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 26, 0, Math.PI * 2);
+      ctx.fillStyle = "#080d0b";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#f2c94c";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function spinRoulette() {
+      if (isSpinningRoulette || !MAPS_CATALOG.length) return;
+      isSpinningRoulette = true;
+      btnSpinRoulette.disabled = true;
+
+      const count = MAPS_CATALOG.length;
+      const slice = (Math.PI * 2) / count;
+      const targetIndex = Math.floor(Math.random() * count);
+      const startAngle = rouletteAngle;
+      const pointerAngle = (Math.PI * 1.5) - (targetIndex * slice + slice / 2);
+      const extraSpins = (Math.PI * 2) * (5 + Math.floor(Math.random() * 3));
+      const normalizedCurrent = ((startAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      const normalizedTarget = ((pointerAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let delta = normalizedTarget - normalizedCurrent;
+      if (delta < 0) delta += Math.PI * 2;
+      const finalAngle = startAngle + extraSpins + delta;
+
+      const duration = 3400;
+      const startTime = performance.now();
+
+      const animate = (now) => {
+        const t = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        rouletteAngle = startAngle + (finalAngle - startAngle) * eased;
+        drawRoulette(rouletteAngle);
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          rouletteAngle = finalAngle % (Math.PI * 2);
+          drawRoulette(rouletteAngle);
+          const picked = MAPS_CATALOG[targetIndex];
+          rouletteResultName.textContent = picked.name;
+          rouletteResultImg.src = picked.img;
+          rouletteResultImg.alt = picked.name;
+          isSpinningRoulette = false;
+          btnSpinRoulette.disabled = false;
+        }
+      };
+      requestAnimationFrame(animate);
+    }
+
+    btnSpinRoulette.addEventListener("click", spinRoulette);
+    drawRoulette(0);
+
     function setTrainerTab(tabId) {
       if (tabId === "tab-testeos" && !isAdminRole()) tabId = "tab-usuario";
       document.querySelectorAll(".trainer-nav-btn").forEach(b => {
@@ -2056,10 +2164,12 @@
         "tab-testeos": "TESTEOS",
         "tab-jugadores": "JUGADORES",
         "tab-equipos": "EQUIPOS",
-        "tab-estado": "ESTADO DE TABLA"
+        "tab-ruleta": "RULETA",
+        "tab-estado": "ESTADO"
       };
       trainerTabTitle.textContent = labels[tabId] || "USUARIO";
       if (tabId === "tab-equipos") renderTeamsTab();
+      if (tabId === "tab-ruleta") drawRoulette(rouletteAngle);
     }
 
     document.querySelectorAll(".trainer-nav-btn").forEach(btn => {
@@ -2106,7 +2216,11 @@
           year: String(configTorneo.year || ""),
           hour: String(configTorneo.hour || ""),
           minute: String(configTorneo.minute || ""),
-          period: configTorneo.period === "AM" ? "AM" : "PM"
+          period: configTorneo.period === "AM" ? "AM" : "PM",
+          heroBadge: HERO_BADGE_OPTIONS.includes(configTorneo.heroBadge) ? configTorneo.heroBadge : "1 DÍA PARA EL TORNEO",
+          showPhase1: Boolean(configTorneo.showPhase1),
+          showPhase2: Boolean(configTorneo.showPhase2),
+          showStreamCard: Boolean(configTorneo.showStreamCard)
         },
         teams_json: normalizarTeams(teamsState),
         updated_at: new Date().toISOString()
@@ -2168,6 +2282,10 @@
           configTorneo = {
             boardClosed: Boolean(s.board_closed),
             showScheduleBox: Boolean(s.show_schedule_box),
+            showPhase1: sched.showPhase1 !== undefined ? Boolean(sched.showPhase1) : true,
+            showPhase2: sched.showPhase2 !== undefined ? Boolean(sched.showPhase2) : true,
+            showStreamCard: sched.showStreamCard !== undefined ? Boolean(sched.showStreamCard) : true,
+            heroBadge: HERO_BADGE_OPTIONS.includes(sched.heroBadge) ? sched.heroBadge : "1 DÍA PARA EL TORNEO",
             defined: Boolean(sched.defined),
             day: String(sched.day || ""),
             month: String(sched.month || ""),
@@ -2216,78 +2334,63 @@
     function pruneTeamsAgainstRegistros() {
       const validUids = new Set(registros.map(r => r.uid));
       teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(uid => validUids.has(uid));
+      teamsState = normalizarTeams(teamsState);
       [teamsState.round1, teamsState.round2].forEach(roundTeams => {
-        if (!Array.isArray(roundTeams)) return;
         roundTeams.forEach(team => {
           if (team.killerUid && !validUids.has(team.killerUid)) team.killerUid = null;
-          if (Array.isArray(team.survivorUids)) {
-            team.survivorUids = team.survivorUids.map(uid => (uid && validUids.has(uid) ? uid : null));
-          }
+          team.survivorUids = team.survivorUids.map(uid => (uid && validUids.has(uid) ? uid : null));
         });
       });
     }
 
-    function shuffleArray(list) {
-      const arr = [...list];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
-
-    function buildTeamsForRound(roundNum, avoidRound1Pairs = false) {
-      const playedM2Set = new Set(teamsState.playedMatch2Ids || []);
-      const eligibleKillers = registros.filter(r => r.rol === "Killer" && (roundNum === 1 || !playedM2Set.has(r.uid)));
-      const eligibleSurvivors = registros.filter(r => r.rol === "Survivor" && (roundNum === 1 || !playedM2Set.has(r.uid)));
-
-      const kPool = shuffleArray(eligibleKillers);
-      const sPool = shuffleArray(eligibleSurvivors);
-
-      const usedK = new Set();
-      const usedS = new Set();
-      const teams = [];
-
-      for (let i = 0; i < 4; i++) {
-        let killer = kPool.find(k => !usedK.has(k.uid)) || null;
-        if (avoidRound1Pairs && killer && teamsState.round1[i] && teamsState.round1[i].killerUid === killer.uid) {
-          const alt = kPool.find(k => !usedK.has(k.uid) && k.uid !== killer.uid);
-          if (alt) killer = alt;
-        }
-        if (killer) usedK.add(killer.uid);
-
-        const squad = [];
-        for (let s = 0; s < 4; s++) {
-          const sur = sPool.find(p => !usedS.has(p.uid)) || null;
-          if (sur) {
-            usedS.add(sur.uid);
-            squad.push(sur.uid);
-          } else {
-            squad.push(null);
-          }
-        }
-
-        teams.push({
-          team: i + 1,
-          killerUid: killer ? killer.uid : null,
-          survivorUids: squad
-        });
-      }
-      return teams;
-    }
-
-    function ensureTeamsInitialized() {
-      pruneTeamsAgainstRegistros();
-      if (!Array.isArray(teamsState.round1) || teamsState.round1.length !== 4) {
-        teamsState.round1 = buildTeamsForRound(1, false);
-      }
-      if (!Array.isArray(teamsState.round2) || teamsState.round2.length !== 4) {
-        teamsState.round2 = buildTeamsForRound(2, true);
-      }
-    }
-
     function getPlayerByUid(uid) {
       return registros.find(r => r.uid === uid) || null;
+    }
+
+    function renderPublicPhaseGrid(container, teams) {
+      const list = normalizarTeams({ round1: teams }).round1;
+      container.innerHTML = list.map((team, idx) => {
+        const killer = team.killerUid ? getPlayerByUid(team.killerUid) : null;
+        const killerHtml = `
+          <div class="phase-slot killer-slot">
+            <div>
+              <div class="phase-slot-role killer role-badge-exempt">KILLER</div>
+              <div class="phase-slot-player">${killer ? escapeHtml(killer.discord) : "Por asignar"}</div>
+              <div class="phase-slot-sub">${killer ? `${escapeHtml(killer.dbdId)} • ${escapeHtml(killer.plataforma)}${killer.pais ? ` • ${escapeHtml(killer.pais)}` : ""}` : "Esperando asignación manual"}</div>
+            </div>
+          </div>
+        `;
+        const survivorsHtml = [0, 1, 2, 3].map(sIdx => {
+          const sur = team.survivorUids[sIdx] ? getPlayerByUid(team.survivorUids[sIdx]) : null;
+          return `
+            <div class="phase-slot survivor-slot">
+              <div>
+                <div class="phase-slot-role survivor role-badge-exempt">SURVIVOR #${sIdx + 1}</div>
+                <div class="phase-slot-player">${sur ? escapeHtml(sur.discord) : "Por asignar"}</div>
+                <div class="phase-slot-sub">${sur ? `${escapeHtml(sur.dbdId)} • ${escapeHtml(sur.plataforma)}${sur.pais ? ` • ${escapeHtml(sur.pais)}` : ""}` : "Hueco libre"}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="phase-team-card">
+            <div class="phase-team-head">
+              <span class="phase-team-name">EQUIPO ${idx + 1}</span>
+            </div>
+            ${killerHtml}
+            ${survivorsHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPublicPhases() {
+      pruneTeamsAgainstRegistros();
+      phase1Section.classList.toggle("hidden", !configTorneo.showPhase1);
+      phase2Section.classList.toggle("hidden", !configTorneo.showPhase2);
+      renderPublicPhaseGrid(publicPhase1Grid, teamsState.round1);
+      renderPublicPhaseGrid(publicPhase2Grid, teamsState.round2);
     }
 
     function renderSubPickerList() {
@@ -2297,10 +2400,9 @@
       const roleQ = subFilterRole.value;
       const platQ = subFilterPlatform.value;
 
-      const subs = registros
+      const list = registros
         .map((r, idx) => ({ r, idx }))
         .filter(({ r }) => {
-          if (r.rol !== "Suplente Killer" && r.rol !== "Suplente Survivor") return false;
           if (roleQ !== "ALL" && r.rol !== roleQ) return false;
           if (platQ !== "ALL" && r.plataforma !== platQ) return false;
           if (countryQ && !normalizarTexto(r.pais).includes(countryQ)) return false;
@@ -2308,19 +2410,19 @@
           return true;
         });
 
-      if (!subs.length) {
-        subPickerList.innerHTML = `<div class="board-empty">No hay suplentes que coincidan con los filtros.</div>`;
+      if (!list.length) {
+        subPickerList.innerHTML = `<div class="board-empty">No hay jugadores que coincidan con los filtros.</div>`;
         return;
       }
 
-      subPickerList.innerHTML = subs.map(({ r, idx }) => `
+      subPickerList.innerHTML = list.map(({ r, idx }) => `
         <div class="trainer-player-row">
           <div class="trainer-player-meta">
             <div class="trainer-player-name">[${escapeHtml(r.rol)}] ${escapeHtml(r.discord)}</div>
-            <div class="trainer-player-sub">${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • ${escapeHtml(r.pais || "N/A")}</div>
+            <div class="trainer-player-sub">${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • ${escapeHtml(r.pais || "Sin región")}</div>
           </div>
           <div class="trainer-player-actions">
-            <button type="button" class="btn-admin" data-pick-sub="${idx}">AÑADIR AL EQUIPO</button>
+            <button type="button" class="btn-admin" data-pick-sub="${idx}">ASIGNAR</button>
           </div>
         </div>
       `).join("");
@@ -2328,12 +2430,11 @@
 
     function openSubPicker(tIdx, kind, sIdx = null) {
       pendingSubSlot = { tIdx, kind, sIdx };
-      const defaultRole = kind === "killer" ? "Suplente Killer" : "Suplente Survivor";
-      subPickerTargetLabel.textContent = `Equipo ${tIdx + 1} — Hueco ${kind === "killer" ? "Killer" : `Survivor #${sIdx + 1}`}`;
+      subPickerTargetLabel.textContent = `FASE ${teamsState.activeRound} — Equipo ${tIdx + 1} — ${kind === "killer" ? "Killer" : `Survivor #${sIdx + 1}`}`;
       subFilterName.value = "";
       subFilterCountry.value = "";
       subFilterPlatform.value = "ALL";
-      subFilterRole.value = defaultRole;
+      subFilterRole.value = "ALL";
       renderSubPickerList();
       openModal(subPickerModal);
     }
@@ -2352,8 +2453,8 @@
       const btn = e.target.closest("[data-pick-sub]");
       if (!btn || !pendingSubSlot || !isStaffOrAdmin()) return;
       const idx = Number(btn.getAttribute("data-pick-sub"));
-      const sub = registros[idx];
-      if (!sub) return;
+      const player = registros[idx];
+      if (!player) return;
 
       const { tIdx, kind, sIdx } = pendingSubSlot;
       const round = teamsState.activeRound === 2 ? 2 : 1;
@@ -2361,35 +2462,17 @@
       const team = teams[tIdx];
       if (!team) return;
 
-      if (kind === "killer") {
-        const currentKillers = registros.filter(r => r.rol === "Killer").length;
-        if (currentKillers >= MAX_KILLERS && team.killerUid) {
-          await deletePlayerFromSupabase(team.killerUid);
-          registros = registros.filter(r => r.uid !== team.killerUid);
-        }
-        sub.rol = "Killer";
-        team.killerUid = sub.uid;
-      } else {
-        const currentSurvivors = registros.filter(r => r.rol === "Survivor").length;
-        const slotUid = team.survivorUids[sIdx];
-        if (currentSurvivors >= MAX_SURVIVORS && slotUid) {
-          await deletePlayerFromSupabase(slotUid);
-          registros = registros.filter(r => r.uid !== slotUid);
-        }
-        sub.rol = "Survivor";
-        team.survivorUids[sIdx] = sub.uid;
-      }
+      if (kind === "killer") team.killerUid = player.uid;
+      else team.survivorUids[sIdx] = player.uid;
 
-      await upsertPlayerToSupabase(sub);
       await saveStateToSupabase();
-
       pendingSubSlot = null;
       closeModal(subPickerModal);
       actualizarUI();
     });
 
     function renderTeamsTab() {
-      ensureTeamsInitialized();
+      pruneTeamsAgainstRegistros();
       const round = teamsState.activeRound === 2 ? 2 : 1;
       const teams = round === 2 ? teamsState.round2 : teamsState.round1;
       const playedSet = new Set(teamsState.playedMatch2Ids || []);
@@ -2397,9 +2480,7 @@
       btnRound1.classList.toggle("gold", round === 1);
       btnRound2.classList.toggle("gold", round === 2);
 
-      teamsStatusNote.textContent = round === 1
-        ? "Partida 1: 4 equipos sin repetir jugadores. Al pasar a Partida 2 se restablece la rotación."
-        : `Partida 2 (rotación restablecida): ${playedSet.size} jugador(es) bloqueado(s) por ya haber jugado la 2da partida.`;
+      teamsStatusNote.textContent = `Editando FASE ${round} desde cero (manual NA con NA / SA con SA). Se sincroniza con la página principal.`;
 
       teamsGrid.innerHTML = teams.map((team, tIdx) => {
         const killer = team.killerUid ? getPlayerByUid(team.killerUid) : null;
@@ -2409,15 +2490,14 @@
             <div class="team-slot-info">
               <div class="team-slot-role killer">KILLER</div>
               <div class="team-slot-name">${killer ? escapeHtml(killer.discord) : "Sin asignar"}</div>
-              <div class="team-slot-sub">${killer ? escapeHtml(killer.dbdId) : "Hueco libre"}</div>
+              <div class="team-slot-sub">${killer ? `${escapeHtml(killer.dbdId)} • ${escapeHtml(killer.pais || "N/A")}` : "Hueco libre"}</div>
             </div>
             <div class="team-slot-btns">
+              <button type="button" class="btn-mini" data-team-action="pick-k" data-team="${tIdx}">${killer ? "Cambiar" : "+ Asignar"}</button>
               ${killer ? `
-                <button type="button" class="btn-mini ${killerPlayed ? "played" : "gold"}" data-team-action="toggle-m2" data-uid="${escapeHtml(killer.uid)}">${killerPlayed ? "Jugó M2 ✓" : "Marcar M2"}</button>
-                <button type="button" class="btn-mini danger" data-team-action="remove-k" data-team="${tIdx}" data-uid="${escapeHtml(killer.uid)}">Quitar</button>
-              ` : `
-                <button type="button" class="btn-mini" data-team-action="sub-k" data-team="${tIdx}">+ Suplente</button>
-              `}
+                <button type="button" class="btn-mini ${killerPlayed ? "played" : "gold"}" data-team-action="toggle-m2" data-uid="${escapeHtml(killer.uid)}">${killerPlayed ? "M2 ✓" : "M2"}</button>
+                <button type="button" class="btn-mini danger" data-team-action="clear-k" data-team="${tIdx}">Vaciar</button>
+              ` : ""}
             </div>
           </div>
         `;
@@ -2431,15 +2511,14 @@
               <div class="team-slot-info">
                 <div class="team-slot-role">SURVIVOR #${sIdx + 1}</div>
                 <div class="team-slot-name">${sur ? escapeHtml(sur.discord) : "Sin asignar"}</div>
-                <div class="team-slot-sub">${sur ? escapeHtml(sur.dbdId) : "Hueco libre"}</div>
+                <div class="team-slot-sub">${sur ? `${escapeHtml(sur.dbdId)} • ${escapeHtml(sur.pais || "N/A")}` : "Hueco libre"}</div>
               </div>
               <div class="team-slot-btns">
+                <button type="button" class="btn-mini" data-team-action="pick-s" data-team="${tIdx}" data-slot="${sIdx}">${sur ? "Cambiar" : "+ Asignar"}</button>
                 ${sur ? `
-                  <button type="button" class="btn-mini ${surPlayed ? "played" : "gold"}" data-team-action="toggle-m2" data-uid="${escapeHtml(sur.uid)}">${surPlayed ? "Jugó M2 ✓" : "Marcar M2"}</button>
-                  <button type="button" class="btn-mini danger" data-team-action="remove-s" data-team="${tIdx}" data-slot="${sIdx}" data-uid="${escapeHtml(sur.uid)}">Quitar</button>
-                ` : `
-                  <button type="button" class="btn-mini" data-team-action="sub-s" data-team="${tIdx}" data-slot="${sIdx}">+ Suplente</button>
-                `}
+                  <button type="button" class="btn-mini ${surPlayed ? "played" : "gold"}" data-team-action="toggle-m2" data-uid="${escapeHtml(sur.uid)}">${surPlayed ? "M2 ✓" : "M2"}</button>
+                  <button type="button" class="btn-mini danger" data-team-action="clear-s" data-team="${tIdx}" data-slot="${sIdx}">Vaciar</button>
+                ` : ""}
               </div>
             </div>
           `;
@@ -2448,8 +2527,7 @@
         return `
           <div class="team-card">
             <div class="team-card-head">
-              <span class="team-card-title">EQUIPO / LOBBY ${team.team}</span>
-              <span class="roster-count-badge">PARTIDA ${round}</span>
+              <span class="team-card-title">EQUIPO ${team.team}</span>
             </div>
             ${killerHtml}
             ${surHtml}
@@ -2468,18 +2546,17 @@
     btnRound2.addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
       teamsState.activeRound = 2;
-      teamsState.round2 = buildTeamsForRound(2, true);
       await saveStateToSupabase();
       renderTeamsTab();
     });
 
-    btnShuffleTeams.addEventListener("click", async () => {
+    btnClearPhaseTeams.addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
       const round = teamsState.activeRound === 2 ? 2 : 1;
-      if (round === 1) teamsState.round1 = buildTeamsForRound(1, false);
-      else teamsState.round2 = buildTeamsForRound(2, true);
+      if (round === 1) teamsState.round1 = crearEquiposVacios();
+      else teamsState.round2 = crearEquiposVacios();
       await saveStateToSupabase();
-      renderTeamsTab();
+      actualizarUI();
     });
 
     btnResetPlayedM2.addEventListener("click", async () => {
@@ -2507,27 +2584,17 @@
         teamsState.playedMatch2Ids = Array.from(set);
         await saveStateToSupabase();
         actualizarUI();
-      } else if (action === "remove-k" || action === "remove-s") {
-        const uid = btn.getAttribute("data-uid");
-        const playerIdx = registros.findIndex(r => r.uid === uid);
-        const target = playerIdx >= 0 ? registros[playerIdx] : null;
-        if (!target) {
-          if (action === "remove-k" && teams[tIdx]) teams[tIdx].killerUid = null;
-          if (action === "remove-s" && teams[tIdx]) teams[tIdx].survivorUids[sIdx] = null;
-          await saveStateToSupabase();
-          return actualizarUI();
-        }
-        pendingRemovePayload = {
-          playerIdx,
-          uid: target.uid,
-          fromTeam: { round, tIdx, kind: action === "remove-k" ? "killer" : "survivor", sIdx }
-        };
-        removeTargetLabel.textContent = `${target.discord} (${target.dbdId}) — [${target.rol}]`;
-        removeModalReason.value = "";
-        openModal(removeReasonModal);
-      } else if (action === "sub-k") {
+      } else if (action === "clear-k") {
+        if (teams[tIdx]) teams[tIdx].killerUid = null;
+        await saveStateToSupabase();
+        actualizarUI();
+      } else if (action === "clear-s") {
+        if (teams[tIdx]) teams[tIdx].survivorUids[sIdx] = null;
+        await saveStateToSupabase();
+        actualizarUI();
+      } else if (action === "pick-k") {
         return openSubPicker(tIdx, "killer", null);
-      } else if (action === "sub-s") {
+      } else if (action === "pick-s") {
         return openSubPicker(tIdx, "survivor", sIdx);
       }
     });
@@ -2655,6 +2722,23 @@
       return `${d}/${m}/${y} — ${h}:${min} ${p}`;
     }
 
+    function actualizarHeroBadge() {
+      const badge = HERO_BADGE_OPTIONS.includes(configTorneo.heroBadge) ? configTorneo.heroBadge : "1 DÍA PARA EL TORNEO";
+      topStatusText.textContent = badge;
+      if (badge === "TORNEO EN VIVO") {
+        topStatusDot.className = "dot live";
+        document.body.classList.add("live-red-mode");
+      } else if (badge === "TORNEO HOY") {
+        topStatusDot.className = "dot";
+        document.body.classList.remove("live-red-mode");
+      } else {
+        topStatusDot.className = "dot sub";
+        document.body.classList.remove("live-red-mode");
+      }
+      heroBadgeSelect.value = badge;
+      streamCardLink.classList.toggle("hidden", !configTorneo.showStreamCard);
+    }
+
     function actualizarEstadoTablaYHorario() {
       const isClosed = Boolean(configTorneo.boardClosed);
       scheduleBanner.classList.toggle("visible", Boolean(configTorneo.showScheduleBox));
@@ -2665,6 +2749,13 @@
       disqualifiedTriggerWrap.classList.toggle("hidden", isClosed);
       if (isClosed) closeModal(disqualifiedModal);
 
+      btnTogglePhase1.textContent = configTorneo.showPhase1 ? "Fase 1: Visible" : "Fase 1: Oculta";
+      btnTogglePhase2.textContent = configTorneo.showPhase2 ? "Fase 2: Visible" : "Fase 2: Oculta";
+      btnToggleStreamCard.textContent = configTorneo.showStreamCard ? "Stream: Visible" : "Stream: Oculto";
+      btnTogglePhase1.classList.toggle("danger", !configTorneo.showPhase1);
+      btnTogglePhase2.classList.toggle("danger", !configTorneo.showPhase2);
+      btnToggleStreamCard.classList.toggle("danger", !configTorneo.showStreamCard);
+
       btnToggleBoard.textContent = isClosed ? "Abrir tabla de clasificación" : "Cerrar tabla de clasificación";
       btnToggleSchedule.textContent = configTorneo.showScheduleBox ? "Ocultar recuadro fecha/hora" : "Mostrar recuadro fecha/hora";
     }
@@ -2674,7 +2765,7 @@
       for (let i = 0; i < maxSlots; i++) {
         const p = players[i];
         items.push(p
-          ? `<div class="player-slot filled"><div class="player-info"><div class="player-discord"><span class="slot-num">#${i + 1}</span>${escapeHtml(p.discord)}</div><div class="player-dbd">${escapeHtml(p.dbdId)}</div></div><span class="platform-tag">${escapeHtml(p.plataforma)}</span></div>`
+          ? `<div class="player-slot filled"><div class="player-info"><div class="player-discord"><span class="slot-num">#${i + 1}</span>${escapeHtml(p.discord)}</div><div class="player-dbd">${escapeHtml(p.dbdId)}</div></div><span class="platform-tag role-badge-exempt">${escapeHtml(p.plataforma)}</span></div>`
           : `<div class="player-slot"><div class="player-info"><div class="player-empty-text"><span class="slot-num">#${i + 1}</span>${emptyLabel}</div></div></div>`
         );
       }
@@ -2940,12 +3031,9 @@
       teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(id => id !== uid);
 
       [teamsState.round1, teamsState.round2].forEach((roundTeams) => {
-        if (!Array.isArray(roundTeams)) return;
         roundTeams.forEach((team) => {
           if (team.killerUid === uid) team.killerUid = null;
-          if (Array.isArray(team.survivorUids)) {
-            team.survivorUids = team.survivorUids.map(id => (id === uid ? null : id));
-          }
+          team.survivorUids = team.survivorUids.map(id => (id === uid ? null : id));
         });
       });
 
@@ -2962,6 +3050,37 @@
       pendingRemovePayload = null;
       closeModal(removeReasonModal);
       actualizarUI();
+    });
+
+    heroBadgeSelect.addEventListener("change", async () => {
+      if (!isStaffOrAdmin()) return;
+      configTorneo.heroBadge = HERO_BADGE_OPTIONS.includes(heroBadgeSelect.value) ? heroBadgeSelect.value : "1 DÍA PARA EL TORNEO";
+      actualizarHeroBadge();
+      await saveStateToSupabase();
+    });
+
+    btnTogglePhase1.addEventListener("click", async () => {
+      if (!isStaffOrAdmin()) return;
+      configTorneo.showPhase1 = !configTorneo.showPhase1;
+      actualizarEstadoTablaYHorario();
+      renderPublicPhases();
+      await saveStateToSupabase();
+    });
+
+    btnTogglePhase2.addEventListener("click", async () => {
+      if (!isStaffOrAdmin()) return;
+      configTorneo.showPhase2 = !configTorneo.showPhase2;
+      actualizarEstadoTablaYHorario();
+      renderPublicPhases();
+      await saveStateToSupabase();
+    });
+
+    btnToggleStreamCard.addEventListener("click", async () => {
+      if (!isStaffOrAdmin()) return;
+      configTorneo.showStreamCard = !configTorneo.showStreamCard;
+      actualizarHeroBadge();
+      actualizarEstadoTablaYHorario();
+      await saveStateToSupabase();
     });
 
     btnToggleBoard.addEventListener("click", async () => {
@@ -3023,61 +3142,15 @@
       schedPeriod.value = configTorneo.period || "PM";
       renderTrainerPlayers();
       renderTeamsTab();
+      drawRoulette(rouletteAngle);
+      actualizarHeroBadge();
       actualizarEstadoTablaYHorario();
     }
 
     function actualizarUI() {
-      ensureTeamsInitialized();
-      const k = registros.filter(r => r.rol === "Killer").length;
-      const s = registros.filter(r => r.rol === "Survivor").length;
-      const sk = registros.filter(r => r.rol === "Suplente Killer").length;
-      const ss = registros.filter(r => r.rol === "Suplente Survivor").length;
-      const kFull = k >= MAX_KILLERS, sFull = s >= MAX_SURVIVORS, skFull = sk >= MAX_SUB_KILLERS, ssFull = ss >= MAX_SUB_SURVIVORS;
-
-      killerCountEl.textContent = `${k} / ${MAX_KILLERS}`;
-      survivorCountEl.textContent = `${s} / ${MAX_SURVIVORS}`;
-      killerBar.style.width = `${Math.min(100, (k / MAX_KILLERS) * 100)}%`;
-      survivorBar.style.width = `${Math.min(100, (s / MAX_SURVIVORS) * 100)}%`;
-
-      killerStatus.textContent = kFull ? "LLENO" : "DISPONIBLE";
-      killerStatus.classList.toggle("full", kFull);
-      killerSubWrap.classList.toggle("show", kFull);
-      killerSubBadge.classList.toggle("full", skFull);
-      killerHelpBtn.classList.toggle("hidden", skFull);
-
-      survivorStatus.textContent = sFull ? "LLENO" : "DISPONIBLE";
-      survivorStatus.classList.toggle("full", sFull);
-      survivorSubWrap.classList.toggle("show", sFull);
-      survivorSubBadge.classList.toggle("full", ssFull);
-      survivorHelpBtn.classList.toggle("hidden", ssFull);
-
-      optKiller.value = kFull ? "Suplente Killer" : "Killer";
-      optKiller.textContent = kFull ? (skFull ? "SUPLENTES KILLER LLENOS" : "SUPLENTE PARA KILLER") : "KILLER";
-      optKiller.disabled = kFull && skFull;
-
-      optSurvivor.value = sFull ? "Suplente Survivor" : "Survivor";
-      optSurvivor.textContent = sFull ? (ssFull ? "SUPLENTES SURVIVOR LLENOS" : "SUPLENTE PARA SURVIVOR") : "SURVIVOR";
-      optSurvivor.disabled = sFull && ssFull;
-
-      if (kFull && sFull && skFull && ssFull) {
-        topStatusText.textContent = "CUPOS Y SUPLENTES LLENOS";
-        topStatusDot.className = "dot closed";
-        btnHeroReg.disabled = true; btnHeroReg.textContent = "CUPOS LLENOS";
-      } else if (kFull && sFull) {
-        topStatusText.textContent = "SUPLENTES ABIERTOS";
-        topStatusDot.className = "dot sub";
-        btnHeroReg.disabled = false; btnHeroReg.textContent = "INSCRIBIRME AHORA";
-      } else {
-        topStatusText.textContent = "INSCRIPCIONES ABIERTAS";
-        topStatusDot.className = "dot";
-        btnHeroReg.disabled = false; btnHeroReg.textContent = "INSCRIBIRME AHORA";
-      }
-
-      if (safeStorageGet("dbd_torneo_ya_inscrito", "") === "1") {
-        btnHeroReg.disabled = true;
-        btnHeroReg.textContent = "YA ESTÁS INSCRITO";
-      }
-
+      pruneTeamsAgainstRegistros();
+      actualizarHeroBadge();
+      renderPublicPhases();
       actualizarSesionUI();
       actualizarListaParticipantes();
       actualizarClasificacion();
@@ -3129,59 +3202,6 @@
 
     btnBackTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-    function abrirAviso() { acceptCondition.checked = false; btnContinueNotice.disabled = true; openModal(noticeModal); }
-    btnHeroReg.addEventListener("click", abrirAviso);
-    acceptCondition.addEventListener("change", () => { btnContinueNotice.disabled = !acceptCondition.checked; });
-    document.getElementById("btnCloseNotice").addEventListener("click", () => closeModal(noticeModal));
-    btnContinueNotice.addEventListener("click", () => { closeModal(noticeModal); openModal(regModal); });
-    document.getElementById("btnCloseModal").addEventListener("click", () => closeModal(regModal));
-
-    document.getElementById("regForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
-
-      try {
-        const payload = {
-          discord: document.getElementById("discord").value.trim(),
-          dbdId: document.getElementById("dbdId").value.trim(),
-          plataforma: document.getElementById("plataforma").value,
-          pais: document.getElementById("pais").value,
-          rol: document.getElementById("rol").value
-        };
-
-        const resp = await fetch("/api/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const result = await resp.json().catch(() => ({}));
-
-        if (!resp.ok || !result.ok) {
-          alert(result.error || "Ya existe una inscripción con tu IP, Discord o ID de DBD.");
-          return;
-        }
-
-        safeStorageSet("dbd_torneo_ya_inscrito", "1");
-
-        if (result.player) {
-          const normalized = normalizarRegistro(result.player);
-          const exists = registros.some(r => r.uid === normalized.uid);
-          if (!exists) registros.push(normalized);
-        }
-
-        e.target.reset();
-        closeModal(regModal);
-        actualizarUI();
-        alert("Inscripción registrada correctamente.");
-      } catch (err) {
-        console.error("Error enviando inscripción:", err);
-        alert("No se pudo guardar tu inscripción en este momento. Intenta de nuevo.");
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
-
     const fillRole = async (role, max, prefix, start) => {
       if (!isAdminRole()) return;
       const actual = registros.filter(r => r.rol === role).length;
@@ -3227,7 +3247,7 @@
       await sb.from("tournament_disqualified").delete().gt("id", 0);
       registros = [];
       descalificados = [];
-      teamsState = { activeRound: 1, round1: [], round2: [], playedMatch2Ids: [] };
+      teamsState = { activeRound: 1, round1: crearEquiposVacios(), round2: crearEquiposVacios(), playedMatch2Ids: [] };
       await saveStateToSupabase();
       actualizarUI();
     });
