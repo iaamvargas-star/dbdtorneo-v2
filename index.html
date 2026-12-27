@@ -1782,6 +1782,15 @@
       });
     }
 
+    function normalizarRol(rol) {
+      const raw = String(rol || "").trim().toLowerCase();
+      if (raw === "killer") return "Killer";
+      if (raw === "survivor") return "Survivor";
+      if (raw === "suplente killer") return "Suplente Killer";
+      if (raw === "suplente survivor") return "Suplente Survivor";
+      return String(rol || "Survivor").trim();
+    }
+
     function normalizarRegistro(r) {
       const normMatch = (m) => m ? {
         map: m.confirmedMap ? (m.map || UNCONFIRMED_MAP.name) : UNCONFIRMED_MAP.name,
@@ -1798,7 +1807,7 @@
         dbdId: r.dbd_id || r.dbdId || "",
         plataforma: r.plataforma || "PC",
         pais: r.pais || "",
-        rol: r.rol || "Survivor",
+        rol: normalizarRol(r.rol),
         match1: normMatch(r.match1),
         match2: normMatch(r.match2)
       };
@@ -2371,6 +2380,32 @@
       return registros.find(r => String(r.uid) === target) || null;
     }
 
+    function isAssignedKillerInPhases(uid) {
+      const target = String(uid || "");
+      if (!target) return false;
+      const inR1 = (teamsState.round1 || []).some(t => String(t.killerUid || "") === target);
+      const inR2 = (teamsState.round2 || []).some(t => String(t.killerUid || "") === target);
+      return inR1 || inR2;
+    }
+
+    function isAssignedSurvivorInPhases(uid) {
+      const target = String(uid || "");
+      if (!target) return false;
+      return [...(teamsState.round1 || []), ...(teamsState.round2 || [])]
+        .some(t => (t.survivorUids || []).some(id => String(id || "") === target));
+    }
+
+    function getEffectiveRole(player) {
+      if (!player) return "Survivor";
+      if (player.rol === "Killer" || (player.rol === "Suplente Killer" && isAssignedKillerInPhases(player.uid))) {
+        return "Killer";
+      }
+      if (player.rol === "Survivor" || (player.rol === "Suplente Survivor" && isAssignedSurvivorInPhases(player.uid))) {
+        return "Survivor";
+      }
+      return player.rol;
+    }
+
     function getPlayerPhases(uid) {
       const target = String(uid || "");
       if (!target) return { f1: null, f2: null };
@@ -2795,7 +2830,7 @@
       const baseMiles = Math.floor(n / 1000);
       return (n % 1000) > 500 ? baseMiles + 1 : baseMiles;
     }
-    function puntosPorUnidad(player) { return player.rol === "Killer" ? 3 : 5; }
+    function puntosPorUnidad(player) { return getEffectiveRole(player) === "Killer" ? 3 : 5; }
     function calcularPuntosPartida(player, partida) {
       return ((Math.max(0, Number(partida.count) || 0)) * puntosPorUnidad(player)) + (Math.max(0, Number(partida.roundedScore) || 0));
     }
@@ -2888,7 +2923,16 @@
       const isKillerBoard = roleName === "Killer";
       const listWithIdx = registros
         .map((player, idx) => ({ player, idx, total: calcularTotalJugador(player) }))
-        .filter(item => item.player.rol === roleName)
+        .filter(item => {
+          const effRole = getEffectiveRole(item.player);
+          if (roleName === "Killer") {
+            return effRole === "Killer" || (item.player.rol === "Suplente Killer" && isAssignedKillerInPhases(item.player.uid));
+          }
+          if (roleName === "Survivor") {
+            return effRole === "Survivor" || (item.player.rol === "Suplente Survivor" && isAssignedSurvivorInPhases(item.player.uid));
+          }
+          return effRole === roleName;
+        })
         .sort((a, b) => b.total !== a.total ? b.total - a.total : totalElimsEscapes(b.player) - totalElimsEscapes(a.player));
 
       if (!listWithIdx.length) {
@@ -2916,14 +2960,15 @@
     }
 
     function renderMatchDetailCard(label, player, partida) {
+      const effRole = getEffectiveRole(player);
       const perUnit = puntosPorUnidad(player);
       const count = Math.max(0, Number(partida.count) || 0);
       const unitPts = count * perUnit;
       const rawScore = Math.max(0, Number(partida.rawScore) || 0);
       const roundedPts = Math.max(0, Number(partida.roundedScore) || 0);
       const mapObj = getMapObj(partida);
-      const countTitle = player.rol === "Killer" ? "Num de eliminaciones" : "Num de escapes";
-      const killerRow = player.rol === "Killer"
+      const countTitle = effRole === "Killer" ? "Num de eliminaciones" : "Num de escapes";
+      const killerRow = effRole === "Killer"
         ? `<div class="detail-row-item"><span>Killer jugado:</span><strong>${escapeHtml(partida.killer || "Sin confirmar")}</strong></div>`
         : "";
       return `
@@ -2943,9 +2988,10 @@
     function abrirModalDetalles(idx) {
       const player = registros[idx];
       if (!player) return;
+      const effRole = getEffectiveRole(player);
       const phases = getPlayerPhases(player.uid);
       const phaseText = [phases.f1 ? `Fase 1: ${phases.f1}` : null, phases.f2 ? `Fase 2: ${phases.f2}` : null].filter(Boolean).join(" • ") || "Sin fase asignada";
-      detailTitle.textContent = player.rol === "Killer" ? "DETALLES — KILLER" : "DETALLES — SURVIVOR";
+      detailTitle.textContent = effRole === "Killer" ? "DETALLES — KILLER" : "DETALLES — SURVIVOR";
       detailPlayerMeta.textContent = `${player.discord} (${player.dbdId}) • ${player.plataforma} • ${phaseText}`;
       detailMatchesContainer.innerHTML = renderMatchDetailCard("Partida 1", player, player.match1) + renderMatchDetailCard("Partida 2", player, player.match2);
       detailGrandTotalBox.innerHTML = `<span>PUNTUACIÓN TOTAL:</span><strong>${calcularTotalJugador(player)} PTS</strong>`;
@@ -2988,8 +3034,9 @@
     function actualizarScorePreview() {
       if (editingIndex === null || !registros[editingIndex]) return;
       const player = registros[editingIndex];
+      const effRole = getEffectiveRole(player);
       const perUnit = puntosPorUnidad(player);
-      const unitWord = player.rol === "Killer" ? "elims" : "escapes";
+      const unitWord = effRole === "Killer" ? "elims" : "escapes";
       const c1 = Math.max(0, Math.floor(Number(count1Input.value) || 0));
       const r1 = redondearPuntuacionPartida(score1Input.value);
       const t1 = (c1 * perUnit) + r1;
@@ -3003,7 +3050,7 @@
       const player = registros[idx];
       if (!player) return;
       editingIndex = idx;
-      const isKiller = player.rol === "Killer";
+      const isKiller = getEffectiveRole(player) === "Killer";
       const unitLabel = isKiller ? "Eliminaciones (3 pts c/u)" : "Escapes individuales (5 pts c/u)";
       scoreModalTitle.textContent = isKiller ? "PUNTOS KILLER (2 PARTIDAS)" : "PUNTOS SURVIVOR (2 PARTIDAS)";
       scoreModalPlayer.textContent = `${player.discord} (${player.dbdId}) • Total actual: ${calcularTotalJugador(player)} pts`;
@@ -3037,7 +3084,7 @@
       e.preventDefault();
       if (!isStaffOrAdmin() || editingIndex === null || !registros[editingIndex]) return;
       const player = registros[editingIndex];
-      const isKiller = player.rol === "Killer";
+      const isKiller = getEffectiveRole(player) === "Killer";
       const m1Confirmed = map1Select.value !== UNCONFIRMED_MAP.name;
       const m2Confirmed = map2Select.value !== UNCONFIRMED_MAP.name;
       player.match1 = {
