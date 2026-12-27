@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -1066,7 +1066,7 @@
       <div class="phase-teams-grid" id="publicPhase2Grid"></div>
     </section>
 
-    <!-- CLASIFICACIÓN (SUBIDA ARRIBA PARA ACCESO RÁPIDO) -->
+    <!-- CLASIFICACIÓN -->
     <section id="clasificacion" class="section-shell" style="border-bottom:none;">
       <div class="section-head">
         <div>
@@ -1609,11 +1609,7 @@
       </div>
       <div class="trainer-filters-row" style="margin-bottom:12px;">
         <select id="subFilterRole">
-          <option value="ALL">Todos los inscritos</option>
-          <option value="Killer">Killers</option>
-          <option value="Survivor">Survivors</option>
-          <option value="Suplente Killer">Suplentes Killer</option>
-          <option value="Suplente Survivor">Suplentes Survivor</option>
+          <option value="ALL">Todos los disponibles</option>
         </select>
         <select id="subFilterPlatform">
           <option value="ALL">Todas las plataformas</option>
@@ -2393,8 +2389,27 @@
       renderPublicPhaseGrid(publicPhase2Grid, teamsState.round2);
     }
 
+    function getAssignedUidsInActiveRound() {
+      const round = teamsState.activeRound === 2 ? 2 : 1;
+      const teams = round === 2 ? teamsState.round2 : teamsState.round1;
+      const assigned = new Set();
+      teams.forEach(team => {
+        if (team.killerUid) assigned.add(team.killerUid);
+        (team.survivorUids || []).forEach(uid => {
+          if (uid) assigned.add(uid);
+        });
+      });
+      return assigned;
+    }
+
     function renderSubPickerList() {
       if (!pendingSubSlot) return;
+      const isKillerSlot = pendingSubSlot.kind === "killer";
+      const allowedRoles = isKillerSlot
+        ? ["Killer", "Suplente Killer"]
+        : ["Survivor", "Suplente Survivor"];
+      const assignedUids = getAssignedUidsInActiveRound();
+
       const nameQ = normalizarTexto(subFilterName.value);
       const countryQ = normalizarTexto(subFilterCountry.value);
       const roleQ = subFilterRole.value;
@@ -2403,6 +2418,8 @@
       const list = registros
         .map((r, idx) => ({ r, idx }))
         .filter(({ r }) => {
+          if (!allowedRoles.includes(r.rol)) return false;
+          if (assignedUids.has(r.uid)) return false;
           if (roleQ !== "ALL" && r.rol !== roleQ) return false;
           if (platQ !== "ALL" && r.plataforma !== platQ) return false;
           if (countryQ && !normalizarTexto(r.pais).includes(countryQ)) return false;
@@ -2411,7 +2428,7 @@
         });
 
       if (!list.length) {
-        subPickerList.innerHTML = `<div class="board-empty">No hay jugadores que coincidan con los filtros.</div>`;
+        subPickerList.innerHTML = `<div class="board-empty">No hay ${isKillerSlot ? "killers ni suplentes killer" : "survivors ni suplentes survivor"} disponibles para asignar.</div>`;
         return;
       }
 
@@ -2430,10 +2447,18 @@
 
     function openSubPicker(tIdx, kind, sIdx = null) {
       pendingSubSlot = { tIdx, kind, sIdx };
-      subPickerTargetLabel.textContent = `FASE ${teamsState.activeRound} — Equipo ${tIdx + 1} — ${kind === "killer" ? "Killer" : `Survivor #${sIdx + 1}`}`;
+      const isKillerSlot = kind === "killer";
+      subPickerTargetLabel.textContent = `FASE ${teamsState.activeRound} — Equipo ${tIdx + 1} — ${isKillerSlot ? "Killer" : `Survivor #${sIdx + 1}`}`;
       subFilterName.value = "";
       subFilterCountry.value = "";
       subFilterPlatform.value = "ALL";
+      subFilterRole.innerHTML = isKillerSlot
+        ? `<option value="ALL">Killers y Suplentes Killer</option>
+           <option value="Killer">Solo Killers</option>
+           <option value="Suplente Killer">Solo Suplentes Killer</option>`
+        : `<option value="ALL">Survivors y Suplentes Survivor</option>
+           <option value="Survivor">Solo Survivors</option>
+           <option value="Suplente Survivor">Solo Suplentes Survivor</option>`;
       subFilterRole.value = "ALL";
       renderSubPickerList();
       openModal(subPickerModal);
