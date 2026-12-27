@@ -522,6 +522,27 @@
     .phase-slot-player { font-size: 14px; font-weight: 700; color: var(--snow-white); }
     .phase-slot-sub { font-size: 11px; color: var(--muted); }
 
+    .phase-pill {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(34, 160, 90, 0.2);
+      color: var(--xmas-green-bright);
+    }
+    .phase-pill.both {
+      background: rgba(242, 201, 76, 0.2);
+      color: var(--xmas-gold-bright);
+    }
+    .phase-pill.none {
+      background: rgba(244, 249, 246, 0.08);
+      color: var(--muted);
+    }
+
     .floating-help-popover {
       display: none; position: fixed; width: 280px; max-width: calc(100vw - 24px);
       background: #14221b; border: none; border-radius: 14px;
@@ -1103,6 +1124,7 @@
                   <tr>
                     <th class="center">#</th>
                     <th>Jugador</th>
+                    <th class="center">Fase</th>
                     <th class="num">Elims</th>
                     <th class="num">Pts Partidas</th>
                     <th class="num">Total</th>
@@ -1127,6 +1149,7 @@
                   <tr>
                     <th class="center">#</th>
                     <th>Jugador</th>
+                    <th class="center">Fase</th>
                     <th class="num">Escapes</th>
                     <th class="num">Pts Partidas</th>
                     <th class="num">Total</th>
@@ -1488,6 +1511,7 @@
                 <button type="button" class="btn-admin" id="btnRound2">FASE 2 (Equipos)</button>
               </div>
               <div class="teams-actions">
+                <button type="button" class="btn-admin" id="btnCopyRound1To2">Copiar Fase 1 → Fase 2</button>
                 <button type="button" class="btn-admin gold" id="btnClearPhaseTeams">Vaciar fase desde cero</button>
                 <button type="button" class="btn-admin danger" id="btnResetPlayedM2">Limpiar jugados M2</button>
               </div>
@@ -1745,6 +1769,19 @@
       return [0, 1, 2, 3].map(i => ({ team: i + 1, killerUid: null, survivorUids: [null, null, null, null] }));
     }
 
+    function cloneRoundTeams(roundTeams) {
+      const list = Array.isArray(roundTeams) ? roundTeams : [];
+      return [0, 1, 2, 3].map(i => {
+        const item = list[i] || {};
+        const surs = Array.isArray(item.survivorUids) ? item.survivorUids : [];
+        return {
+          team: i + 1,
+          killerUid: item.killerUid ? String(item.killerUid) : null,
+          survivorUids: [0, 1, 2, 3].map(sIdx => (surs[sIdx] ? String(surs[sIdx]) : null))
+        };
+      });
+    }
+
     function normalizarRegistro(r) {
       const normMatch = (m) => m ? {
         map: m.confirmedMap ? (m.map || UNCONFIRMED_MAP.name) : UNCONFIRMED_MAP.name,
@@ -1756,7 +1793,7 @@
       } : crearPartidaVacia();
 
       return {
-        uid: r.uid || `${r.discord || "p"}_${r.dbdId || Math.random().toString(36).slice(2, 8)}`,
+        uid: String(r.uid || `${r.discord || "p"}_${r.dbdId || Math.random().toString(36).slice(2, 8)}`),
         discord: r.discord || "",
         dbdId: r.dbd_id || r.dbdId || "",
         plataforma: r.plataforma || "PC",
@@ -1769,23 +1806,11 @@
 
     function normalizarTeams(raw) {
       const base = raw && typeof raw === "object" ? raw : {};
-      const normRound = (arr) => {
-        const list = Array.isArray(arr) ? arr : [];
-        return [0, 1, 2, 3].map(i => {
-          const item = list[i] || {};
-          const surs = Array.isArray(item.survivorUids) ? item.survivorUids : [];
-          return {
-            team: i + 1,
-            killerUid: item.killerUid || null,
-            survivorUids: [surs[0] || null, surs[1] || null, surs[2] || null, surs[3] || null]
-          };
-        });
-      };
       return {
         activeRound: base.activeRound === 2 ? 2 : 1,
-        round1: normRound(base.round1),
-        round2: normRound(base.round2),
-        playedMatch2Ids: Array.isArray(base.playedMatch2Ids) ? base.playedMatch2Ids : []
+        round1: cloneRoundTeams(base.round1),
+        round2: cloneRoundTeams(base.round2),
+        playedMatch2Ids: Array.isArray(base.playedMatch2Ids) ? base.playedMatch2Ids.map(String) : []
       };
     }
 
@@ -1854,6 +1879,7 @@
     const teamsStatusNote = document.getElementById("teamsStatusNote");
     const btnRound1 = document.getElementById("btnRound1");
     const btnRound2 = document.getElementById("btnRound2");
+    const btnCopyRound1To2 = document.getElementById("btnCopyRound1To2");
     const btnClearPhaseTeams = document.getElementById("btnClearPhaseTeams");
     const btnResetPlayedM2 = document.getElementById("btnResetPlayedM2");
     const rouletteCanvas = document.getElementById("rouletteCanvas");
@@ -2328,23 +2354,58 @@
     }
 
     function pruneTeamsAgainstRegistros() {
-      const validUids = new Set(registros.map(r => r.uid));
-      teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(uid => validUids.has(uid));
+      const validUids = new Set(registros.map(r => String(r.uid)));
+      teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).map(String).filter(uid => validUids.has(uid));
       teamsState = normalizarTeams(teamsState);
       [teamsState.round1, teamsState.round2].forEach(roundTeams => {
         roundTeams.forEach(team => {
-          if (team.killerUid && !validUids.has(team.killerUid)) team.killerUid = null;
-          team.survivorUids = team.survivorUids.map(uid => (uid && validUids.has(uid) ? uid : null));
+          if (team.killerUid && !validUids.has(String(team.killerUid))) team.killerUid = null;
+          team.survivorUids = team.survivorUids.map(uid => (uid && validUids.has(String(uid)) ? String(uid) : null));
         });
       });
     }
 
     function getPlayerByUid(uid) {
-      return registros.find(r => r.uid === uid) || null;
+      if (!uid) return null;
+      const target = String(uid);
+      return registros.find(r => String(r.uid) === target) || null;
+    }
+
+    function getPlayerPhases(uid) {
+      const target = String(uid || "");
+      if (!target) return { f1: null, f2: null };
+      let f1 = null;
+      let f2 = null;
+
+      (teamsState.round1 || []).forEach((team, idx) => {
+        if (String(team.killerUid || "") === target) f1 = `E${idx + 1} K`;
+        else if ((team.survivorUids || []).some(id => String(id || "") === target)) f1 = `E${idx + 1} S`;
+      });
+
+      (teamsState.round2 || []).forEach((team, idx) => {
+        if (String(team.killerUid || "") === target) f2 = `E${idx + 1} K`;
+        else if ((team.survivorUids || []).some(id => String(id || "") === target)) f2 = `E${idx + 1} S`;
+      });
+
+      return { f1, f2 };
+    }
+
+    function getPhaseBadgeHtml(uid) {
+      const { f1, f2 } = getPlayerPhases(uid);
+      if (f1 && f2) {
+        return `<span class="phase-pill both" title="Fase 1: ${escapeHtml(f1)} • Fase 2: ${escapeHtml(f2)}">F1 + F2</span>`;
+      }
+      if (f1) {
+        return `<span class="phase-pill" title="Fase 1: ${escapeHtml(f1)}">F1 (${escapeHtml(f1)})</span>`;
+      }
+      if (f2) {
+        return `<span class="phase-pill" title="Fase 2: ${escapeHtml(f2)}">F2 (${escapeHtml(f2)})</span>`;
+      }
+      return `<span class="phase-pill none">Sin fase</span>`;
     }
 
     function renderPublicPhaseGrid(container, teams) {
-      const list = normalizarTeams({ round1: teams }).round1;
+      const list = cloneRoundTeams(teams);
       container.innerHTML = list.map((team, idx) => {
         const killer = team.killerUid ? getPlayerByUid(team.killerUid) : null;
         const killerHtml = `
@@ -2394,9 +2455,9 @@
       const teams = round === 2 ? teamsState.round2 : teamsState.round1;
       const assigned = new Set();
       teams.forEach(team => {
-        if (team.killerUid) assigned.add(team.killerUid);
+        if (team.killerUid) assigned.add(String(team.killerUid));
         (team.survivorUids || []).forEach(uid => {
-          if (uid) assigned.add(uid);
+          if (uid) assigned.add(String(uid));
         });
       });
       return assigned;
@@ -2419,7 +2480,7 @@
         .map((r, idx) => ({ r, idx }))
         .filter(({ r }) => {
           if (!allowedRoles.includes(r.rol)) return false;
-          if (assignedUids.has(r.uid)) return false;
+          if (assignedUids.has(String(r.uid))) return false;
           if (roleQ !== "ALL" && r.rol !== roleQ) return false;
           if (platQ !== "ALL" && r.plataforma !== platQ) return false;
           if (countryQ && !normalizarTexto(r.pais).includes(countryQ)) return false;
@@ -2487,8 +2548,8 @@
       const team = teams[tIdx];
       if (!team) return;
 
-      if (kind === "killer") team.killerUid = player.uid;
-      else team.survivorUids[sIdx] = player.uid;
+      if (kind === "killer") team.killerUid = String(player.uid);
+      else team.survivorUids[sIdx] = String(player.uid);
 
       await saveStateToSupabase();
       pendingSubSlot = null;
@@ -2500,7 +2561,7 @@
       pruneTeamsAgainstRegistros();
       const round = teamsState.activeRound === 2 ? 2 : 1;
       const teams = round === 2 ? teamsState.round2 : teamsState.round1;
-      const playedSet = new Set(teamsState.playedMatch2Ids || []);
+      const playedSet = new Set((teamsState.playedMatch2Ids || []).map(String));
 
       btnRound1.classList.toggle("gold", round === 1);
       btnRound2.classList.toggle("gold", round === 2);
@@ -2509,7 +2570,7 @@
 
       teamsGrid.innerHTML = teams.map((team, tIdx) => {
         const killer = team.killerUid ? getPlayerByUid(team.killerUid) : null;
-        const killerPlayed = killer && playedSet.has(killer.uid);
+        const killerPlayed = killer && playedSet.has(String(killer.uid));
         const killerHtml = `
           <div class="team-slot-row">
             <div class="team-slot-info">
@@ -2530,7 +2591,7 @@
         const surHtml = [0, 1, 2, 3].map(sIdx => {
           const uid = team.survivorUids[sIdx];
           const sur = uid ? getPlayerByUid(uid) : null;
-          const surPlayed = sur && playedSet.has(sur.uid);
+          const surPlayed = sur && playedSet.has(String(sur.uid));
           return `
             <div class="team-slot-row">
               <div class="team-slot-info">
@@ -2575,6 +2636,16 @@
       renderTeamsTab();
     });
 
+    btnCopyRound1To2.addEventListener("click", async () => {
+      if (!isStaffOrAdmin()) return;
+      pruneTeamsAgainstRegistros();
+      teamsState.round2 = cloneRoundTeams(teamsState.round1);
+      teamsState.activeRound = 2;
+      configTorneo.showPhase2 = true;
+      await saveStateToSupabase();
+      actualizarUI();
+    });
+
     btnClearPhaseTeams.addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
       const round = teamsState.activeRound === 2 ? 2 : 1;
@@ -2602,8 +2673,8 @@
       const sIdx = Number(btn.getAttribute("data-slot"));
 
       if (action === "toggle-m2") {
-        const uid = btn.getAttribute("data-uid");
-        const set = new Set(teamsState.playedMatch2Ids || []);
+        const uid = String(btn.getAttribute("data-uid"));
+        const set = new Set((teamsState.playedMatch2Ids || []).map(String));
         if (set.has(uid)) set.delete(uid);
         else set.add(uid);
         teamsState.playedMatch2Ids = Array.from(set);
@@ -2790,7 +2861,7 @@
       for (let i = 0; i < maxSlots; i++) {
         const p = players[i];
         items.push(p
-          ? `<div class="player-slot filled"><div class="player-info"><div class="player-discord"><span class="slot-num">#${i + 1}</span>${escapeHtml(p.discord)}</div><div class="player-dbd">${escapeHtml(p.dbdId)}</div></div><span class="platform-tag role-badge-exempt">${escapeHtml(p.plataforma)}</span></div>`
+          ? `<div class="player-slot filled"><div class="player-info"><div class="player-discord"><span class="slot-num">#${i + 1}</span>${escapeHtml(p.discord)}</div><div class="player-dbd">${escapeHtml(p.dbdId)}</div><div>${getPhaseBadgeHtml(p.uid)}</div></div><span class="platform-tag role-badge-exempt">${escapeHtml(p.plataforma)}</span></div>`
           : `<div class="player-slot"><div class="player-info"><div class="player-empty-text"><span class="slot-num">#${i + 1}</span>${emptyLabel}</div></div></div>`
         );
       }
@@ -2821,7 +2892,7 @@
         .sort((a, b) => b.total !== a.total ? b.total - a.total : totalElimsEscapes(b.player) - totalElimsEscapes(a.player));
 
       if (!listWithIdx.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="board-empty">${emptyText}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="board-empty">${emptyText}</td></tr>`;
         return;
       }
       tbody.innerHTML = listWithIdx.map((item, position) => {
@@ -2831,6 +2902,7 @@
           <tr>
             <td class="center"><span class="rank-pill ${rankClass}">${rank}</span></td>
             <td><div class="board-player-name">${escapeHtml(item.player.discord)}</div><div class="board-player-sub">${escapeHtml(item.player.dbdId)} • ${escapeHtml(item.player.plataforma)}</div></td>
+            <td class="center">${getPhaseBadgeHtml(item.player.uid)}</td>
             <td class="num">${totalElimsEscapes(item.player)}</td>
             <td class="num">${totalPtsPartidasRedondeadas(item.player)} pts</td>
             <td class="num"><span class="pts-total">${item.total}</span></td>
@@ -2871,8 +2943,10 @@
     function abrirModalDetalles(idx) {
       const player = registros[idx];
       if (!player) return;
+      const phases = getPlayerPhases(player.uid);
+      const phaseText = [phases.f1 ? `Fase 1: ${phases.f1}` : null, phases.f2 ? `Fase 2: ${phases.f2}` : null].filter(Boolean).join(" • ") || "Sin fase asignada";
       detailTitle.textContent = player.rol === "Killer" ? "DETALLES — KILLER" : "DETALLES — SURVIVOR";
-      detailPlayerMeta.textContent = `${player.discord} (${player.dbdId}) • ${player.plataforma}`;
+      detailPlayerMeta.textContent = `${player.discord} (${player.dbdId}) • ${player.plataforma} • ${phaseText}`;
       detailMatchesContainer.innerHTML = renderMatchDetailCard("Partida 1", player, player.match1) + renderMatchDetailCard("Partida 2", player, player.match2);
       detailGrandTotalBox.innerHTML = `<span>PUNTUACIÓN TOTAL:</span><strong>${calcularTotalJugador(player)} PTS</strong>`;
       openModal(detailModal);
@@ -3014,7 +3088,7 @@
       trainerPlayersList.innerHTML = filtered.map((r) => `
         <div class="trainer-player-row">
           <div class="trainer-player-meta">
-            <div class="trainer-player-name">${escapeHtml(r.discord)}</div>
+            <div class="trainer-player-name">${escapeHtml(r.discord)} ${getPhaseBadgeHtml(r.uid)}</div>
             <div class="trainer-player-sub">ID DBD: ${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • País: ${escapeHtml(r.pais || "N/A")} • ${escapeHtml(r.rol)}</div>
           </div>
         </div>
@@ -3035,7 +3109,7 @@
       e.preventDefault();
       if (!isStaffOrAdmin() || !pendingRemovePayload) return;
       const { uid, fromTeam } = pendingRemovePayload;
-      const target = registros.find(r => r.uid === uid);
+      const target = registros.find(r => String(r.uid) === String(uid));
       const reason = removeModalReason.value.trim() || "Removido por administración";
 
       if (target) {
@@ -3050,15 +3124,15 @@
         await insertDisqualifiedToSupabase(dqEntry);
         await deletePlayerFromSupabase(uid);
         descalificados.unshift(dqEntry);
-        registros = registros.filter(r => r.uid !== uid);
+        registros = registros.filter(r => String(r.uid) !== String(uid));
       }
 
-      teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(id => id !== uid);
+      teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(id => String(id) !== String(uid));
 
       [teamsState.round1, teamsState.round2].forEach((roundTeams) => {
         roundTeams.forEach((team) => {
-          if (team.killerUid === uid) team.killerUid = null;
-          team.survivorUids = team.survivorUids.map(id => (id === uid ? null : id));
+          if (String(team.killerUid || "") === String(uid)) team.killerUid = null;
+          team.survivorUids = team.survivorUids.map(id => (String(id || "") === String(uid) ? null : id));
         });
       });
 
