@@ -46,7 +46,6 @@
       --body: 'Roboto', sans-serif;
     }
 
-    /* MODO ROJO PARA TORNEO EN VIVO (CON EXCEPCIONES) */
     body.live-red-mode {
       --bg: #110507;
       --surface: #1d090d;
@@ -97,19 +96,12 @@
     body.live-red-mode .drawer-admin-btn:hover {
       background: #b91c1c;
     }
-    body.live-red-mode .gold-glow-wrap {
-      animation-name: liveRedGlowLoop;
-    }
+    body.live-red-mode .gold-glow-wrap { animation-name: liveRedGlowLoop; }
     @keyframes liveRedGlowLoop {
-      0%, 100% {
-        filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.5)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.28));
-      }
-      50% {
-        filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.72)) drop-shadow(0 0 28px rgba(220, 38, 38, 0.42));
-      }
+      0%, 100% { filter: drop-shadow(0 0 9px rgba(239, 68, 68, 0.5)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.28)); }
+      50% { filter: drop-shadow(0 0 15px rgba(255, 77, 109, 0.72)) drop-shadow(0 0 28px rgba(220, 38, 38, 0.42)); }
     }
 
-    /* Excepciones explícitas en modo rojo */
     body.live-red-mode .stream-card-link,
     body.live-red-mode .stream-card-link:hover {
       background: linear-gradient(135deg, #7c3aed, #9146ff);
@@ -140,44 +132,19 @@
     }
 
     body.modal-open {
-      position: fixed;
-      left: 0;
-      right: 0;
-      width: 100%;
-      overflow: hidden !important;
-      overscroll-behavior: none;
+      position: fixed; left: 0; right: 0; width: 100%;
+      overflow: hidden !important; overscroll-behavior: none;
     }
 
-    /* PANTALLA DE CARGA */
     .loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #050807;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      padding: 24px;
-      text-align: center;
-      overflow: hidden;
-      opacity: 1;
-      transform: scale(1);
+      position: fixed; inset: 0; z-index: 9999; background: #050807;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 22px; padding: 24px; text-align: center; overflow: hidden;
+      opacity: 1; transform: scale(1);
       transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
     }
-    .loading-screen.zoom-out {
-      opacity: 0;
-      transform: scale(1.22);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .loading-snow, .loading-snow-2, .loading-snow-3 {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
+    .loading-screen.zoom-out { opacity: 0; transform: scale(1.22); visibility: hidden; pointer-events: none; }
+    .loading-snow, .loading-snow-2, .loading-snow-3 { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
     .loading-snow {
       opacity: 0.45;
       background-image:
@@ -185,8 +152,7 @@
         radial-gradient(1.8px 1.8px at 210px 140px, rgba(242,201,76,0.75), transparent),
         radial-gradient(2.6px 2.6px at 370px 45px, rgba(244,249,246,0.85), transparent),
         radial-gradient(1.6px 1.6px at 510px 210px, rgba(52,211,122,0.6), transparent);
-      background-size: 460px 320px;
-      animation: stormA 10s linear infinite;
+      background-size: 460px 320px; animation: stormA 10s linear infinite;
     }
     .loading-snow-2 {
       opacity: 0.36;
@@ -194,8 +160,7 @@
         radial-gradient(3.2px 3.2px at 120px 40px, rgba(244,249,246,0.9), transparent),
         radial-gradient(2.2px 2.2px at 290px 190px, rgba(242,201,76,0.65), transparent),
         radial-gradient(2.8px 2.8px at 460px 95px, rgba(225,29,72,0.5), transparent);
-      background-size: 520px 360px;
-      animation: stormB 14s linear infinite;
+      background-size: 520px 360px; animation: stormB 14s linear infinite;
     }
     .loading-snow-3 {
       opacity: 0.28;
@@ -203,55 +168,21 @@
         radial-gradient(1.5px 1.5px at 80px 120px, rgba(244,249,246,0.85), transparent),
         radial-gradient(2px 2px at 240px 260px, rgba(244,249,246,0.75), transparent),
         radial-gradient(1.8px 1.8px at 420px 160px, rgba(253,224,71,0.55), transparent);
-      background-size: 380px 280px;
-      animation: stormC 7.5s linear infinite;
+      background-size: 380px 280px; animation: stormC 7.5s linear infinite;
     }
     .loading-title {
-      position: relative;
-      z-index: 1;
-      font-family: var(--display);
-      font-size: clamp(44px, 7vw, 84px);
-      letter-spacing: 0.04em;
-      line-height: 1;
-      text-transform: uppercase;
-      color: var(--snow-white);
+      position: relative; z-index: 1; font-family: var(--display); font-size: clamp(44px, 7vw, 84px);
+      letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; color: var(--snow-white);
       text-shadow: 0 2px 0 rgba(34, 160, 90, 0.65), 0 0 24px rgba(244, 249, 246, 0.22);
     }
-    .loading-gif {
-      position: relative;
-      z-index: 1;
-      width: min(210px, 55vw);
-      height: auto;
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.85));
-    }
+    .loading-gif { position: relative; z-index: 1; width: min(210px, 55vw); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.85)); }
 
-    /* ZOOM IN DE LA INTERFAZ DEL TORNEO */
-    .tournament-stage {
-      transform: scale(0.9);
-      opacity: 0.35;
-      transform-origin: center top;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
-    }
-    body.tournament-entered .tournament-stage {
-      transform: none;
-      opacity: 1;
-    }
-    body.skip-loader .tournament-stage {
-      transform: none;
-      opacity: 1;
-      transition: none;
-    }
+    .tournament-stage { transform: scale(0.9); opacity: 0.35; transform-origin: center top; transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease; }
+    body.tournament-entered .tournament-stage { transform: none; opacity: 1; }
+    body.skip-loader .tournament-stage { transform: none; opacity: 1; transition: none; }
     body.is-loading { overflow: hidden; }
 
-    /* TORMENTA NAVIDEÑA */
-    .snow, .snow-layer-2, .snow-layer-3 {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-    }
+    .snow, .snow-layer-2, .snow-layer-3 { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
     .snow {
       opacity: 0.42;
       background-image:
@@ -259,8 +190,7 @@
         radial-gradient(1.8px 1.8px at 210px 140px, rgba(242,201,76,0.75), transparent),
         radial-gradient(2.6px 2.6px at 370px 45px, rgba(244,249,246,0.85), transparent),
         radial-gradient(1.6px 1.6px at 510px 210px, rgba(52,211,122,0.6), transparent);
-      background-size: 460px 320px;
-      animation: stormA 10s linear infinite;
+      background-size: 460px 320px; animation: stormA 10s linear infinite;
     }
     .snow-layer-2 {
       opacity: 0.34;
@@ -268,8 +198,7 @@
         radial-gradient(3.2px 3.2px at 120px 40px, rgba(244,249,246,0.9), transparent),
         radial-gradient(2.2px 2.2px at 290px 190px, rgba(242,201,76,0.65), transparent),
         radial-gradient(2.8px 2.8px at 460px 95px, rgba(225,29,72,0.5), transparent);
-      background-size: 520px 360px;
-      animation: stormB 14s linear infinite;
+      background-size: 520px 360px; animation: stormB 14s linear infinite;
     }
     .snow-layer-3 {
       opacity: 0.26;
@@ -277,20 +206,15 @@
         radial-gradient(1.5px 1.5px at 80px 120px, rgba(244,249,246,0.85), transparent),
         radial-gradient(2px 2px at 240px 260px, rgba(244,249,246,0.75), transparent),
         radial-gradient(1.8px 1.8px at 420px 160px, rgba(253,224,71,0.55), transparent);
-      background-size: 380px 280px;
-      animation: stormC 7.5s linear infinite;
+      background-size: 380px 280px; animation: stormC 7.5s linear infinite;
     }
     @keyframes stormA { from { background-position: 0 0; } to { background-position: -140px 320px; } }
     @keyframes stormB { from { background-position: 0 -60px; } to { background-position: -210px 360px; } }
     @keyframes stormC { from { background-position: 0 0; } to { background-position: -95px 280px; } }
 
     @keyframes xmasGoldGlowLoop {
-      0%, 100% {
-        filter: drop-shadow(0 0 8px rgba(242, 201, 76, 0.45)) drop-shadow(0 0 18px rgba(253, 224, 71, 0.24));
-      }
-      50% {
-        filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.68)) drop-shadow(0 0 26px rgba(242, 201, 76, 0.36));
-      }
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(242, 201, 76, 0.45)) drop-shadow(0 0 18px rgba(253, 224, 71, 0.24)); }
+      50% { filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.68)) drop-shadow(0 0 26px rgba(242, 201, 76, 0.36)); }
     }
 
     .gold-glow-wrap { display: block; position: relative; height: 100%; animation: xmasGoldGlowLoop 2.8s ease-in-out infinite; }
@@ -300,102 +224,53 @@
     .cut-round { border-radius: 18px; }
     .cut-round-sm { border-radius: 14px; }
 
-    /* FADE INFERIOR EN TARJETAS / VENTANAS */
-    .counter-card::after,
-    .rule-card::after,
-    .roster-box::after,
-    .board-box::after,
-    .team-card::after,
-    .match-detail-card::after,
-    .admin-panel-card::after,
-    .phase-team-card::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 54px;
+    .counter-card::after, .rule-card::after, .roster-box::after, .board-box::after,
+    .team-card::after, .match-detail-card::after, .admin-panel-card::after, .phase-team-card::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 54px;
       background: linear-gradient(to top, var(--bg) 0%, rgba(8, 13, 11, 0.58) 55%, transparent 100%);
-      pointer-events: none;
-      z-index: 0;
-      border-bottom-left-radius: inherit;
-      border-bottom-right-radius: inherit;
+      pointer-events: none; z-index: 0; border-bottom-left-radius: inherit; border-bottom-right-radius: inherit;
     }
-    .counter-card > *,
-    .rule-card > *,
-    .roster-box > *,
-    .board-box > *,
-    .team-card > *,
-    .match-detail-card > *,
-    .admin-panel-card > *,
-    .phase-team-card > * {
-      position: relative;
-      z-index: 1;
-    }
-    .rule-card .card-help-wrap,
-    .board-table .btn-action-row,
-    .team-slot-btns .btn-mini {
-      z-index: 12;
-    }
-    .admin-panel-card::after {
-      height: 76px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-    }
-    .match-detail-card::after {
-      height: 36px;
-      border-bottom-left-radius: 14px;
-      border-bottom-right-radius: 14px;
-    }
+    .counter-card > *, .rule-card > *, .roster-box > *, .board-box > *,
+    .team-card > *, .match-detail-card > *, .admin-panel-card > *, .phase-team-card > * { position: relative; z-index: 1; }
+    .rule-card .card-help-wrap, .board-table .btn-action-row, .team-slot-btns .btn-mini { z-index: 12; }
+    .admin-panel-card::after { height: 76px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .match-detail-card::after { height: 36px; border-bottom-left-radius: 14px; border-bottom-right-radius: 14px; }
 
-    /* TOPBAR */
-    header {
-      position: sticky; top: 0; z-index: 25;
-      border-bottom: none;
-      background: rgba(8, 13, 11, 0.94);
-      backdrop-filter: blur(10px);
-    }
-    body.live-red-mode header {
-      background: rgba(17, 5, 7, 0.94);
-    }
-    .nav-inner {
-      max-width: 1440px; margin: 0 auto; padding: 0 24px; height: 60px;
-      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
-    }
+    header { position: sticky; top: 0; z-index: 25; background: rgba(8, 13, 11, 0.94); backdrop-filter: blur(10px); }
+    body.live-red-mode header { background: rgba(17, 5, 7, 0.94); }
+    .nav-inner { max-width: 1440px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .btn-panel {
       display: none; font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-      padding: 9px 15px; background: var(--surface); color: var(--xmas-green-bright);
-      border: none; border-radius: 10px; cursor: pointer;
+      padding: 9px 15px; background: var(--surface); color: var(--xmas-green-bright); border: none; border-radius: 10px; cursor: pointer;
     }
     .btn-panel.visible { display: inline-flex; align-items: center; }
     .btn-panel:hover { background: var(--surface-2); }
 
     .btn-burger {
-      width: 46px; height: 40px; background: var(--surface); border: none;
-      border-radius: 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+      width: 46px; height: 40px; background: var(--surface); border: none; border-radius: 12px;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
       box-shadow: 0 0 12px rgba(242, 201, 76, 0.35);
     }
     .btn-burger span { width: 20px; height: 2px; background: var(--xmas-gold-bright); display: block; }
 
-    /* DRAWER DERECHO */
     .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68); z-index: 1000; }
     .drawer-backdrop.open { display: block; }
     .side-drawer {
       position: fixed; top: 0; right: -380px; width: 340px; max-width: 90vw; height: 100dvh;
-      background: var(--surface); border: none; border-radius: 22px 0 0 22px;
-      z-index: 1001; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 9px;
+      background: var(--surface); border-radius: 22px 0 0 22px; z-index: 1001;
+      padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 9px;
       transition: right 0.25s ease, visibility 0.25s ease; overflow-y: auto; overscroll-behavior: contain;
       visibility: hidden; pointer-events: none;
     }
     .side-drawer.open { right: 0; visibility: visible; pointer-events: auto; }
-    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: none; }
+    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; }
     .drawer-heading { font-family: var(--display); font-size: 28px; letter-spacing: 0.04em; color: var(--xmas-gold); }
     .drawer-close { background: transparent; border: none; color: var(--snow-white); border-radius: 8px; padding: 5px 10px; font-family: var(--body); font-size: 12px; font-weight: 700; cursor: pointer; }
     .drawer-link {
       display: flex; align-items: center; justify-content: space-between; padding: 11px 15px;
-      background: var(--bg); border: none; border-radius: 14px; color: var(--snow-white);
-      text-decoration: none; font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--bg); border-radius: 14px; color: var(--snow-white); text-decoration: none;
+      font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     }
     .drawer-link:hover { background: var(--surface-2); }
     .drawer-link.mystery-link { font-family: var(--display); font-size: 24px; letter-spacing: 0.14em; color: var(--xmas-gold); }
@@ -408,8 +283,7 @@
     .drawer-art-img { width: 100%; max-width: 280px; height: auto; display: block; object-fit: contain; }
     .drawer-admin-box {
       margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--bg);
-      border: none; text-align: center; display: flex; flex-direction: column; gap: 8px;
-      box-shadow: 0 0 16px rgba(242, 201, 76, 0.25);
+      text-align: center; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 16px rgba(242, 201, 76, 0.25);
     }
     .drawer-admin-title { font-family: var(--display); font-size: 28px; letter-spacing: 0.06em; color: var(--xmas-gold); }
     .drawer-admin-sub { font-size: 12px; color: var(--muted); }
@@ -420,7 +294,6 @@
     }
     .drawer-admin-btn:hover { background: #1b8249; }
 
-    /* HERO */
     .hero {
       position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 44px 24px 36px;
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;
@@ -429,8 +302,7 @@
     .mini-badge {
       display: inline-flex; align-items: center; gap: 8px; font-family: var(--body); font-size: 12px;
       font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 14px;
-      border: none; border-radius: 999px; background: var(--surface); color: var(--xmas-gold-bright);
-      box-shadow: 0 0 14px rgba(242, 201, 76, 0.25);
+      border-radius: 999px; background: var(--surface); color: var(--xmas-gold-bright); box-shadow: 0 0 14px rgba(242, 201, 76, 0.25);
     }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--xmas-green-bright); box-shadow: 0 0 8px var(--xmas-green-bright); }
     .dot.sub { background: var(--xmas-gold); box-shadow: 0 0 8px var(--xmas-gold); }
@@ -441,19 +313,13 @@
       line-height: 0.98; letter-spacing: 0.03em; text-transform: uppercase; color: var(--snow-white);
       text-shadow: 0 2px 0 rgba(34, 160, 90, 0.65), 0 0 18px rgba(242, 201, 76, 0.16);
     }
-    body.live-red-mode h1 {
-      text-shadow: 0 2px 0 rgba(185, 28, 28, 0.78), 0 0 20px rgba(239, 68, 68, 0.35);
-    }
-    .subtitle {
-      font-family: var(--body); font-size: clamp(12px, 1.4vw, 15px); font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--xmas-gold); margin-top: 6px;
-    }
+    body.live-red-mode h1 { text-shadow: 0 2px 0 rgba(185, 28, 28, 0.78), 0 0 20px rgba(239, 68, 68, 0.35); }
+    .subtitle { font-family: var(--body); font-size: clamp(12px, 1.4vw, 15px); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--xmas-gold); margin-top: 6px; }
 
     .prize-block {
-      border-radius: 14px;
-      padding: 8px 16px; background: linear-gradient(90deg, rgba(34,160,90,0.16), rgba(242,201,76,0.08), rgba(34,160,90,0.16));
-      box-shadow: 0 0 16px rgba(242, 201, 76, 0.24);
-      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+      border-radius: 14px; padding: 8px 16px;
+      background: linear-gradient(90deg, rgba(34,160,90,0.16), rgba(242,201,76,0.08), rgba(34,160,90,0.16));
+      box-shadow: 0 0 16px rgba(242, 201, 76, 0.24); display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
     }
     .prize-label { font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
     .prize-row { display: flex; align-items: center; gap: 8px; }
@@ -461,59 +327,34 @@
     .prize-text { font-family: var(--display); font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--xmas-gold); }
 
     .stream-card-link {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 6px 14px; border-radius: 11px; text-decoration: none;
-      font-family: var(--body); font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
-      color: #f5f3ff;
-      background: linear-gradient(135deg, #7c3aed, #9146ff);
-      box-shadow: 0 0 16px rgba(145, 70, 255, 0.42);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 14px; border-radius: 11px;
+      text-decoration: none; font-family: var(--body); font-size: 10.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #f5f3ff; background: linear-gradient(135deg, #7c3aed, #9146ff); box-shadow: 0 0 16px rgba(145, 70, 255, 0.42);
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
     }
     .stream-card-link.hidden { display: none; }
     .stream-card-link img { width: 16px; height: 16px; object-fit: contain; display: block; flex-shrink: 0; }
-    .stream-card-link:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.08);
-      box-shadow: 0 0 22px rgba(145, 70, 255, 0.65);
-    }
+    .stream-card-link:hover { transform: translateY(-1px); filter: brightness(1.08); box-shadow: 0 0 22px rgba(145, 70, 255, 0.65); }
 
-    /* SECCIONES FASE 1 / FASE 2 */
-    .phase-section {
-      position: relative; z-index: 3; max-width: 1360px; margin: 0 auto; padding: 48px 24px;
-    }
+    .phase-section { position: relative; z-index: 3; max-width: 1360px; margin: 0 auto; padding: 48px 24px; }
     .phase-section.hidden { display: none; }
-    .phase-header {
-      text-align: center; margin-bottom: 28px;
-    }
+    .phase-header { text-align: center; margin-bottom: 28px; }
     .phase-title {
       font-family: var(--display); font-size: clamp(44px, 6vw, 72px); font-weight: 400;
       letter-spacing: 0.05em; text-transform: uppercase; color: var(--snow-white);
       text-shadow: 0 2px 0 rgba(34, 160, 90, 0.6), 0 0 22px rgba(242, 201, 76, 0.22);
     }
-    body.live-red-mode .phase-title,
-    body.live-red-mode .rules-title,
-    body.live-red-mode .loading-title {
+    body.live-red-mode .phase-title, body.live-red-mode .rules-title, body.live-red-mode .loading-title {
       text-shadow: 0 2px 0 rgba(185, 28, 28, 0.72), 0 0 22px rgba(239, 68, 68, 0.32);
     }
-    .phase-teams-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
-    }
+    .phase-teams-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .phase-team-card {
       position: relative; background: var(--surface); border-radius: 18px; padding: 18px;
-      display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 0 18px rgba(242, 201, 76, 0.16);
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 0 18px rgba(242, 201, 76, 0.16);
     }
-    .phase-team-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-bottom: 8px; border-bottom: 1px solid rgba(244,249,246,0.08);
-    }
-    .phase-team-name {
-      font-family: var(--display); font-size: 28px; color: var(--xmas-gold); letter-spacing: 0.04em;
-    }
-    .phase-slot {
-      background: var(--bg); border-radius: 12px; padding: 10px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .phase-team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(244,249,246,0.08); }
+    .phase-team-name { font-family: var(--display); font-size: 28px; color: var(--xmas-gold); letter-spacing: 0.04em; }
+    .phase-slot { background: var(--bg); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .phase-slot.killer-slot { box-shadow: inset 3px 0 0 var(--xmas-red-glow); }
     .phase-slot.survivor-slot { box-shadow: inset 3px 0 0 var(--xmas-green-bright); }
     .phase-slot-role { font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -523,39 +364,25 @@
     .phase-slot-sub { font-size: 11px; color: var(--muted); }
 
     .phase-pill {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: rgba(34, 160, 90, 0.2);
-      color: var(--xmas-green-bright);
+      display: inline-block; margin-top: 3px; padding: 2px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(34, 160, 90, 0.2); color: var(--xmas-green-bright);
     }
-    .phase-pill.both {
-      background: rgba(242, 201, 76, 0.2);
-      color: var(--xmas-gold-bright);
-    }
-    .phase-pill.none {
-      background: rgba(244, 249, 246, 0.08);
-      color: var(--muted);
-    }
+    .phase-pill.both { background: rgba(242, 201, 76, 0.2); color: var(--xmas-gold-bright); }
+    .phase-pill.none { background: rgba(244, 249, 246, 0.08); color: var(--muted); }
 
     .floating-help-popover {
       display: none; position: fixed; width: 280px; max-width: calc(100vw - 24px);
-      background: #14221b; border: none; border-radius: 14px;
-      color: var(--snow-white); font-family: var(--body); font-size: 12.5px; line-height: 1.5;
-      padding: 12px 14px; z-index: 2147483647; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.92), 0 0 16px rgba(242, 201, 76, 0.25);
+      background: #14221b; border-radius: 14px; color: var(--snow-white); font-family: var(--body);
+      font-size: 12.5px; line-height: 1.5; padding: 12px 14px; z-index: 2147483647;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.92), 0 0 16px rgba(242, 201, 76, 0.25);
     }
     body.live-red-mode .floating-help-popover { background: #2b0d14; }
     .floating-help-popover.visible { display: block; }
     .help-btn {
-      width: 20px; height: 20px; border-radius: 50%; border: none;
-      background: var(--surface-2); color: var(--xmas-gold-bright); font-family: var(--body); font-size: 11px; font-weight: 700;
-      cursor: pointer; display: inline-grid; place-items: center;
-      box-shadow: 0 0 10px rgba(242, 201, 76, 0.35);
+      width: 20px; height: 20px; border-radius: 50%; border: none; background: var(--surface-2);
+      color: var(--xmas-gold-bright); font-family: var(--body); font-size: 11px; font-weight: 700;
+      cursor: pointer; display: inline-grid; place-items: center; box-shadow: 0 0 10px rgba(242, 201, 76, 0.35);
     }
     .btn-primary {
       width: 100%; font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: 0.14em;
@@ -570,11 +397,7 @@
     }
     .btn-secondary:hover { background: var(--surface-2); }
 
-    /* SECCIONES */
-    .section-shell {
-      position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 100px 24px;
-      border-bottom: none;
-    }
+    .section-shell { position: relative; z-index: 3; max-width: 1240px; margin: 0 auto; padding: 100px 24px; }
     .section-shell.wide-roster { max-width: 1480px; }
     .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
     .rules-kicker { font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--xmas-gold); margin-bottom: 6px; }
@@ -582,9 +405,8 @@
 
     .rules-category-block { margin-bottom: 92px; }
     .rules-category-block:last-child { margin-bottom: 0; }
-
     .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .rule-card { position: relative; background: var(--surface); border: none; padding: 26px 24px; display: flex; gap: 16px; align-items: flex-start; overflow: visible; }
+    .rule-card { position: relative; background: var(--surface); padding: 26px 24px; display: flex; gap: 16px; align-items: flex-start; overflow: visible; }
     .rule-card.centered-span { grid-column: 1 / -1; }
     .card-help-wrap { position: absolute; top: 16px; right: 16px; z-index: 12; }
     .rule-img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; margin-top: 2px; }
@@ -603,16 +425,12 @@
     }
     .btn-ver-mapas:hover { background: #1b8249; }
 
-    /* CARRUSEL DE MAPAS */
-    .maps-section {
-      position: relative; z-index: 3; padding: 100px 0; border-bottom: none;
-      overflow: hidden;
-    }
+    .maps-section { position: relative; z-index: 3; padding: 100px 0; overflow: hidden; }
     .maps-header-inner { max-width: 1240px; margin: 0 auto 32px; padding: 0 24px; }
-    .maps-marquee { width: 100%; overflow: hidden; border: none; background: #23272c; padding: 24px 0; }
+    .maps-marquee { width: 100%; overflow: hidden; background: #23272c; padding: 24px 0; }
     .maps-track { display: flex; gap: 18px; width: max-content; animation: mapLoopScroll 40s linear infinite; will-change: transform; }
     @keyframes mapLoopScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .map-slide { flex: 0 0 auto; width: 320px; border: none; border-radius: 16px; background: #060807; padding: 10px; }
+    .map-slide { flex: 0 0 auto; width: 320px; border-radius: 16px; background: #060807; padding: 10px; }
     .map-thumb-box { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #060708; margin-bottom: 10px; }
     .map-thumb-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .map-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -626,16 +444,15 @@
     }
     .maps-risa-img { width: min(300px, 58vw); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85)); }
 
-    /* PARTICIPANTES Y CLASIFICACIÓN */
     .total-counter-pill {
       font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; padding: 9px 16px; border: none; border-radius: 999px; background: var(--surface);
+      text-transform: uppercase; padding: 9px 16px; border-radius: 999px; background: var(--surface);
     }
     .total-counter-pill strong { color: var(--xmas-green-bright); }
 
     .schedule-banner {
       display: none; align-items: center; justify-content: space-between; gap: 14px;
-      margin-bottom: 24px; padding: 16px 22px; background: var(--surface); border: none; border-radius: 16px;
+      margin-bottom: 24px; padding: 16px 22px; background: var(--surface); border-radius: 16px;
       box-shadow: 0 0 18px rgba(242, 201, 76, 0.25);
     }
     .schedule-banner.visible { display: flex; }
@@ -643,9 +460,8 @@
     .schedule-banner-value { font-family: var(--display); font-size: 30px; letter-spacing: 0.04em; color: var(--snow-white); line-height: 1.1; }
 
     .board-closed-box {
-      display: none; text-align: center; padding: 42px 24px 28px;
-      background: var(--surface); border: none; border-radius: 18px;
-      box-shadow: 0 0 18px rgba(242, 201, 76, 0.25);
+      display: none; text-align: center; padding: 42px 24px 28px; background: var(--surface);
+      border-radius: 18px; box-shadow: 0 0 18px rgba(242, 201, 76, 0.25);
     }
     .board-closed-box.visible { display: block; }
     .board-closed-title { font-family: var(--display); font-size: 38px; color: var(--xmas-gold); margin-bottom: 8px; }
@@ -653,10 +469,7 @@
     .board-closed-img-wrap { display: flex; justify-content: center; align-items: center; width: 100%; }
     .board-closed-img { width: 100%; max-width: 440px; height: auto; display: block; object-fit: contain; }
 
-    .participants-grid {
-      display: grid; grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr) 148px;
-      gap: 18px; align-items: center;
-    }
+    .participants-grid { display: grid; grid-template-columns: 148px minmax(0, 1fr) minmax(0, 1fr) 148px; gap: 18px; align-items: center; }
     .roster-col-art { display: flex; align-items: center; justify-content: center; height: 100%; }
     .roster-side-art {
       width: 100%; max-width: 148px; height: auto; display: block; object-fit: contain;
@@ -664,49 +477,39 @@
       mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
     }
-    .participants-subs-row {
-      grid-column: 2 / 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 4px;
-    }
+    .participants-subs-row { grid-column: 2 / 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 4px; }
 
     .leaderboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
     .leaderboard-grid.hidden { display: none; }
 
-    .roster-box, .board-box {
-      width: 100%; height: 100%; background: var(--surface); border: none;
-      padding: 20px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2;
-    }
-    .roster-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: none; }
+    .roster-box, .board-box { width: 100%; height: 100%; background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
+    .roster-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
     .roster-title-group { display: flex; align-items: center; gap: 10px; }
     .roster-icon { width: 30px; height: 30px; object-fit: contain; }
     .roster-title { font-family: var(--display); font-size: 28px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--snow-white); }
-    .roster-count-badge { font-family: var(--body); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: none; color: var(--xmas-gold); background: var(--surface-2); }
+    .roster-count-badge { font-family: var(--body); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: var(--xmas-gold); background: var(--surface-2); }
     .roster-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 1; align-content: start; }
     .roster-list.single-col { grid-template-columns: minmax(0, 1fr); }
-    .player-slot {
-      border: none; border-radius: 12px; background: var(--bg);
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px;
-    }
-    .player-slot.filled { border: none; box-shadow: inset 3px 0 0 var(--xmas-green-bright); }
+    .player-slot { border-radius: 12px; background: var(--bg); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; }
+    .player-slot.filled { box-shadow: inset 3px 0 0 var(--xmas-green-bright); }
     .player-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
     .player-discord { font-family: var(--body); font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .slot-num { color: var(--xmas-gold); margin-right: 5px; }
     .player-dbd { font-family: var(--body); font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .player-empty-text { font-family: var(--body); font-size: 12px; color: #677a70; }
-    .platform-tag { font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; border: none; background: var(--surface-2); color: var(--muted); flex-shrink: 0; }
+    .platform-tag { font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); flex-shrink: 0; }
 
-    /* CLASIFICACIÓN */
     .board-subformula {
       font-family: var(--body); font-size: 12px; color: var(--snow-white); font-weight: 700; letter-spacing: 0.03em;
-      padding: 10px 12px; background: var(--bg); border: none; border-radius: 10px;
-      box-shadow: inset 3px 0 0 var(--xmas-gold);
+      padding: 10px 12px; background: var(--bg); border-radius: 10px; box-shadow: inset 3px 0 0 var(--xmas-gold);
     }
     .board-table-wrap { overflow-x: auto; flex: 1; }
     .board-table { width: 100%; border-collapse: collapse; font-family: var(--body); font-size: 13px; }
-    .board-table th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 6px; border-bottom: none; text-align: left; }
+    .board-table th { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 8px 6px; text-align: left; }
     .board-table th.num, .board-table td.num { text-align: right; }
     .board-table th.center, .board-table td.center { text-align: center; }
-    .board-table td { padding: 10px 6px; border-bottom: none; vertical-align: middle; }
-    .rank-pill { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 12px; font-weight: 800; border: none; background: var(--bg); color: var(--muted); }
+    .board-table td { padding: 10px 6px; vertical-align: middle; }
+    .rank-pill { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 12px; font-weight: 800; background: var(--bg); color: var(--muted); }
     .rank-1 { background: rgba(242, 201, 76, 0.22); color: var(--xmas-gold); }
     .rank-2 { background: rgba(244, 249, 246, 0.16); color: var(--snow-white); }
     .board-player-name { font-size: 13px; font-weight: 700; }
@@ -719,7 +522,6 @@
     .btn-action-row:hover { background: var(--surface-2); }
     .board-empty { text-align: center; padding: 24px 10px; color: var(--muted); font-size: 13px; }
 
-    /* DESCALIFICADOS */
     .disqualified-trigger-wrap { margin-top: 36px; display: flex; justify-content: center; }
     .disqualified-trigger-wrap.hidden { display: none; }
     .btn-disqualified-open {
@@ -728,43 +530,32 @@
     }
     .btn-disqualified-open:hover { color: var(--xmas-gold); }
 
-    .disqualified-card { border: none; border-radius: 12px; background: var(--bg); padding: 12px; margin-bottom: 10px; box-shadow: inset 3px 0 0 var(--xmas-red-glow); }
+    .disqualified-card { border-radius: 12px; background: var(--bg); padding: 12px; margin-bottom: 10px; box-shadow: inset 3px 0 0 var(--xmas-red-glow); }
     .disqualified-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     .disqualified-name { font-size: 14px; font-weight: 700; }
     .disqualified-role { font-size: 12px; color: var(--xmas-gold); }
     .disqualified-reason { font-size: 13px; color: var(--muted); }
     .disqualified-empty { text-align: center; padding: 18px; font-size: 13px; color: var(--muted); }
 
-    /* BOTÓN VOLVER ARRIBA */
     .btn-back-top {
-      position: fixed; left: 20px; bottom: 20px; z-index: 950;
-      min-width: 66px; padding: 8px 10px 7px;
+      position: fixed; left: 20px; bottom: 20px; z-index: 950; min-width: 66px; padding: 8px 10px 7px;
       border-radius: 14px; background: var(--surface); border: none;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-      cursor: pointer; opacity: 0; pointer-events: none;
-      transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 14px rgba(242, 201, 76, 0.35);
     }
     .btn-back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
     .btn-back-top:hover { background: var(--surface-2); }
     .btn-back-top img { width: 28px; height: 28px; object-fit: contain; display: block; }
-    .btn-back-top-label {
-      font-family: var(--body); font-size: 10px; font-weight: 800; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--xmas-gold-bright); line-height: 1.1; white-space: nowrap;
-    }
+    .btn-back-top-label { font-family: var(--body); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--xmas-gold-bright); line-height: 1.1; white-space: nowrap; }
 
-    /* MODALES */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84);
-      z-index: 1200; align-items: center; justify-content: center; padding: 16px;
-      overscroll-behavior: contain;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 1200; align-items: center; justify-content: center; padding: 16px; overscroll-behavior: contain; }
     .modal-bg.open { display: flex; }
     #subPickerModal { z-index: 1350; }
     .modal {
-      width: 100%; max-width: 520px; background: var(--surface); border: none;
-      border-radius: 20px; padding: 24px; max-height: 92dvh; overflow-y: auto;
-      overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      width: 100%; max-width: 520px; background: var(--surface); border-radius: 20px; padding: 24px;
+      max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
     }
     .modal h2 { font-family: var(--display); font-size: 36px; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 12px; color: var(--xmas-gold); }
     .field-group { margin-bottom: 14px; }
@@ -784,22 +575,18 @@
     .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
     .modal-actions button { flex: 1; }
 
-    /* VISTA COMPLETA PANEL ADMIN */
     .admin-view { display: none; position: relative; z-index: 10; min-height: 100vh; padding: 28px 24px 96px; }
     .admin-view.active { display: block; }
     body.in-admin .tournament-stage > header,
     body.in-admin .tournament-stage > main,
     body.in-admin .tournament-stage > section,
     body.in-admin .mystery-view,
-    body.in-admin .btn-back-top {
-      display: none !important;
-    }
+    body.in-admin .btn-back-top { display: none !important; }
 
     .admin-shell { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
     .admin-topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 18px 22px; border-radius: 18px;
-      background: linear-gradient(180deg, rgba(16, 56, 36, 0.92), rgba(9, 31, 20, 0.96));
+      padding: 18px 22px; border-radius: 18px; background: linear-gradient(180deg, rgba(16, 56, 36, 0.92), rgba(9, 31, 20, 0.96));
     }
     .admin-brand-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .admin-brand { font-family: var(--display); font-size: 42px; color: var(--xmas-gold); letter-spacing: 0.05em; line-height: 1; }
@@ -807,12 +594,11 @@
     .admin-tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-radius: 16px; background: var(--surface); }
     .trainer-nav-btn {
       position: relative; overflow: hidden; padding: 11px 16px; border-radius: 10px; border: none;
-      background: rgba(0, 0, 0, 0.28); color: var(--snow-white);
-      font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      background: rgba(0, 0, 0, 0.28); color: var(--snow-white); font-family: var(--body); font-size: 12px;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
     }
     .trainer-nav-btn::before {
-      content: ""; position: absolute; inset: 0; width: 0%;
-      background: linear-gradient(90deg, #1b8249, #22a05a);
+      content: ""; position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, #1b8249, #22a05a);
       transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1); z-index: 0;
     }
     .trainer-nav-btn.active { box-shadow: 0 0 12px rgba(242, 201, 76, 0.35); }
@@ -832,61 +618,37 @@
     .trainer-filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .trainer-filters-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .trainer-player-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,0.28);
     }
-    .trainer-player-meta { min-width: 0; }
+    .trainer-player-meta { min-width: 0; flex: 1 1 240px; }
     .trainer-player-name { font-size: 14px; font-weight: 700; color: var(--snow-white); }
     .trainer-player-sub { font-size: 12px; color: var(--muted); }
+    .trainer-player-actions { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
 
-    /* RULETA DE MAPAS EN PANEL ADMIN */
-    .roulette-wrap {
-      display: flex; flex-direction: column; align-items: center; gap: 18px;
-      padding: 18px; border-radius: 16px; background: rgba(0, 0, 0, 0.32);
-    }
-    .roulette-stage {
-      position: relative; width: min(360px, 84vw); aspect-ratio: 1 / 1;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .roulette-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px; border-radius: 16px; background: rgba(0, 0, 0, 0.32); }
+    .roulette-stage { position: relative; width: min(360px, 84vw); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
     .roulette-pointer {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      z-index: 3; width: 0; height: 0;
-      border-left: 14px solid transparent; border-right: 14px solid transparent;
-      border-top: 26px solid var(--xmas-gold-bright);
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 3; width: 0; height: 0;
+      border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 26px solid var(--xmas-gold-bright);
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
     }
-    #rouletteCanvas {
-      width: 100%; height: 100%; border-radius: 50%; display: block;
-      box-shadow: 0 0 26px rgba(242, 201, 76, 0.28);
-    }
-    .roulette-result-box {
-      width: 100%; max-width: 440px; border-radius: 14px; background: var(--bg);
-      padding: 12px; display: flex; align-items: center; gap: 12px;
-    }
-    .roulette-result-thumb {
-      width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden;
-      background: #060708; flex-shrink: 0;
-    }
+    #rouletteCanvas { width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 0 26px rgba(242, 201, 76, 0.28); }
+    .roulette-result-box { width: 100%; max-width: 440px; border-radius: 14px; background: var(--bg); padding: 12px; display: flex; align-items: center; gap: 12px; }
+    .roulette-result-thumb { width: 112px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #060708; flex-shrink: 0; }
     .roulette-result-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .roulette-result-label { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
     .roulette-result-name { font-family: var(--display); font-size: 28px; color: var(--xmas-gold); letter-spacing: 0.03em; }
 
-    /* EQUIPOS EN PANEL ADMIN */
     .teams-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .teams-round-switch { display: flex; gap: 8px; flex-wrap: wrap; }
     .teams-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .teams-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .teams-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .team-card {
-      position: relative; background: rgba(0, 0, 0, 0.32); border-radius: 14px; padding: 16px;
-      display: flex; flex-direction: column; gap: 10px;
-    }
+    .team-card { position: relative; background: rgba(0, 0, 0, 0.32); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
     .team-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
     .team-card-title { font-family: var(--display); font-size: 26px; color: var(--xmas-gold); letter-spacing: 0.04em; }
-    .team-slot-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 11px; border-radius: 10px; background: rgba(14, 23, 19, 0.92);
-    }
+    .team-slot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; background: rgba(14, 23, 19, 0.92); }
     .team-slot-info { min-width: 0; }
     .team-slot-role { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--xmas-green-bright); }
     .team-slot-role.killer { color: #fda4af; }
@@ -895,8 +657,7 @@
     .team-slot-btns { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .btn-mini {
       font-family: var(--body); font-size: 10px; font-weight: 700; text-transform: uppercase;
-      padding: 5px 8px; border-radius: 7px; border: none;
-      background: rgba(34, 160, 90, 0.2); color: var(--snow-white); cursor: pointer;
+      padding: 5px 8px; border-radius: 7px; border: none; background: rgba(34, 160, 90, 0.2); color: var(--snow-white); cursor: pointer;
     }
     .btn-mini:hover { box-shadow: 0 0 8px rgba(242, 201, 76, 0.35); }
     .btn-mini.danger { background: rgba(225, 29, 72, 0.25); }
@@ -914,8 +675,7 @@
     .panel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .btn-admin {
       font-family: var(--body); font-size: 11px; font-weight: 700; text-transform: uppercase;
-      padding: 11px 14px; border-radius: 10px; background: rgba(34, 160, 90, 0.22);
-      border: none; color: var(--snow-white); cursor: pointer;
+      padding: 11px 14px; border-radius: 10px; background: rgba(34, 160, 90, 0.22); border: none; color: var(--snow-white); cursor: pointer;
     }
     .btn-admin:hover { background: rgba(34, 160, 90, 0.38); }
     .btn-admin.danger { background: rgba(225, 29, 72, 0.22); color: #ffe4e6; }
@@ -927,8 +687,7 @@
     .auth-error { font-size: 12px; color: #fda4af; margin-top: 8px; min-height: 18px; }
     .session-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
-      background: rgba(0,0,0,0.3); font-size: 12px; font-weight: 700; color: var(--xmas-gold-bright); width: fit-content;
-      box-shadow: 0 0 12px rgba(242, 201, 76, 0.25);
+      background: rgba(0,0,0,0.3); font-size: 12px; font-weight: 700; color: var(--xmas-gold-bright); width: fit-content; box-shadow: 0 0 12px rgba(242, 201, 76, 0.25);
     }
 
     .match-detail-card { position: relative; border-radius: 14px; background: var(--bg); padding: 12px; margin-bottom: 12px; }
@@ -944,7 +703,6 @@
     .pts-preview-box { font-family: var(--body); font-size: 12px; line-height: 1.6; padding: 12px; border-radius: 12px; background: var(--bg); margin-bottom: 12px; }
     .pts-preview-box strong { color: var(--xmas-green-bright); }
 
-    /* VISTA SEPARADA "???" */
     .mystery-view {
       display: none; position: relative; z-index: 10; min-height: 100vh; padding: 40px 24px;
       flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 24px;
@@ -953,16 +711,13 @@
     .mystery-view-img { width: min(460px, 88vw); height: auto; display: block; object-fit: contain; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85)); }
     .mystery-view-text {
       font-family: var(--display); font-size: clamp(28px, 4.6vw, 48px); letter-spacing: 0.04em; line-height: 1.15;
-      color: var(--xmas-gold); max-width: 780px; text-transform: uppercase;
-      text-shadow: 0 2px 0 rgba(34, 160, 90, 0.5), 0 0 22px rgba(242, 201, 76, 0.22);
+      color: var(--xmas-gold); max-width: 780px; text-transform: uppercase; text-shadow: 0 2px 0 rgba(34, 160, 90, 0.5), 0 0 22px rgba(242, 201, 76, 0.22);
     }
     body.in-mystery .tournament-stage > header,
     body.in-mystery .tournament-stage > main,
     body.in-mystery .tournament-stage > section,
     body.in-mystery .admin-view,
-    body.in-mystery .btn-back-top {
-      display: none !important;
-    }
+    body.in-mystery .btn-back-top { display: none !important; }
 
     @media (max-width: 1120px) {
       .participants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -982,7 +737,6 @@
   </style>
 </head>
 <body class="is-loading">
-  <!-- PANTALLA DE CARGA -->
   <div class="loading-screen" id="loadingScreen" aria-live="polite">
     <div class="loading-snow"></div>
     <div class="loading-snow-2"></div>
@@ -991,7 +745,6 @@
     <img src="assets/load.gif" alt="Cargando Torneo" class="loading-gif" />
   </div>
 
-  <!-- ELEMENTOS FIJOS AL VIEWPORT -->
   <div class="floating-help-popover" id="floatingHelpPopover" role="tooltip"></div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="side-drawer" id="sideDrawer" aria-label="Navegación rápida">
@@ -1039,7 +792,6 @@
       </div>
     </header>
 
-    <!-- HERO -->
     <main class="hero" id="inicio">
       <div class="top-badges">
         <span class="mini-badge" id="topStatusBadge">
@@ -1071,23 +823,16 @@
       </a>
     </main>
 
-    <!-- FASE 1: 4 EQUIPOS + KILLER -->
     <section id="fase-1" class="phase-section">
-      <div class="phase-header">
-        <h2 class="phase-title">FASE 1</h2>
-      </div>
+      <div class="phase-header"><h2 class="phase-title">FASE 1</h2></div>
       <div class="phase-teams-grid" id="publicPhase1Grid"></div>
     </section>
 
-    <!-- FASE 2: 4 EQUIPOS + KILLER -->
     <section id="fase-2" class="phase-section">
-      <div class="phase-header">
-        <h2 class="phase-title">FASE 2</h2>
-      </div>
+      <div class="phase-header"><h2 class="phase-title">FASE 2</h2></div>
       <div class="phase-teams-grid" id="publicPhase2Grid"></div>
     </section>
 
-    <!-- CLASIFICACIÓN -->
     <section id="clasificacion" class="section-shell" style="border-bottom:none;">
       <div class="section-head">
         <div>
@@ -1170,7 +915,6 @@
       </div>
     </section>
 
-    <!-- REGLAS -->
     <section id="reglas" class="section-shell">
       <div class="rules-category-block">
         <div class="rules-kicker">PERKS IN-GAME</div>
@@ -1341,7 +1085,6 @@
       </div>
     </section>
 
-    <!-- MAPAS -->
     <section id="mapas-rotacion" class="maps-section">
       <div class="maps-header-inner">
         <div class="rules-kicker">ROTACIÓN OFICIAL</div>
@@ -1375,7 +1118,6 @@
       </div>
     </section>
 
-    <!-- PARTICIPANTES -->
     <section id="participantes" class="section-shell wide-roster">
       <div class="section-head">
         <div>
@@ -1587,7 +1329,6 @@
       </div>
     </div>
 
-    <!-- VISTA SEPARADA "???" -->
     <div class="mystery-view" id="mysteryView">
       <img src="assets/mistery.png" alt="Próximos torneos" class="mystery-view-img" loading="lazy" decoding="async" />
       <p class="mystery-view-text">Trabajando en próximos torneos con más recompensas y ganadores</p>
@@ -1595,7 +1336,7 @@
     </div>
   </div>
 
-  <!-- LOGIN STAFF / ADMIN (SUPABASE AUTH) -->
+  <!-- LOGIN STAFF / ADMIN -->
   <div class="modal-bg" id="authModal">
     <div class="modal">
       <h2>INICIAR SESIÓN</h2>
@@ -1622,11 +1363,30 @@
     </div>
   </div>
 
-  <!-- MODAL SELECTOR MANUAL DE JUGADOR PARA EQUIPO -->
+  <!-- MODAL SELECTOR MANUAL DE JUGADOR PARA EQUIPO (MODO HUECO O MODO JUGADOR) -->
   <div class="modal-bg" id="subPickerModal">
-    <div class="modal" style="max-width:620px;">
-      <h2>ASIGNAR AL EQUIPO</h2>
+    <div class="modal" style="max-width:640px;">
+      <h2 id="subPickerTitle">ASIGNAR AL EQUIPO</h2>
       <div class="panel-stats" id="subPickerTargetLabel">Seleccionar jugador para equipo</div>
+      <div id="subPickerSlotControls" style="display:none;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <select id="subPhaseSelect" style="flex:1;min-width:120px;">
+          <option value="1">Fase 1</option>
+          <option value="2">Fase 2</option>
+        </select>
+        <select id="subTeamSelect" style="flex:1;min-width:120px;">
+          <option value="0">Equipo 1</option>
+          <option value="1">Equipo 2</option>
+          <option value="2">Equipo 3</option>
+          <option value="3">Equipo 4</option>
+        </select>
+        <select id="subSlotSelect" style="flex:1.4;min-width:150px;">
+          <option value="k">Killer</option>
+          <option value="s0">Survivor #1</option>
+          <option value="s1">Survivor #2</option>
+          <option value="s2">Survivor #3</option>
+          <option value="s3">Survivor #4</option>
+        </select>
+      </div>
       <div class="trainer-filters" style="margin-bottom:8px;">
         <input id="subFilterName" type="search" placeholder="Buscar por nombre o ID DBD..." />
         <input id="subFilterCountry" type="text" placeholder="Filtrar por país / región (NA/SA)..." />
@@ -1644,6 +1404,7 @@
       </div>
       <div id="subPickerList" style="display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;"></div>
       <div class="modal-actions">
+        <button type="button" class="btn-admin danger" id="btnClearPickerSlot" style="display:none;">QUITAR DEL HUECO</button>
         <button type="button" class="btn-secondary" id="btnCloseSubPicker">CANCELAR</button>
       </div>
     </div>
@@ -1755,20 +1516,14 @@
       "El Animatrónico", "La Krasue", "El Primero", "El Aterrador"
     ];
 
-    const HERO_BADGE_OPTIONS = [
-      "1 DÍA PARA EL TORNEO",
-      "TORNEO HOY",
-      "TORNEO EN VIVO"
-    ];
+    const HERO_BADGE_OPTIONS = ["1 DÍA PARA EL TORNEO", "TORNEO HOY", "TORNEO EN VIVO"];
 
     function crearPartidaVacia() {
       return { map: UNCONFIRMED_MAP.name, confirmedMap: false, killer: "Sin confirmar", count: 0, rawScore: 0, roundedScore: 0 };
     }
-
     function crearEquiposVacios() {
       return [0, 1, 2, 3].map(i => ({ team: i + 1, killerUid: null, survivorUids: [null, null, null, null] }));
     }
-
     function cloneRoundTeams(roundTeams) {
       const list = Array.isArray(roundTeams) ? roundTeams : [];
       return [0, 1, 2, 3].map(i => {
@@ -1781,7 +1536,6 @@
         };
       });
     }
-
     function normalizarRol(rol) {
       const raw = String(rol || "").trim().toLowerCase();
       if (raw === "killer") return "Killer";
@@ -1790,7 +1544,6 @@
       if (raw === "suplente survivor") return "Suplente Survivor";
       return String(rol || "Survivor").trim();
     }
-
     function normalizarRegistro(r) {
       const normMatch = (m) => m ? {
         map: m.confirmedMap ? (m.map || UNCONFIRMED_MAP.name) : UNCONFIRMED_MAP.name,
@@ -1812,7 +1565,6 @@
         match2: normMatch(r.match2)
       };
     }
-
     function normalizarTeams(raw) {
       const base = raw && typeof raw === "object" ? raw : {};
       return {
@@ -1822,41 +1574,22 @@
         playedMatch2Ids: Array.isArray(base.playedMatch2Ids) ? base.playedMatch2Ids.map(String) : []
       };
     }
-
     function normalizarTexto(str) {
       return String(str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9#\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/[^a-z0-9#\s]/g, " ").replace(/\s+/g, " ").trim();
     }
-
-    function safeStorageGet(key, fallback) {
-      try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; }
-    }
-    function safeStorageSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (_) {}
-    }
+    function safeStorageGet(key, fallback) { try { return localStorage.getItem(key) ?? fallback; } catch (_) { return fallback; } }
+    function safeStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (_) {} }
 
     let registros = [];
     let descalificados = [];
     let configTorneo = {
-      boardClosed: false,
-      showScheduleBox: false,
-      showPhase1: true,
-      showPhase2: true,
-      showStreamCard: true,
-      heroBadge: "1 DÍA PARA EL TORNEO",
+      boardClosed: false, showScheduleBox: false, showPhase1: true, showPhase2: true,
+      showStreamCard: true, heroBadge: "1 DÍA PARA EL TORNEO",
       defined: false, day: "", month: "", year: "", hour: "", minute: "", period: "PM"
     };
-    let teamsState = {
-      activeRound: 1,
-      round1: crearEquiposVacios(),
-      round2: crearEquiposVacios(),
-      playedMatch2Ids: []
-    };
+    let teamsState = { activeRound: 1, round1: crearEquiposVacios(), round2: crearEquiposVacios(), playedMatch2Ids: [] };
     let activeSession = null;
     let editingIndex = null;
     let pendingRemovePayload = null;
@@ -1905,12 +1638,18 @@
     const btnTogglePhase2 = document.getElementById("btnTogglePhase2");
     const btnToggleStreamCard = document.getElementById("btnToggleStreamCard");
     const subPickerModal = document.getElementById("subPickerModal");
+    const subPickerTitle = document.getElementById("subPickerTitle");
     const subPickerTargetLabel = document.getElementById("subPickerTargetLabel");
+    const subPickerSlotControls = document.getElementById("subPickerSlotControls");
+    const subPhaseSelect = document.getElementById("subPhaseSelect");
+    const subTeamSelect = document.getElementById("subTeamSelect");
+    const subSlotSelect = document.getElementById("subSlotSelect");
     const subFilterName = document.getElementById("subFilterName");
     const subFilterCountry = document.getElementById("subFilterCountry");
     const subFilterRole = document.getElementById("subFilterRole");
     const subFilterPlatform = document.getElementById("subFilterPlatform");
     const subPickerList = document.getElementById("subPickerList");
+    const btnClearPickerSlot = document.getElementById("btnClearPickerSlot");
     const removeReasonModal = document.getElementById("removeReasonModal");
     const removeTargetLabel = document.getElementById("removeTargetLabel");
     const removeReasonForm = document.getElementById("removeReasonForm");
@@ -2012,13 +1751,11 @@
       actualizarPanel();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-
     function salirVistaAdmin() {
       document.body.classList.remove("in-admin");
       adminView.classList.remove("active");
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-
     btnExitAdminView.addEventListener("click", salirVistaAdmin);
 
     function iniciarPantallaCarga() {
@@ -2029,10 +1766,8 @@
         if (loadingScreen) loadingScreen.remove();
         return;
       }
-
       const delaysMs = [2200, 3200, 4000];
       const delay = delaysMs[Math.floor(Math.random() * delaysMs.length)];
-
       setTimeout(() => {
         safeStorageSet("dbd_torneo_loaded_once", "1");
         document.body.classList.add("tournament-entered");
@@ -2044,16 +1779,8 @@
       }, delay);
     }
 
-    function cerrarDrawer() {
-      sideDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-      syncModalScrollLock();
-    }
-    btnBurger.addEventListener("click", () => {
-      sideDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-      syncModalScrollLock();
-    });
+    function cerrarDrawer() { sideDrawer.classList.remove("open"); drawerBackdrop.classList.remove("open"); syncModalScrollLock(); }
+    btnBurger.addEventListener("click", () => { sideDrawer.classList.add("open"); drawerBackdrop.classList.add("open"); syncModalScrollLock(); });
     btnCloseDrawer.addEventListener("click", cerrarDrawer);
     drawerBackdrop.addEventListener("click", cerrarDrawer);
     sideDrawer.querySelectorAll("a[href^='#']").forEach(link => {
@@ -2067,18 +1794,12 @@
       }
     });
     drawerMysteryLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      cerrarDrawer();
-      document.body.classList.remove("in-admin");
-      adminView.classList.remove("active");
-      document.body.classList.add("in-mystery");
-      mysteryView.classList.add("active");
+      e.preventDefault(); cerrarDrawer();
+      document.body.classList.remove("in-admin"); adminView.classList.remove("active");
+      document.body.classList.add("in-mystery"); mysteryView.classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
     });
-    btnExitMystery.addEventListener("click", () => {
-      document.body.classList.remove("in-mystery");
-      mysteryView.classList.remove("active");
-    });
+    btnExitMystery.addEventListener("click", () => { document.body.classList.remove("in-mystery"); mysteryView.classList.remove("active"); });
 
     const mapOptionsHtml =
       `<option value="${escapeHtml(UNCONFIRMED_MAP.name)}">Sin confirmar</option>` +
@@ -2090,7 +1811,6 @@
     killer1Select.innerHTML = killerOptionsHtml;
     killer2Select.innerHTML = killerOptionsHtml;
 
-    /* RULETA DE MAPAS */
     let rouletteAngle = 0;
     let isSpinningRoulette = false;
     const rouletteColors = ["#14532d", "#7f1d1d", "#1e3a5f", "#4c1d95", "#78350f", "#134e4a", "#831843", "#365314"];
@@ -2102,51 +1822,24 @@
       const r = size / 2;
       const count = MAPS_CATALOG.length;
       const slice = (Math.PI * 2) / count;
-
       ctx.clearRect(0, 0, size, size);
-      ctx.save();
-      ctx.translate(r, r);
-      ctx.rotate(angle);
-
+      ctx.save(); ctx.translate(r, r); ctx.rotate(angle);
       for (let i = 0; i < count; i++) {
-        const start = i * slice;
-        const end = start + slice;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.arc(0, 0, r - 6, start, end);
-        ctx.closePath();
-        ctx.fillStyle = rouletteColors[i % rouletteColors.length];
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "rgba(242, 201, 76, 0.45)";
-        ctx.stroke();
-
-        ctx.save();
-        ctx.rotate(start + slice / 2);
-        ctx.textAlign = "right";
-        ctx.fillStyle = "#f4f9f6";
-        ctx.font = "700 12px Roboto, sans-serif";
-        ctx.fillText(MAPS_CATALOG[i].name, r - 18, 4);
-        ctx.restore();
+        const start = i * slice; const end = start + slice;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r - 6, start, end); ctx.closePath();
+        ctx.fillStyle = rouletteColors[i % rouletteColors.length]; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(242, 201, 76, 0.45)"; ctx.stroke();
+        ctx.save(); ctx.rotate(start + slice / 2); ctx.textAlign = "right"; ctx.fillStyle = "#f4f9f6";
+        ctx.font = "700 12px Roboto, sans-serif"; ctx.fillText(MAPS_CATALOG[i].name, r - 18, 4); ctx.restore();
       }
-
-      ctx.beginPath();
-      ctx.arc(0, 0, 26, 0, Math.PI * 2);
-      ctx.fillStyle = "#080d0b";
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "#f2c94c";
-      ctx.stroke();
-      ctx.restore();
+      ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.fillStyle = "#080d0b"; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#f2c94c"; ctx.stroke(); ctx.restore();
     }
 
     function spinRoulette() {
       if (isSpinningRoulette || !MAPS_CATALOG.length) return;
-      isSpinningRoulette = true;
-      btnSpinRoulette.disabled = true;
-
-      const count = MAPS_CATALOG.length;
-      const slice = (Math.PI * 2) / count;
+      isSpinningRoulette = true; btnSpinRoulette.disabled = true;
+      const count = MAPS_CATALOG.length; const slice = (Math.PI * 2) / count;
       const targetIndex = Math.floor(Math.random() * count);
       const startAngle = rouletteAngle;
       const pointerAngle = (Math.PI * 1.5) - (targetIndex * slice + slice / 2);
@@ -2156,81 +1849,48 @@
       let delta = normalizedTarget - normalizedCurrent;
       if (delta < 0) delta += Math.PI * 2;
       const finalAngle = startAngle + extraSpins + delta;
-
-      const duration = 3400;
-      const startTime = performance.now();
-
+      const duration = 3400; const startTime = performance.now();
       const animate = (now) => {
         const t = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         rouletteAngle = startAngle + (finalAngle - startAngle) * eased;
         drawRoulette(rouletteAngle);
-        if (t < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          rouletteAngle = finalAngle % (Math.PI * 2);
-          drawRoulette(rouletteAngle);
+        if (t < 1) requestAnimationFrame(animate);
+        else {
+          rouletteAngle = finalAngle % (Math.PI * 2); drawRoulette(rouletteAngle);
           const picked = MAPS_CATALOG[targetIndex];
-          rouletteResultName.textContent = picked.name;
-          rouletteResultImg.src = picked.img;
-          rouletteResultImg.alt = picked.name;
-          isSpinningRoulette = false;
-          btnSpinRoulette.disabled = false;
+          rouletteResultName.textContent = picked.name; rouletteResultImg.src = picked.img; rouletteResultImg.alt = picked.name;
+          isSpinningRoulette = false; btnSpinRoulette.disabled = false;
         }
       };
       requestAnimationFrame(animate);
     }
-
     btnSpinRoulette.addEventListener("click", spinRoulette);
     drawRoulette(0);
 
     function setTrainerTab(tabId) {
       if (tabId === "tab-testeos" && !isAdminRole()) tabId = "tab-usuario";
-      document.querySelectorAll(".trainer-nav-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-tab") === tabId);
-      });
+      document.querySelectorAll(".trainer-nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
       document.querySelectorAll(".trainer-tab").forEach(t => t.classList.toggle("active", t.id === tabId));
-      const labels = {
-        "tab-usuario": "USUARIO",
-        "tab-testeos": "TESTEOS",
-        "tab-jugadores": "JUGADORES",
-        "tab-equipos": "EQUIPOS",
-        "tab-ruleta": "RULETA",
-        "tab-estado": "ESTADO"
-      };
+      const labels = { "tab-usuario": "USUARIO", "tab-testeos": "TESTEOS", "tab-jugadores": "JUGADORES", "tab-equipos": "EQUIPOS", "tab-ruleta": "RULETA", "tab-estado": "ESTADO" };
       trainerTabTitle.textContent = labels[tabId] || "USUARIO";
       if (tabId === "tab-equipos") renderTeamsTab();
+      if (tabId === "tab-jugadores") renderTrainerPlayers();
       if (tabId === "tab-ruleta") drawRoulette(rouletteAngle);
     }
-
-    document.querySelectorAll(".trainer-nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => setTrainerTab(btn.getAttribute("data-tab")));
-    });
+    document.querySelectorAll(".trainer-nav-btn").forEach(btn => btn.addEventListener("click", () => setTrainerTab(btn.getAttribute("data-tab"))));
 
     async function loadStaffProfile(userId) {
-      const { data, error } = await sb
-        .from("staff_users")
-        .select("user_id, username, role")
-        .eq("user_id", userId)
-        .single();
+      const { data, error } = await sb.from("staff_users").select("user_id, username, role").eq("user_id", userId).single();
       if (error || !data) return null;
       return { userId: data.user_id, username: data.username, role: data.role };
     }
-
     async function refreshAuthSession() {
       const { data: { session } } = await sb.auth.getSession();
-      if (!session || !session.user) {
-        activeSession = null;
-        actualizarSesionUI();
-        return;
-      }
+      if (!session || !session.user) { activeSession = null; actualizarSesionUI(); return; }
       const profile = await loadStaffProfile(session.user.id);
-      if (!profile) {
-        await sb.auth.signOut();
-        activeSession = null;
-      } else {
-        activeSession = profile;
-      }
+      if (!profile) { await sb.auth.signOut(); activeSession = null; }
+      else activeSession = profile;
       actualizarSesionUI();
     }
 
@@ -2241,17 +1901,11 @@
         board_closed: Boolean(configTorneo.boardClosed),
         show_schedule_box: Boolean(configTorneo.showScheduleBox),
         schedule_json: {
-          defined: Boolean(configTorneo.defined),
-          day: String(configTorneo.day || ""),
-          month: String(configTorneo.month || ""),
-          year: String(configTorneo.year || ""),
-          hour: String(configTorneo.hour || ""),
-          minute: String(configTorneo.minute || ""),
+          defined: Boolean(configTorneo.defined), day: String(configTorneo.day || ""), month: String(configTorneo.month || ""),
+          year: String(configTorneo.year || ""), hour: String(configTorneo.hour || ""), minute: String(configTorneo.minute || ""),
           period: configTorneo.period === "AM" ? "AM" : "PM",
           heroBadge: HERO_BADGE_OPTIONS.includes(configTorneo.heroBadge) ? configTorneo.heroBadge : "1 DÍA PARA EL TORNEO",
-          showPhase1: Boolean(configTorneo.showPhase1),
-          showPhase2: Boolean(configTorneo.showPhase2),
-          showStreamCard: Boolean(configTorneo.showStreamCard)
+          showPhase1: Boolean(configTorneo.showPhase1), showPhase2: Boolean(configTorneo.showPhase2), showStreamCard: Boolean(configTorneo.showStreamCard)
         },
         teams_json: normalizarTeams(teamsState),
         updated_at: new Date().toISOString()
@@ -2262,20 +1916,11 @@
 
     async function upsertPlayerToSupabase(player) {
       const row = {
-        uid: player.uid,
-        discord: player.discord,
-        dbd_id: player.dbdId,
-        plataforma: player.plataforma,
-        pais: player.pais || "",
-        rol: player.rol,
-        match1: player.match1 || crearPartidaVacia(),
-        match2: player.match2 || crearPartidaVacia()
+        uid: player.uid, discord: player.discord, dbd_id: player.dbdId, plataforma: player.plataforma,
+        pais: player.pais || "", rol: player.rol, match1: player.match1 || crearPartidaVacia(), match2: player.match2 || crearPartidaVacia()
       };
       const { error } = await sb.from("tournament_players").upsert(row, { onConflict: "uid" });
-      if (error) {
-        console.error("Error guardando jugador:", error);
-        return false;
-      }
+      if (error) { console.error("Error guardando jugador:", error); return false; }
       return true;
     }
 
@@ -2288,12 +1933,8 @@
     async function insertDisqualifiedToSupabase(entry) {
       if (!isStaffOrAdmin()) return;
       const { error } = await sb.from("tournament_disqualified").insert({
-        discord: entry.discord,
-        dbd_id: entry.dbdId,
-        rol: entry.rol,
-        plataforma: entry.plataforma,
-        pais: entry.pais || "",
-        reason: entry.reason || ""
+        discord: entry.discord, dbd_id: entry.dbdId, rol: entry.rol,
+        plataforma: entry.plataforma, pais: entry.pais || "", reason: entry.reason || ""
       });
       if (error) console.error("Error guardando descalificado:", error);
     }
@@ -2306,40 +1947,35 @@
           sb.from("tournament_players").select("uid,discord,dbd_id,plataforma,pais,rol,match1,match2,created_at").order("created_at", { ascending: true }),
           sb.from("tournament_disqualified").select("*").order("created_at", { ascending: false })
         ]);
-
         if (stateRes.data) {
-          const s = stateRes.data;
-          const sched = s.schedule_json || {};
+          const s = stateRes.data; const sched = s.schedule_json || {};
           configTorneo = {
-            boardClosed: Boolean(s.board_closed),
-            showScheduleBox: Boolean(s.show_schedule_box),
+            boardClosed: Boolean(s.board_closed), showScheduleBox: Boolean(s.show_schedule_box),
             showPhase1: sched.showPhase1 !== undefined ? Boolean(sched.showPhase1) : true,
             showPhase2: sched.showPhase2 !== undefined ? Boolean(sched.showPhase2) : true,
             showStreamCard: sched.showStreamCard !== undefined ? Boolean(sched.showStreamCard) : true,
             heroBadge: HERO_BADGE_OPTIONS.includes(sched.heroBadge) ? sched.heroBadge : "1 DÍA PARA EL TORNEO",
-            defined: Boolean(sched.defined),
-            day: String(sched.day || ""),
-            month: String(sched.month || ""),
-            year: String(sched.year || ""),
-            hour: String(sched.hour || ""),
-            minute: String(sched.minute || ""),
+            defined: Boolean(sched.defined), day: String(sched.day || ""), month: String(sched.month || ""),
+            year: String(sched.year || ""), hour: String(sched.hour || ""), minute: String(sched.minute || ""),
             period: sched.period === "AM" ? "AM" : "PM"
           };
           teamsState = normalizarTeams(s.teams_json);
         }
-
         if (Array.isArray(playersRes.data)) {
-          registros = playersRes.data.map(normalizarRegistro);
+          const seen = new Set();
+          registros = [];
+          playersRes.data.forEach(raw => {
+            const p = normalizarRegistro(raw);
+            if (!seen.has(p.uid)) {
+              seen.add(p.uid);
+              registros.push(p);
+            }
+          });
         }
-
         if (Array.isArray(dqRes.data)) {
           descalificados = dqRes.data.map(d => ({
-            discord: d.discord || "",
-            dbdId: d.dbd_id || "",
-            rol: d.rol || "",
-            plataforma: d.plataforma || "",
-            pais: d.pais || "",
-            reason: d.reason || ""
+            discord: d.discord || "", dbdId: d.dbd_id || "", rol: d.rol || "",
+            plataforma: d.plataforma || "", pais: d.pais || "", reason: d.reason || ""
           }));
         }
       } finally {
@@ -2350,15 +1986,9 @@
 
     function setupRealtime() {
       sb.channel("niebla-official-sync")
-        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_state" }, () => {
-          fetchAllTournamentData();
-        })
-        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_players" }, () => {
-          fetchAllTournamentData();
-        })
-        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_disqualified" }, () => {
-          fetchAllTournamentData();
-        })
+        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_state" }, () => fetchAllTournamentData())
+        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_players" }, () => fetchAllTournamentData())
+        .on("postgres_changes", { event: "*", schema: "public", table: "tournament_disqualified" }, () => fetchAllTournamentData())
         .subscribe();
     }
 
@@ -2383,9 +2013,7 @@
     function isAssignedKillerInPhases(uid) {
       const target = String(uid || "");
       if (!target) return false;
-      const inR1 = (teamsState.round1 || []).some(t => String(t.killerUid || "") === target);
-      const inR2 = (teamsState.round2 || []).some(t => String(t.killerUid || "") === target);
-      return inR1 || inR2;
+      return [...(teamsState.round1 || []), ...(teamsState.round2 || [])].some(t => String(t.killerUid || "") === target);
     }
 
     function isAssignedSurvivorInPhases(uid) {
@@ -2409,33 +2037,23 @@
     function getPlayerPhases(uid) {
       const target = String(uid || "");
       if (!target) return { f1: null, f2: null };
-      let f1 = null;
-      let f2 = null;
-
+      let f1 = null, f2 = null;
       (teamsState.round1 || []).forEach((team, idx) => {
         if (String(team.killerUid || "") === target) f1 = `E${idx + 1} K`;
         else if ((team.survivorUids || []).some(id => String(id || "") === target)) f1 = `E${idx + 1} S`;
       });
-
       (teamsState.round2 || []).forEach((team, idx) => {
         if (String(team.killerUid || "") === target) f2 = `E${idx + 1} K`;
         else if ((team.survivorUids || []).some(id => String(id || "") === target)) f2 = `E${idx + 1} S`;
       });
-
       return { f1, f2 };
     }
 
     function getPhaseBadgeHtml(uid) {
       const { f1, f2 } = getPlayerPhases(uid);
-      if (f1 && f2) {
-        return `<span class="phase-pill both" title="Fase 1: ${escapeHtml(f1)} • Fase 2: ${escapeHtml(f2)}">F1 + F2</span>`;
-      }
-      if (f1) {
-        return `<span class="phase-pill" title="Fase 1: ${escapeHtml(f1)}">F1 (${escapeHtml(f1)})</span>`;
-      }
-      if (f2) {
-        return `<span class="phase-pill" title="Fase 2: ${escapeHtml(f2)}">F2 (${escapeHtml(f2)})</span>`;
-      }
+      if (f1 && f2) return `<span class="phase-pill both" title="Fase 1: ${escapeHtml(f1)} • Fase 2: ${escapeHtml(f2)}">F1 + F2</span>`;
+      if (f1) return `<span class="phase-pill" title="Fase 1: ${escapeHtml(f1)}">F1 (${escapeHtml(f1)})</span>`;
+      if (f2) return `<span class="phase-pill" title="Fase 2: ${escapeHtml(f2)}">F2 (${escapeHtml(f2)})</span>`;
       return `<span class="phase-pill none">Sin fase</span>`;
     }
 
@@ -2450,8 +2068,7 @@
               <div class="phase-slot-player">${killer ? escapeHtml(killer.discord) : "Por asignar"}</div>
               <div class="phase-slot-sub">${killer ? `${escapeHtml(killer.dbdId)} • ${escapeHtml(killer.plataforma)}${killer.pais ? ` • ${escapeHtml(killer.pais)}` : ""}` : "Esperando asignación manual"}</div>
             </div>
-          </div>
-        `;
+          </div>`;
         const survivorsHtml = [0, 1, 2, 3].map(sIdx => {
           const sur = team.survivorUids[sIdx] ? getPlayerByUid(team.survivorUids[sIdx]) : null;
           return `
@@ -2461,19 +2078,9 @@
                 <div class="phase-slot-player">${sur ? escapeHtml(sur.discord) : "Por asignar"}</div>
                 <div class="phase-slot-sub">${sur ? `${escapeHtml(sur.dbdId)} • ${escapeHtml(sur.plataforma)}${sur.pais ? ` • ${escapeHtml(sur.pais)}` : ""}` : "Hueco libre"}</div>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join("");
-
-        return `
-          <article class="phase-team-card">
-            <div class="phase-team-head">
-              <span class="phase-team-name">EQUIPO ${idx + 1}</span>
-            </div>
-            ${killerHtml}
-            ${survivorsHtml}
-          </article>
-        `;
+        return `<article class="phase-team-card"><div class="phase-team-head"><span class="phase-team-name">EQUIPO ${idx + 1}</span></div>${killerHtml}${survivorsHtml}</article>`;
       }).join("");
     }
 
@@ -2485,26 +2092,42 @@
       renderPublicPhaseGrid(publicPhase2Grid, teamsState.round2);
     }
 
-    function getAssignedUidsInActiveRound() {
-      const round = teamsState.activeRound === 2 ? 2 : 1;
-      const teams = round === 2 ? teamsState.round2 : teamsState.round1;
+    function getAssignedUidsInRound(roundNum) {
+      const teams = roundNum === 2 ? teamsState.round2 : teamsState.round1;
       const assigned = new Set();
       teams.forEach(team => {
         if (team.killerUid) assigned.add(String(team.killerUid));
-        (team.survivorUids || []).forEach(uid => {
-          if (uid) assigned.add(String(uid));
-        });
+        (team.survivorUids || []).forEach(uid => { if (uid) assigned.add(String(uid)); });
       });
       return assigned;
+    }
+
+    function syncPickerSlotControlsFromSelects() {
+      if (!pendingSubSlot || pendingSubSlot.mode !== "assignPlayer") return;
+      const round = Number(subPhaseSelect.value) === 2 ? 2 : 1;
+      const tIdx = Number(subTeamSelect.value) || 0;
+      const slotVal = subSlotSelect.value || "k";
+      const kind = slotVal === "k" ? "killer" : "survivor";
+      const sIdx = kind === "survivor" ? Number(slotVal.slice(1)) : null;
+      pendingSubSlot.round = round;
+      pendingSubSlot.tIdx = tIdx;
+      pendingSubSlot.kind = kind;
+      pendingSubSlot.sIdx = sIdx;
+
+      const teams = round === 2 ? teamsState.round2 : teamsState.round1;
+      const currentUid = kind === "killer" ? teams[tIdx]?.killerUid : teams[tIdx]?.survivorUids[sIdx];
+      btnClearPickerSlot.style.display = currentUid ? "inline-block" : "none";
+      renderSubPickerList();
     }
 
     function renderSubPickerList() {
       if (!pendingSubSlot) return;
       const isKillerSlot = pendingSubSlot.kind === "killer";
-      const allowedRoles = isKillerSlot
-        ? ["Killer", "Suplente Killer"]
-        : ["Survivor", "Suplente Survivor"];
-      const assignedUids = getAssignedUidsInActiveRound();
+      const allowedRoles = isKillerSlot ? ["Killer", "Suplente Killer"] : ["Survivor", "Suplente Survivor"];
+      const round = pendingSubSlot.mode === "assignPlayer"
+        ? (Number(subPhaseSelect.value) === 2 ? 2 : 1)
+        : (teamsState.activeRound === 2 ? 2 : 1);
+      const assignedUids = getAssignedUidsInRound(round);
 
       const nameQ = normalizarTexto(subFilterName.value);
       const countryQ = normalizarTexto(subFilterCountry.value);
@@ -2514,9 +2137,13 @@
       const list = registros
         .map((r, idx) => ({ r, idx }))
         .filter(({ r }) => {
-          if (!allowedRoles.includes(r.rol)) return false;
-          if (assignedUids.has(String(r.uid))) return false;
-          if (roleQ !== "ALL" && r.rol !== roleQ) return false;
+          if (pendingSubSlot.mode === "assignPlayer") {
+            if (roleQ !== "ALL" && r.rol !== roleQ) return false;
+          } else {
+            if (!allowedRoles.includes(r.rol)) return false;
+            if (assignedUids.has(String(r.uid))) return false;
+            if (roleQ !== "ALL" && r.rol !== roleQ) return false;
+          }
           if (platQ !== "ALL" && r.plataforma !== platQ) return false;
           if (countryQ && !normalizarTexto(r.pais).includes(countryQ)) return false;
           if (nameQ && !normalizarTexto(r.discord).includes(nameQ) && !normalizarTexto(r.dbdId).includes(nameQ)) return false;
@@ -2524,39 +2151,69 @@
         });
 
       if (!list.length) {
-        subPickerList.innerHTML = `<div class="board-empty">No hay ${isKillerSlot ? "killers ni suplentes killer" : "survivors ni suplentes survivor"} disponibles para asignar.</div>`;
+        subPickerList.innerHTML = `<div class="board-empty">No hay jugadores disponibles con ese filtro.</div>`;
         return;
       }
 
-      subPickerList.innerHTML = list.map(({ r, idx }) => `
-        <div class="trainer-player-row">
-          <div class="trainer-player-meta">
-            <div class="trainer-player-name">[${escapeHtml(r.rol)}] ${escapeHtml(r.discord)}</div>
-            <div class="trainer-player-sub">${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • ${escapeHtml(r.pais || "Sin región")}</div>
-          </div>
-          <div class="trainer-player-actions">
-            <button type="button" class="btn-admin" data-pick-sub="${idx}">ASIGNAR</button>
-          </div>
-        </div>
-      `).join("");
+      subPickerList.innerHTML = list.map(({ r, idx }) => {
+        const inRound = assignedUids.has(String(r.uid));
+        return `
+          <div class="trainer-player-row">
+            <div class="trainer-player-meta">
+              <div class="trainer-player-name">[${escapeHtml(r.rol)}] ${escapeHtml(r.discord)} ${inRound ? `<span class="phase-pill">En Fase ${round}</span>` : ""}</div>
+              <div class="trainer-player-sub">${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • ${escapeHtml(r.pais || "Sin región")}</div>
+            </div>
+            <div class="trainer-player-actions">
+              <button type="button" class="btn-admin" data-pick-sub="${idx}">ASIGNAR</button>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     function openSubPicker(tIdx, kind, sIdx = null) {
-      pendingSubSlot = { tIdx, kind, sIdx };
+      const round = teamsState.activeRound === 2 ? 2 : 1;
+      pendingSubSlot = { mode: "slot", round, tIdx, kind, sIdx };
       const isKillerSlot = kind === "killer";
-      subPickerTargetLabel.textContent = `FASE ${teamsState.activeRound} — Equipo ${tIdx + 1} — ${isKillerSlot ? "Killer" : `Survivor #${sIdx + 1}`}`;
-      subFilterName.value = "";
-      subFilterCountry.value = "";
-      subFilterPlatform.value = "ALL";
+      subPickerTitle.textContent = "ASIGNAR AL EQUIPO";
+      subPickerSlotControls.style.display = "none";
+      btnClearPickerSlot.style.display = "none";
+      subPickerTargetLabel.textContent = `FASE ${round} — Equipo ${tIdx + 1} — ${isKillerSlot ? "Killer" : `Survivor #${sIdx + 1}`}`;
+      subFilterName.value = ""; subFilterCountry.value = ""; subFilterPlatform.value = "ALL";
       subFilterRole.innerHTML = isKillerSlot
-        ? `<option value="ALL">Killers y Suplentes Killer</option>
-           <option value="Killer">Solo Killers</option>
-           <option value="Suplente Killer">Solo Suplentes Killer</option>`
-        : `<option value="ALL">Survivors y Suplentes Survivor</option>
-           <option value="Survivor">Solo Survivors</option>
-           <option value="Suplente Survivor">Solo Suplentes Survivor</option>`;
+        ? `<option value="ALL">Killers y Suplentes Killer</option><option value="Killer">Solo Killers</option><option value="Suplente Killer">Solo Suplentes Killer</option>`
+        : `<option value="ALL">Survivors y Suplentes Survivor</option><option value="Survivor">Solo Survivors</option><option value="Suplente Survivor">Solo Suplentes Survivor</option>`;
       subFilterRole.value = "ALL";
       renderSubPickerList();
+      openModal(subPickerModal);
+    }
+
+    function openAssignPlayerToPhaseModal(playerIdx) {
+      const player = registros[playerIdx];
+      if (!player) return;
+      const defaultRound = teamsState.activeRound === 2 ? 2 : 1;
+      const isKillerLike = player.rol === "Killer" || player.rol === "Suplente Killer";
+      pendingSubSlot = {
+        mode: "assignPlayer",
+        playerUid: String(player.uid),
+        round: defaultRound,
+        tIdx: 0,
+        kind: isKillerLike ? "killer" : "survivor",
+        sIdx: isKillerLike ? null : 0
+      };
+      subPickerTitle.textContent = "METER JUGADOR A FASE";
+      subPickerTargetLabel.textContent = `Jugador: ${player.discord} (${player.rol})`;
+      subPickerSlotControls.style.display = "flex";
+      subPhaseSelect.value = String(defaultRound);
+      subTeamSelect.value = "0";
+      subSlotSelect.value = isKillerLike ? "k" : "s0";
+
+      subFilterName.value = player.discord;
+      subFilterCountry.value = "";
+      subFilterPlatform.value = "ALL";
+      subFilterRole.innerHTML = `<option value="ALL">Todos los bandos</option><option value="Killer">Killer</option><option value="Suplente Killer">Suplente Killer</option><option value="Survivor">Survivor</option><option value="Suplente Survivor">Suplente Survivor</option>`;
+      subFilterRole.value = "ALL";
+
+      syncPickerSlotControlsFromSelects();
       openModal(subPickerModal);
     }
 
@@ -2564,11 +2221,21 @@
       el.addEventListener("input", renderSubPickerList);
       el.addEventListener("change", renderSubPickerList);
     });
+    [subPhaseSelect, subTeamSelect, subSlotSelect].forEach(el => el.addEventListener("change", syncPickerSlotControlsFromSelects));
 
-    document.getElementById("btnCloseSubPicker").addEventListener("click", () => {
-      pendingSubSlot = null;
-      closeModal(subPickerModal);
+    btnClearPickerSlot.addEventListener("click", async () => {
+      if (!pendingSubSlot || !isStaffOrAdmin()) return;
+      const teams = pendingSubSlot.round === 2 ? teamsState.round2 : teamsState.round1;
+      const team = teams[pendingSubSlot.tIdx];
+      if (!team) return;
+      if (pendingSubSlot.kind === "killer") team.killerUid = null;
+      else team.survivorUids[pendingSubSlot.sIdx] = null;
+      await saveStateToSupabase();
+      syncPickerSlotControlsFromSelects();
+      actualizarUI();
     });
+
+    document.getElementById("btnCloseSubPicker").addEventListener("click", () => { pendingSubSlot = null; closeModal(subPickerModal); });
 
     subPickerList.addEventListener("click", async (e) => {
       const btn = e.target.closest("[data-pick-sub]");
@@ -2577,8 +2244,12 @@
       const player = registros[idx];
       if (!player) return;
 
-      const { tIdx, kind, sIdx } = pendingSubSlot;
-      const round = teamsState.activeRound === 2 ? 2 : 1;
+      const round = pendingSubSlot.mode === "assignPlayer" ? (Number(subPhaseSelect.value) === 2 ? 2 : 1) : pendingSubSlot.round;
+      const tIdx = pendingSubSlot.mode === "assignPlayer" ? (Number(subTeamSelect.value) || 0) : pendingSubSlot.tIdx;
+      const slotVal = pendingSubSlot.mode === "assignPlayer" ? subSlotSelect.value : (pendingSubSlot.kind === "killer" ? "k" : `s${pendingSubSlot.sIdx}`);
+      const kind = slotVal === "k" ? "killer" : "survivor";
+      const sIdx = kind === "survivor" ? Number(slotVal.slice(1)) : null;
+
       const teams = round === 2 ? teamsState.round2 : teamsState.round1;
       const team = teams[tIdx];
       if (!team) return;
@@ -2597,10 +2268,8 @@
       const round = teamsState.activeRound === 2 ? 2 : 1;
       const teams = round === 2 ? teamsState.round2 : teamsState.round1;
       const playedSet = new Set((teamsState.playedMatch2Ids || []).map(String));
-
       btnRound1.classList.toggle("gold", round === 1);
       btnRound2.classList.toggle("gold", round === 2);
-
       teamsStatusNote.textContent = `Editando FASE ${round} desde cero (manual NA con NA / SA con SA). Se sincroniza con la página principal.`;
 
       teamsGrid.innerHTML = teams.map((team, tIdx) => {
@@ -2620,8 +2289,7 @@
                 <button type="button" class="btn-mini danger" data-team-action="clear-k" data-team="${tIdx}">Vaciar</button>
               ` : ""}
             </div>
-          </div>
-        `;
+          </div>`;
 
         const surHtml = [0, 1, 2, 3].map(sIdx => {
           const uid = team.survivorUids[sIdx];
@@ -2641,93 +2309,47 @@
                   <button type="button" class="btn-mini danger" data-team-action="clear-s" data-team="${tIdx}" data-slot="${sIdx}">Vaciar</button>
                 ` : ""}
               </div>
-            </div>
-          `;
+            </div>`;
         }).join("");
 
-        return `
-          <div class="team-card">
-            <div class="team-card-head">
-              <span class="team-card-title">EQUIPO ${team.team}</span>
-            </div>
-            ${killerHtml}
-            ${surHtml}
-          </div>
-        `;
+        return `<div class="team-card"><div class="team-card-head"><span class="team-card-title">EQUIPO ${team.team}</span></div>${killerHtml}${surHtml}</div>`;
       }).join("");
     }
 
-    btnRound1.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      teamsState.activeRound = 1;
-      await saveStateToSupabase();
-      renderTeamsTab();
-    });
-
-    btnRound2.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      teamsState.activeRound = 2;
-      await saveStateToSupabase();
-      renderTeamsTab();
-    });
-
+    btnRound1.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; teamsState.activeRound = 1; await saveStateToSupabase(); renderTeamsTab(); });
+    btnRound2.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; teamsState.activeRound = 2; await saveStateToSupabase(); renderTeamsTab(); });
     btnCopyRound1To2.addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
-      pruneTeamsAgainstRegistros();
-      teamsState.round2 = cloneRoundTeams(teamsState.round1);
-      teamsState.activeRound = 2;
-      configTorneo.showPhase2 = true;
-      await saveStateToSupabase();
-      actualizarUI();
+      pruneTeamsAgainstRegistros(); teamsState.round2 = cloneRoundTeams(teamsState.round1);
+      teamsState.activeRound = 2; configTorneo.showPhase2 = true;
+      await saveStateToSupabase(); actualizarUI();
     });
-
     btnClearPhaseTeams.addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
-      const round = teamsState.activeRound === 2 ? 2 : 1;
-      if (round === 1) teamsState.round1 = crearEquiposVacios();
-      else teamsState.round2 = crearEquiposVacios();
-      await saveStateToSupabase();
-      actualizarUI();
+      if (teamsState.activeRound === 2) teamsState.round2 = crearEquiposVacios();
+      else teamsState.round1 = crearEquiposVacios();
+      await saveStateToSupabase(); actualizarUI();
     });
-
-    btnResetPlayedM2.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      teamsState.playedMatch2Ids = [];
-      await saveStateToSupabase();
-      renderTeamsTab();
-    });
+    btnResetPlayedM2.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; teamsState.playedMatch2Ids = []; await saveStateToSupabase(); renderTeamsTab(); });
 
     teamsGrid.addEventListener("click", async (e) => {
       if (!isStaffOrAdmin()) return;
       const btn = e.target.closest("[data-team-action]");
       if (!btn) return;
       const action = btn.getAttribute("data-team-action");
-      const round = teamsState.activeRound === 2 ? 2 : 1;
-      const teams = round === 2 ? teamsState.round2 : teamsState.round1;
+      const teams = teamsState.activeRound === 2 ? teamsState.round2 : teamsState.round1;
       const tIdx = Number(btn.getAttribute("data-team"));
       const sIdx = Number(btn.getAttribute("data-slot"));
-
       if (action === "toggle-m2") {
         const uid = String(btn.getAttribute("data-uid"));
         const set = new Set((teamsState.playedMatch2Ids || []).map(String));
-        if (set.has(uid)) set.delete(uid);
-        else set.add(uid);
+        if (set.has(uid)) set.delete(uid); else set.add(uid);
         teamsState.playedMatch2Ids = Array.from(set);
-        await saveStateToSupabase();
-        actualizarUI();
-      } else if (action === "clear-k") {
-        if (teams[tIdx]) teams[tIdx].killerUid = null;
-        await saveStateToSupabase();
-        actualizarUI();
-      } else if (action === "clear-s") {
-        if (teams[tIdx]) teams[tIdx].survivorUids[sIdx] = null;
-        await saveStateToSupabase();
-        actualizarUI();
-      } else if (action === "pick-k") {
-        return openSubPicker(tIdx, "killer", null);
-      } else if (action === "pick-s") {
-        return openSubPicker(tIdx, "survivor", sIdx);
-      }
+        await saveStateToSupabase(); actualizarUI();
+      } else if (action === "clear-k") { if (teams[tIdx]) teams[tIdx].killerUid = null; await saveStateToSupabase(); actualizarUI(); }
+      else if (action === "clear-s") { if (teams[tIdx]) teams[tIdx].survivorUids[sIdx] = null; await saveStateToSupabase(); actualizarUI(); }
+      else if (action === "pick-k") return openSubPicker(tIdx, "killer", null);
+      else if (action === "pick-s") return openSubPicker(tIdx, "survivor", sIdx);
     });
 
     function actualizarSesionUI() {
@@ -2747,79 +2369,30 @@
       }
     }
 
-    function abrirLoginModal() {
-      cerrarDrawer();
-      authError.textContent = "";
-      authCheck.checked = false;
-      openModal(authModal);
-    }
-
-    btnDrawerAuth.addEventListener("click", () => {
-      if (isStaffOrAdmin()) {
-        cerrarDrawer();
-        abrirVistaAdmin();
-      } else {
-        abrirLoginModal();
-      }
-    });
-
-    btnPanel.addEventListener("click", () => {
-      if (!isStaffOrAdmin()) return abrirLoginModal();
-      abrirVistaAdmin();
-    });
-
+    function abrirLoginModal() { cerrarDrawer(); authError.textContent = ""; authCheck.checked = false; openModal(authModal); }
+    btnDrawerAuth.addEventListener("click", () => { if (isStaffOrAdmin()) { cerrarDrawer(); abrirVistaAdmin(); } else abrirLoginModal(); });
+    btnPanel.addEventListener("click", () => { if (!isStaffOrAdmin()) return abrirLoginModal(); abrirVistaAdmin(); });
     document.getElementById("btnCloseAuth").addEventListener("click", () => closeModal(authModal));
 
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!authCheck.checked) {
-        authError.textContent = "Marca la casilla de confirmación antes de continuar.";
-        return;
-      }
-
+      if (!authCheck.checked) { authError.textContent = "Marca la casilla de confirmación antes de continuar."; return; }
       const codename = authUser.value.trim().toLowerCase();
       const password = authPass.value;
-
-      if (!codename) {
-        authError.textContent = "Ingresa tu usuario.";
-        return;
-      }
-
-      btnAuthSubmit.disabled = true;
-      authError.textContent = "";
-
+      if (!codename) { authError.textContent = "Ingresa tu usuario."; return; }
+      btnAuthSubmit.disabled = true; authError.textContent = "";
       try {
         const email = `${codename}@${STAFF_EMAIL_DOMAIN}`;
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error || !data.user) {
-          authError.textContent = "Credenciales incorrectas o acceso denegado.";
-          return;
-        }
-
+        if (error || !data.user) { authError.textContent = "Credenciales incorrectas o acceso denegado."; return; }
         const profile = await loadStaffProfile(data.user.id);
-        if (!profile) {
-          await sb.auth.signOut();
-          authError.textContent = "Esta cuenta no tiene permisos registrados en staff_users.";
-          return;
-        }
-
-        activeSession = profile;
-        authForm.reset();
-        closeModal(authModal);
-        actualizarSesionUI();
-        await fetchAllTournamentData();
-        abrirVistaAdmin();
-      } finally {
-        btnAuthSubmit.disabled = false;
-      }
+        if (!profile) { await sb.auth.signOut(); authError.textContent = "Esta cuenta no tiene permisos registrados en staff_users."; return; }
+        activeSession = profile; authForm.reset(); closeModal(authModal);
+        actualizarSesionUI(); await fetchAllTournamentData(); abrirVistaAdmin();
+      } finally { btnAuthSubmit.disabled = false; }
     });
 
-    document.getElementById("btnLogoutPanel").addEventListener("click", async () => {
-      await sb.auth.signOut();
-      activeSession = null;
-      salirVistaAdmin();
-      actualizarSesionUI();
-    });
+    document.getElementById("btnLogoutPanel").addEventListener("click", async () => { await sb.auth.signOut(); activeSession = null; salirVistaAdmin(); actualizarSesionUI(); });
 
     function getMapObj(partida) {
       if (!partida || !partida.confirmedMap || !partida.map || partida.map === UNCONFIRMED_MAP.name) return UNCONFIRMED_MAP;
@@ -2831,41 +2404,25 @@
       return (n % 1000) > 500 ? baseMiles + 1 : baseMiles;
     }
     function puntosPorUnidad(player) { return getEffectiveRole(player) === "Killer" ? 3 : 5; }
-    function calcularPuntosPartida(player, partida) {
-      return ((Math.max(0, Number(partida.count) || 0)) * puntosPorUnidad(player)) + (Math.max(0, Number(partida.roundedScore) || 0));
-    }
-    function calcularTotalJugador(player) {
-      return calcularPuntosPartida(player, player.match1) + calcularPuntosPartida(player, player.match2);
-    }
+    function calcularPuntosPartida(player, partida) { return ((Math.max(0, Number(partida.count) || 0)) * puntosPorUnidad(player)) + (Math.max(0, Number(partida.roundedScore) || 0)); }
+    function calcularTotalJugador(player) { return calcularPuntosPartida(player, player.match1) + calcularPuntosPartida(player, player.match2); }
     function totalElimsEscapes(player) { return (Number(player.match1.count) || 0) + (Number(player.match2.count) || 0); }
     function totalPtsPartidasRedondeadas(player) { return (Number(player.match1.roundedScore) || 0) + (Number(player.match2.roundedScore) || 0); }
 
     function formatearFechaHoraTorneo() {
-      if (!configTorneo.defined || !configTorneo.day || !configTorneo.month || !configTorneo.year || !configTorneo.hour) {
-        return "Fecha y hora de torneo por definir";
-      }
-      const d = String(configTorneo.day).padStart(2, "0");
-      const m = String(configTorneo.month).padStart(2, "0");
-      const y = String(configTorneo.year);
-      const h = String(configTorneo.hour).padStart(2, "0");
-      const min = String(configTorneo.minute || "0").padStart(2, "0");
-      const p = configTorneo.period === "AM" ? "AM" : "PM";
+      if (!configTorneo.defined || !configTorneo.day || !configTorneo.month || !configTorneo.year || !configTorneo.hour) return "Fecha y hora de torneo por definir";
+      const d = String(configTorneo.day).padStart(2, "0"); const m = String(configTorneo.month).padStart(2, "0");
+      const y = String(configTorneo.year); const h = String(configTorneo.hour).padStart(2, "0");
+      const min = String(configTorneo.minute || "0").padStart(2, "0"); const p = configTorneo.period === "AM" ? "AM" : "PM";
       return `${d}/${m}/${y} — ${h}:${min} ${p}`;
     }
 
     function actualizarHeroBadge() {
       const badge = HERO_BADGE_OPTIONS.includes(configTorneo.heroBadge) ? configTorneo.heroBadge : "1 DÍA PARA EL TORNEO";
       topStatusText.textContent = badge;
-      if (badge === "TORNEO EN VIVO") {
-        topStatusDot.className = "dot live";
-        document.body.classList.add("live-red-mode");
-      } else if (badge === "TORNEO HOY") {
-        topStatusDot.className = "dot";
-        document.body.classList.remove("live-red-mode");
-      } else {
-        topStatusDot.className = "dot sub";
-        document.body.classList.remove("live-red-mode");
-      }
+      if (badge === "TORNEO EN VIVO") { topStatusDot.className = "dot live"; document.body.classList.add("live-red-mode"); }
+      else if (badge === "TORNEO HOY") { topStatusDot.className = "dot"; document.body.classList.remove("live-red-mode"); }
+      else { topStatusDot.className = "dot sub"; document.body.classList.remove("live-red-mode"); }
       heroBadgeSelect.value = badge;
       streamCardLink.classList.toggle("hidden", !configTorneo.showStreamCard);
     }
@@ -2874,7 +2431,6 @@
       const isClosed = Boolean(configTorneo.boardClosed);
       scheduleBanner.classList.toggle("visible", Boolean(configTorneo.showScheduleBox));
       scheduleBannerValue.textContent = formatearFechaHoraTorneo();
-
       boardClosedBox.classList.toggle("visible", isClosed);
       leaderboardGrid.classList.toggle("hidden", isClosed);
       disqualifiedTriggerWrap.classList.toggle("hidden", isClosed);
@@ -2886,7 +2442,6 @@
       btnTogglePhase1.classList.toggle("danger", !configTorneo.showPhase1);
       btnTogglePhase2.classList.toggle("danger", !configTorneo.showPhase2);
       btnToggleStreamCard.classList.toggle("danger", !configTorneo.showStreamCard);
-
       btnToggleBoard.textContent = isClosed ? "Abrir tabla de clasificación" : "Cerrar tabla de clasificación";
       btnToggleSchedule.textContent = configTorneo.showScheduleBox ? "Ocultar recuadro fecha/hora" : "Mostrar recuadro fecha/hora";
     }
@@ -2919,21 +2474,22 @@
       renderRosterSlots(rosterSubSurvivorList, subSurvivors, MAX_SUB_SURVIVORS, "Suplente libre");
     }
 
+    /* DEDUPLICACIÓN ESTRICTA PARA EVITAR QUE 4 KILLERS SALGAN COMO 6 */
     function renderLeaderboardRows(tbody, roleName, emptyText) {
       const isKillerBoard = roleName === "Killer";
-      const listWithIdx = registros
-        .map((player, idx) => ({ player, idx, total: calcularTotalJugador(player) }))
-        .filter(item => {
-          const effRole = getEffectiveRole(item.player);
-          if (roleName === "Killer") {
-            return effRole === "Killer" || (item.player.rol === "Suplente Killer" && isAssignedKillerInPhases(item.player.uid));
-          }
-          if (roleName === "Survivor") {
-            return effRole === "Survivor" || (item.player.rol === "Suplente Survivor" && isAssignedSurvivorInPhases(item.player.uid));
-          }
-          return effRole === roleName;
-        })
-        .sort((a, b) => b.total !== a.total ? b.total - a.total : totalElimsEscapes(b.player) - totalElimsEscapes(a.player));
+      const seenUids = new Set();
+      const listWithIdx = [];
+
+      registros.forEach((player, idx) => {
+        const uidKey = String(player.uid || "");
+        if (!uidKey || seenUids.has(uidKey)) return;
+        const effRole = getEffectiveRole(player);
+        if (effRole !== roleName) return;
+        seenUids.add(uidKey);
+        listWithIdx.push({ player, idx, total: calcularTotalJugador(player) });
+      });
+
+      listWithIdx.sort((a, b) => b.total !== a.total ? b.total - a.total : totalElimsEscapes(b.player) - totalElimsEscapes(a.player));
 
       if (!listWithIdx.length) {
         tbody.innerHTML = `<tr><td colspan="7" class="board-empty">${emptyText}</td></tr>`;
@@ -2954,8 +2510,7 @@
               <button type="button" class="btn-action-row" data-action="detail" data-idx="${item.idx}">DETALLES</button>
               <button type="button" class="btn-action-row" data-action="points" data-idx="${item.idx}">PUNTOS</button>
             </td>
-          </tr>
-        `;
+          </tr>`;
       }).join("");
     }
 
@@ -2968,9 +2523,7 @@
       const roundedPts = Math.max(0, Number(partida.roundedScore) || 0);
       const mapObj = getMapObj(partida);
       const countTitle = effRole === "Killer" ? "Num de eliminaciones" : "Num de escapes";
-      const killerRow = effRole === "Killer"
-        ? `<div class="detail-row-item"><span>Killer jugado:</span><strong>${escapeHtml(partida.killer || "Sin confirmar")}</strong></div>`
-        : "";
+      const killerRow = effRole === "Killer" ? `<div class="detail-row-item"><span>Killer jugado:</span><strong>${escapeHtml(partida.killer || "Sin confirmar")}</strong></div>` : "";
       return `
         <div class="match-detail-card">
           <div class="match-detail-heading">${label}:</div>
@@ -2981,8 +2534,7 @@
             <div class="detail-row-item"><span>${countTitle}:</span><strong>${count} (${unitPts} pts)</strong></div>
             <div class="detail-row-item"><span>Puntuacion de partida:</span><strong>${rawScore} (subtotal: ${roundedPts} pts)</strong></div>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     function abrirModalDetalles(idx) {
@@ -3025,8 +2577,7 @@
         <div class="disqualified-card">
           <div class="disqualified-top"><span class="disqualified-name">${escapeHtml(d.discord)} (${escapeHtml(d.dbdId)})</span><span class="disqualified-role">${escapeHtml(d.rol)}</span></div>
           <div class="disqualified-reason"><strong>Motivo:</strong> ${escapeHtml(d.reason || "Sin motivo especificado")}</div>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
     document.getElementById("btnOpenDisqualified").addEventListener("click", () => { actualizarDescalificados(); openModal(disqualifiedModal); });
     document.getElementById("btnCloseDisqualified").addEventListener("click", () => closeModal(disqualifiedModal));
@@ -3054,14 +2605,12 @@
       const unitLabel = isKiller ? "Eliminaciones (3 pts c/u)" : "Escapes individuales (5 pts c/u)";
       scoreModalTitle.textContent = isKiller ? "PUNTOS KILLER (2 PARTIDAS)" : "PUNTOS SURVIVOR (2 PARTIDAS)";
       scoreModalPlayer.textContent = `${player.discord} (${player.dbdId}) • Total actual: ${calcularTotalJugador(player)} pts`;
-
       killer1Group.style.display = isKiller ? "block" : "none";
       killer2Group.style.display = isKiller ? "block" : "none";
       if (isKiller) {
         killer1Select.value = KILLERS_CATALOG.includes(player.match1.killer) ? player.match1.killer : "Sin confirmar";
         killer2Select.value = KILLERS_CATALOG.includes(player.match2.killer) ? player.match2.killer : "Sin confirmar";
       }
-
       map1Select.value = player.match1.confirmedMap ? getMapObj(player.match1).name : UNCONFIRMED_MAP.name;
       count1Label.textContent = `${unitLabel} — Partida 1`;
       count1Input.value = String(player.match1.count || 0);
@@ -3075,8 +2624,7 @@
     }
 
     [killer1Select, killer2Select, map1Select, count1Input, score1Input, map2Select, count2Input, score2Input].forEach(el => {
-      el.addEventListener("input", actualizarScorePreview);
-      el.addEventListener("change", actualizarScorePreview);
+      el.addEventListener("input", actualizarScorePreview); el.addEventListener("change", actualizarScorePreview);
     });
     document.getElementById("btnCloseScoreModal").addEventListener("click", () => { editingIndex = null; closeModal(scoreModal); });
 
@@ -3088,25 +2636,21 @@
       const m1Confirmed = map1Select.value !== UNCONFIRMED_MAP.name;
       const m2Confirmed = map2Select.value !== UNCONFIRMED_MAP.name;
       player.match1 = {
-        map: m1Confirmed ? map1Select.value : UNCONFIRMED_MAP.name,
-        confirmedMap: m1Confirmed,
+        map: m1Confirmed ? map1Select.value : UNCONFIRMED_MAP.name, confirmedMap: m1Confirmed,
         killer: isKiller ? killer1Select.value : "Sin confirmar",
         count: Math.max(0, Math.floor(Number(count1Input.value) || 0)),
         rawScore: Math.max(0, Math.floor(Number(score1Input.value) || 0)),
         roundedScore: redondearPuntuacionPartida(score1Input.value)
       };
       player.match2 = {
-        map: m2Confirmed ? map2Select.value : UNCONFIRMED_MAP.name,
-        confirmedMap: m2Confirmed,
+        map: m2Confirmed ? map2Select.value : UNCONFIRMED_MAP.name, confirmedMap: m2Confirmed,
         killer: isKiller ? killer2Select.value : "Sin confirmar",
         count: Math.max(0, Math.floor(Number(count2Input.value) || 0)),
         rawScore: Math.max(0, Math.floor(Number(score2Input.value) || 0)),
         roundedScore: redondearPuntuacionPartida(score2Input.value)
       };
       await upsertPlayerToSupabase(player);
-      editingIndex = null;
-      closeModal(scoreModal);
-      actualizarUI();
+      editingIndex = null; closeModal(scoreModal); actualizarUI();
     });
 
     function renderTrainerPlayers() {
@@ -3115,42 +2659,59 @@
       const platVal = filterPlatform.value;
       const countryVal = normalizarTexto(filterCountry.value);
 
-      const filtered = registros.filter((r) => {
-        if (roleVal !== "ALL" && r.rol !== roleVal) return false;
-        if (platVal !== "ALL" && r.plataforma !== platVal) return false;
-        if (countryVal && !normalizarTexto(r.pais).includes(countryVal)) return false;
-        if (searchVal) {
-          const hayNombre = normalizarTexto(r.discord).includes(searchVal);
-          const hayId = normalizarTexto(r.dbdId).includes(searchVal);
-          if (!hayNombre && !hayId) return false;
-        }
-        return true;
-      });
+      const filtered = registros
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => {
+          if (roleVal !== "ALL" && r.rol !== roleVal) return false;
+          if (platVal !== "ALL" && r.plataforma !== platVal) return false;
+          if (countryVal && !normalizarTexto(r.pais).includes(countryVal)) return false;
+          if (searchVal) {
+            if (!normalizarTexto(r.discord).includes(searchVal) && !normalizarTexto(r.dbdId).includes(searchVal)) return false;
+          }
+          return true;
+        });
 
       if (!filtered.length) {
         trainerPlayersList.innerHTML = `<div class="board-empty">No hay jugadores que coincidan con el filtro.</div>`;
         return;
       }
 
-      trainerPlayersList.innerHTML = filtered.map((r) => `
+      trainerPlayersList.innerHTML = filtered.map(({ r, idx }) => `
         <div class="trainer-player-row">
           <div class="trainer-player-meta">
             <div class="trainer-player-name">${escapeHtml(r.discord)} ${getPhaseBadgeHtml(r.uid)}</div>
             <div class="trainer-player-sub">ID DBD: ${escapeHtml(r.dbdId)} • ${escapeHtml(r.plataforma)} • País: ${escapeHtml(r.pais || "N/A")} • ${escapeHtml(r.rol)}</div>
           </div>
-        </div>
-      `).join("");
+          <div class="trainer-player-actions">
+            <button type="button" class="btn-mini gold" data-player-action="assign" data-idx="${idx}">Meter a Fase</button>
+            <button type="button" class="btn-mini danger" data-player-action="remove" data-uid="${escapeHtml(r.uid)}">Quitar</button>
+          </div>
+        </div>`).join("");
     }
 
-    [filterSearch, filterRole, filterPlatform, filterCountry].forEach(el => {
-      el.addEventListener("input", renderTrainerPlayers);
-      el.addEventListener("change", renderTrainerPlayers);
+    trainerPlayersList.addEventListener("click", (e) => {
+      if (!isStaffOrAdmin()) return;
+      const btn = e.target.closest("[data-player-action]");
+      if (!btn) return;
+      const action = btn.getAttribute("data-player-action");
+      if (action === "assign") {
+        openAssignPlayerToPhaseModal(Number(btn.getAttribute("data-idx")));
+      } else if (action === "remove") {
+        const uid = String(btn.getAttribute("data-uid"));
+        const target = registros.find(r => String(r.uid) === uid);
+        if (!target) return;
+        pendingRemovePayload = { uid, fromTeam: null };
+        removeTargetLabel.textContent = `Jugador: ${target.discord} (${target.rol})`;
+        removeModalReason.value = "";
+        openModal(removeReasonModal);
+      }
     });
 
-    document.getElementById("btnCancelRemove").addEventListener("click", () => {
-      pendingRemovePayload = null;
-      closeModal(removeReasonModal);
+    [filterSearch, filterRole, filterPlatform, filterCountry].forEach(el => {
+      el.addEventListener("input", renderTrainerPlayers); el.addEventListener("change", renderTrainerPlayers);
     });
+
+    document.getElementById("btnCancelRemove").addEventListener("click", () => { pendingRemovePayload = null; closeModal(removeReasonModal); });
 
     removeReasonForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -3160,14 +2721,7 @@
       const reason = removeModalReason.value.trim() || "Removido por administración";
 
       if (target) {
-        const dqEntry = {
-          discord: target.discord,
-          dbdId: target.dbdId,
-          rol: target.rol,
-          plataforma: target.plataforma,
-          pais: target.pais || "",
-          reason
-        };
+        const dqEntry = { discord: target.discord, dbdId: target.dbdId, rol: target.rol, plataforma: target.plataforma, pais: target.pais || "", reason };
         await insertDisqualifiedToSupabase(dqEntry);
         await deletePlayerFromSupabase(uid);
         descalificados.unshift(dqEntry);
@@ -3175,7 +2729,6 @@
       }
 
       teamsState.playedMatch2Ids = (teamsState.playedMatch2Ids || []).filter(id => String(id) !== String(uid));
-
       [teamsState.round1, teamsState.round2].forEach((roundTeams) => {
         roundTeams.forEach((team) => {
           if (String(team.killerUid || "") === String(uid)) team.killerUid = null;
@@ -3186,62 +2739,23 @@
       if (fromTeam) {
         const teams = fromTeam.round === 2 ? teamsState.round2 : teamsState.round1;
         const team = teams && teams[fromTeam.tIdx];
-        if (team) {
-          if (fromTeam.kind === "killer") team.killerUid = null;
-          else team.survivorUids[fromTeam.sIdx] = null;
-        }
+        if (team) { if (fromTeam.kind === "killer") team.killerUid = null; else team.survivorUids[fromTeam.sIdx] = null; }
       }
 
       await saveStateToSupabase();
-      pendingRemovePayload = null;
-      closeModal(removeReasonModal);
-      actualizarUI();
+      pendingRemovePayload = null; closeModal(removeReasonModal); actualizarUI();
     });
 
     heroBadgeSelect.addEventListener("change", async () => {
       if (!isStaffOrAdmin()) return;
       configTorneo.heroBadge = HERO_BADGE_OPTIONS.includes(heroBadgeSelect.value) ? heroBadgeSelect.value : "1 DÍA PARA EL TORNEO";
-      actualizarHeroBadge();
-      await saveStateToSupabase();
+      actualizarHeroBadge(); await saveStateToSupabase();
     });
-
-    btnTogglePhase1.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      configTorneo.showPhase1 = !configTorneo.showPhase1;
-      actualizarEstadoTablaYHorario();
-      renderPublicPhases();
-      await saveStateToSupabase();
-    });
-
-    btnTogglePhase2.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      configTorneo.showPhase2 = !configTorneo.showPhase2;
-      actualizarEstadoTablaYHorario();
-      renderPublicPhases();
-      await saveStateToSupabase();
-    });
-
-    btnToggleStreamCard.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      configTorneo.showStreamCard = !configTorneo.showStreamCard;
-      actualizarHeroBadge();
-      actualizarEstadoTablaYHorario();
-      await saveStateToSupabase();
-    });
-
-    btnToggleBoard.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      configTorneo.boardClosed = !configTorneo.boardClosed;
-      actualizarEstadoTablaYHorario();
-      await saveStateToSupabase();
-    });
-
-    btnToggleSchedule.addEventListener("click", async () => {
-      if (!isStaffOrAdmin()) return;
-      configTorneo.showScheduleBox = !configTorneo.showScheduleBox;
-      actualizarEstadoTablaYHorario();
-      await saveStateToSupabase();
-    });
+    btnTogglePhase1.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; configTorneo.showPhase1 = !configTorneo.showPhase1; actualizarEstadoTablaYHorario(); renderPublicPhases(); await saveStateToSupabase(); });
+    btnTogglePhase2.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; configTorneo.showPhase2 = !configTorneo.showPhase2; actualizarEstadoTablaYHorario(); renderPublicPhases(); await saveStateToSupabase(); });
+    btnToggleStreamCard.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; configTorneo.showStreamCard = !configTorneo.showStreamCard; actualizarHeroBadge(); actualizarEstadoTablaYHorario(); await saveStateToSupabase(); });
+    btnToggleBoard.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; configTorneo.boardClosed = !configTorneo.boardClosed; actualizarEstadoTablaYHorario(); await saveStateToSupabase(); });
+    btnToggleSchedule.addEventListener("click", async () => { if (!isStaffOrAdmin()) return; configTorneo.showScheduleBox = !configTorneo.showScheduleBox; actualizarEstadoTablaYHorario(); await saveStateToSupabase(); });
 
     document.getElementById("btnSaveSchedule").addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
@@ -3250,83 +2764,44 @@
       const year = Math.max(2026, Number(schedYear.value) || 0);
       const hour = Math.min(12, Math.max(1, Number(schedHour.value) || 0));
       const minute = Math.min(59, Math.max(0, Number(schedMinute.value) || 0));
-      if (!day || !month || !year || !hour) {
-        return alert("Completa día, mes, año y hora (1-12) antes de guardar.");
-      }
-      configTorneo.day = String(day);
-      configTorneo.month = String(month);
-      configTorneo.year = String(year);
-      configTorneo.hour = String(hour);
-      configTorneo.minute = String(minute);
-      configTorneo.period = schedPeriod.value === "AM" ? "AM" : "PM";
-      configTorneo.defined = true;
-      configTorneo.showScheduleBox = true;
-      actualizarEstadoTablaYHorario();
-      await saveStateToSupabase();
+      if (!day || !month || !year || !hour) return alert("Completa día, mes, año y hora (1-12) antes de guardar.");
+      configTorneo.day = String(day); configTorneo.month = String(month); configTorneo.year = String(year);
+      configTorneo.hour = String(hour); configTorneo.minute = String(minute); configTorneo.period = schedPeriod.value === "AM" ? "AM" : "PM";
+      configTorneo.defined = true; configTorneo.showScheduleBox = true;
+      actualizarEstadoTablaYHorario(); await saveStateToSupabase();
     });
 
     document.getElementById("btnResetSchedule").addEventListener("click", async () => {
       if (!isStaffOrAdmin()) return;
-      configTorneo.defined = false;
-      configTorneo.day = "";
-      configTorneo.month = "";
-      configTorneo.year = "";
-      configTorneo.hour = "";
-      configTorneo.minute = "";
-      configTorneo.showScheduleBox = true;
-      actualizarPanel();
-      actualizarEstadoTablaYHorario();
-      await saveStateToSupabase();
+      configTorneo.defined = false; configTorneo.day = ""; configTorneo.month = ""; configTorneo.year = ""; configTorneo.hour = ""; configTorneo.minute = "";
+      configTorneo.showScheduleBox = true; actualizarPanel(); actualizarEstadoTablaYHorario(); await saveStateToSupabase();
     });
 
     function actualizarPanel() {
-      schedDay.value = configTorneo.day || "";
-      schedMonth.value = configTorneo.month || "";
-      schedYear.value = configTorneo.year || "";
-      schedHour.value = configTorneo.hour || "";
-      schedMinute.value = configTorneo.minute || "";
-      schedPeriod.value = configTorneo.period || "PM";
-      renderTrainerPlayers();
-      renderTeamsTab();
-      drawRoulette(rouletteAngle);
-      actualizarHeroBadge();
-      actualizarEstadoTablaYHorario();
+      schedDay.value = configTorneo.day || ""; schedMonth.value = configTorneo.month || ""; schedYear.value = configTorneo.year || "";
+      schedHour.value = configTorneo.hour || ""; schedMinute.value = configTorneo.minute || ""; schedPeriod.value = configTorneo.period || "PM";
+      renderTrainerPlayers(); renderTeamsTab(); drawRoulette(rouletteAngle); actualizarHeroBadge(); actualizarEstadoTablaYHorario();
     }
 
     function actualizarUI() {
-      pruneTeamsAgainstRegistros();
-      actualizarHeroBadge();
-      renderPublicPhases();
-      actualizarSesionUI();
-      actualizarListaParticipantes();
-      actualizarClasificacion();
-      actualizarDescalificados();
-      actualizarPanel();
+      pruneTeamsAgainstRegistros(); actualizarHeroBadge(); renderPublicPhases(); actualizarSesionUI();
+      actualizarListaParticipantes(); actualizarClasificacion(); actualizarDescalificados(); actualizarPanel();
     }
 
     function showHelpPopover(btn) {
       if (!btn) return;
       const text = btn.getAttribute("data-help");
       if (!text) return;
-      floatingHelpPopover.textContent = text;
-      floatingHelpPopover.classList.add("visible");
-
-      const rect = btn.getBoundingClientRect();
-      const popRect = floatingHelpPopover.getBoundingClientRect();
-      const popWidth = popRect.width || 280;
-      const popHeight = popRect.height || 96;
-
+      floatingHelpPopover.textContent = text; floatingHelpPopover.classList.add("visible");
+      const rect = btn.getBoundingClientRect(); const popRect = floatingHelpPopover.getBoundingClientRect();
+      const popWidth = popRect.width || 280; const popHeight = popRect.height || 96;
       let left = rect.right - popWidth;
       if (left < 12) left = 12;
       if (left + popWidth > window.innerWidth - 12) left = window.innerWidth - popWidth - 12;
-
       let top = rect.top - popHeight - 10;
       if (top < 74) top = rect.bottom + 10;
-
-      floatingHelpPopover.style.left = `${left}px`;
-      floatingHelpPopover.style.top = `${top}px`;
+      floatingHelpPopover.style.left = `${left}px`; floatingHelpPopover.style.top = `${top}px`;
     }
-
     function hideHelpPopover() { floatingHelpPopover.classList.remove("visible"); }
 
     document.querySelectorAll(".help-btn").forEach(btn => {
@@ -3336,16 +2811,9 @@
         else showHelpPopover(btn);
       });
     });
-
     document.addEventListener("click", (e) => { if (!floatingHelpPopover.contains(e.target)) hideHelpPopover(); });
-    window.addEventListener("scroll", () => {
-      hideHelpPopover();
-      if (!document.body.classList.contains("modal-open")) {
-        btnBackTop.classList.toggle("visible", window.scrollY > 360);
-      }
-    }, { passive: true });
+    window.addEventListener("scroll", () => { hideHelpPopover(); if (!document.body.classList.contains("modal-open")) btnBackTop.classList.toggle("visible", window.scrollY > 360); }, { passive: true });
     window.addEventListener("resize", hideHelpPopover);
-
     btnBackTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     const fillRole = async (role, max, prefix, start) => {
@@ -3355,47 +2823,26 @@
       for (let i = actual + 1; i <= max; i++) {
         const p = normalizarRegistro({
           uid: `test_${role.replace(/\s+/g, "_")}_${i}_${Date.now()}`,
-          discord: `${prefix}_${i}`,
-          dbdId: `${prefix}#${start + i}`,
-          plataforma: "PC",
-          pais: "Costa Rica",
-          rol: role
+          discord: `${prefix}_${i}`, dbdId: `${prefix}#${start + i}`, plataforma: "PC", pais: "Costa Rica", rol: role
         });
         registros.push(p);
-        batch.push({
-          uid: p.uid,
-          discord: p.discord,
-          dbd_id: p.dbdId,
-          plataforma: p.plataforma,
-          pais: p.pais,
-          rol: p.rol,
-          match1: p.match1,
-          match2: p.match2
-        });
+        batch.push({ uid: p.uid, discord: p.discord, dbd_id: p.dbdId, plataforma: p.plataforma, pais: p.pais, rol: p.rol, match1: p.match1, match2: p.match2 });
       }
-      if (batch.length) {
-        await sb.from("tournament_players").upsert(batch, { onConflict: "uid" });
-      }
+      if (batch.length) await sb.from("tournament_players").upsert(batch, { onConflict: "uid" });
     };
 
     document.getElementById("btnFillKillers").addEventListener("click", async () => { await fillRole("Killer", MAX_KILLERS, "killer_test", 1000); actualizarUI(); });
     document.getElementById("btnFillSurvivors").addEventListener("click", async () => { await fillRole("Survivor", MAX_SURVIVORS, "survi_test", 2000); actualizarUI(); });
     document.getElementById("btnFillSubKillers").addEventListener("click", async () => { await fillRole("Suplente Killer", MAX_SUB_KILLERS, "sup_killer", 3000); actualizarUI(); });
     document.getElementById("btnFillSubSurvivors").addEventListener("click", async () => { await fillRole("Suplente Survivor", MAX_SUB_SURVIVORS, "sup_survi", 4000); actualizarUI(); });
-    document.getElementById("btnFillAll").addEventListener("click", async () => {
-      await fillRole("Killer", MAX_KILLERS, "killer_test", 1000);
-      await fillRole("Survivor", MAX_SURVIVORS, "survi_test", 2000);
-      actualizarUI();
-    });
+    document.getElementById("btnFillAll").addEventListener("click", async () => { await fillRole("Killer", MAX_KILLERS, "killer_test", 1000); await fillRole("Survivor", MAX_SURVIVORS, "survi_test", 2000); actualizarUI(); });
     document.getElementById("btnClearAll").addEventListener("click", async () => {
       if (!isAdminRole()) return;
       await sb.from("tournament_players").delete().neq("uid", "");
       await sb.from("tournament_disqualified").delete().gt("id", 0);
-      registros = [];
-      descalificados = [];
+      registros = []; descalificados = [];
       teamsState = { activeRound: 1, round1: crearEquiposVacios(), round2: crearEquiposVacios(), playedMatch2Ids: [] };
-      await saveStateToSupabase();
-      actualizarUI();
+      await saveStateToSupabase(); actualizarUI();
     });
 
     (async () => {
@@ -3403,10 +2850,7 @@
       await refreshAuthSession();
       await fetchAllTournamentData();
       setupRealtime();
-
-      sb.auth.onAuthStateChange(async () => {
-        await refreshAuthSession();
-      });
+      sb.auth.onAuthStateChange(async () => { await refreshAuthSession(); });
     })();
   </script>
 </body>
